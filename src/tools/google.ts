@@ -466,7 +466,7 @@ export function registerGoogleTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "google_hotels_detail",
-    `Google Hotels property detail from a detail_token. 1 credit.`,
+    `Booking-site prices for one Google Hotels property from a detail_token: property.booking_sources[] (name, rate_per_night, total_rate). Details like rating and amenities come from google_hotels. 1 credit.`,
     {
       detail_token: z.string()
         .describe("From google_hotels results."),

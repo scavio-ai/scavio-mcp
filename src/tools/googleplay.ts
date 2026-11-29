@@ -16,7 +16,7 @@ const appIdField = z.string().min(1).max(500)
 export function registerGooglePlayTools(server: McpServer, getClient: () => ScavioClient) {
   server.tool(
     "search_google_play",
-    `Search Google Play (Android apps, NOT web search). NO PAGINATION: ~30 results max, no page/cursor. 2 credits.`,
+    `Search Google Play (Android apps, NOT web search). NO PAGINATION: about 19-22 results, no page/cursor. 2 credits.`,
     {
       query: z.string().min(1).max(200)
         .describe("App name, publisher, or category phrase."),
