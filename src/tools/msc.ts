@@ -11,9 +11,9 @@ import { trimResponse } from "../lib/trim-response.js";
 const SITE =
   "MSC Industrial Supply (mscdirect.com, the US metalworking and MRO distributor), United States, prices in USD: the Web Price MSC shows to a visitor who is not signed in (account pricing may differ)";
 const BILL =
-  "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
-const SLOW = `${BILL} MSC pages are slow: usually 30 to 120 s, up to about 240 s; allow a client timeout of at least 300 s.`;
-const QUICK = `${BILL} Usually 5 to 40 s; allow a client timeout of at least 180 s.`;
+  "5 credits (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const SLOW = `${BILL} Usually 4 to 30 s, up to about 120 s; allow a client timeout of at least 150 s.`;
+const QUICK = `${BILL} Usually about 4 s, up to about 120 s; allow a client timeout of at least 150 s.`;
 const ORDER =
   "price (the Web Price as MSC shows it), price_text, price_unit (ea. or per 100), price_per_quantity (the quantity price is for: 1 or 100), unit_price (price / price_per_quantity, computed by Scavio), order_unit (what one order unit is where MSC states it, e.g. (1) 100 Pack), minimum_order_quantity, order_multiple (Enter in multiples of N)";
 const ITEM = `position, msc_number (what get_msc_product takes), name, subtitle, brand, mfr_number, url, image, currency, ${ORDER}, minimum_order_price (the order price for minimum_order_quantity units), availability, in_stock, rating, review_count (aggregates), alternative_msc_numbers`;
