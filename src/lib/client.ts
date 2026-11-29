@@ -11,6 +11,8 @@ export const USER_AGENT = `scavio-mcp/${SERVER_VERSION}`;
 export const CLIENT_SOURCE = env.TRANSPORT === "http" ? "scavio-mcp-remote" : "scavio-mcp";
 /** Calls made through the /chatgpt endpoint (the ChatGPT / Codex plugin). */
 export const CHATGPT_CLIENT_SOURCE = "scavio-mcp-chatgpt";
+/** Calls made through the /claude endpoint (the Claude directory plugin). */
+export const CLAUDE_CLIENT_SOURCE = "scavio-mcp-claude";
 
 export class ScavioClient {
   private baseUrl: string;

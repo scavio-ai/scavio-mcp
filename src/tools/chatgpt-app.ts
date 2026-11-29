@@ -118,7 +118,7 @@ export const CHATGPT_TOOLS = [
   "get_usage",
 ] as const;
 
-const DESCRIPTIONS: Record<(typeof CHATGPT_TOOLS)[number], string> = {
+export const DESCRIPTIONS: Record<(typeof CHATGPT_TOOLS)[number], string> = {
   search_google:
     "Search Google and return the results page as structured data: organic results with title, link and snippet, the AI Overview, related questions, videos and local results. Use it when the user needs current information from the web.",
   google_news:
@@ -154,7 +154,7 @@ const DESCRIPTIONS: Record<(typeof CHATGPT_TOOLS)[number], string> = {
 };
 
 /** Inputs not exposed in this profile. The zod object strips them if sent anyway. */
-const HIDDEN_PARAMS: Partial<Record<(typeof CHATGPT_TOOLS)[number], string[]>> = {
+export const HIDDEN_PARAMS: Partial<Record<(typeof CHATGPT_TOOLS)[number], string[]>> = {
   search_google: ["include_html", "location", "uule", "web_only"],
   google_shopping: ["location", "uule"],
   google_maps_search: ["ll"],
@@ -168,7 +168,7 @@ const MODE = z
   .describe("'normal' (default), or 'advanced' to render JavaScript for pages that build their content in the browser.");
 
 /** Inputs whose shared definition quotes credits or plan names, replaced here. */
-const PARAM_OVERRIDES: Partial<Record<(typeof CHATGPT_TOOLS)[number], Record<string, z.ZodType>>> = {
+export const PARAM_OVERRIDES: Partial<Record<(typeof CHATGPT_TOOLS)[number], Record<string, z.ZodType>>> = {
   extract_url: { mode: MODE },
   map_website: {
     mode: MODE,
@@ -279,14 +279,14 @@ function reshapeResult(name: string, result: ToolResult): ToolResult {
   return { ...result, content };
 }
 
-function wrap(name: string, tool: RegisteredTool) {
+function wrap(name: string, tool: RegisteredTool, notAuthorized: string) {
   const original = tool.handler as (...args: unknown[]) => Promise<ToolResult>;
   return async (...args: unknown[]): Promise<ToolResult> => {
     try {
       return reshapeResult(name, await original(...args));
     } catch (err) {
       if (err instanceof McpError && err.message.includes(INVALID_KEY_MESSAGE)) {
-        throw new McpError(ErrorCode.InternalError, CHATGPT_NOT_AUTHORIZED);
+        throw new McpError(ErrorCode.InternalError, notAuthorized);
       }
       throw err;
     }
@@ -294,13 +294,13 @@ function wrap(name: string, tool: RegisteredTool) {
 }
 
 /** Keep a shared tool with its own description and inputs, pricing clauses removed. */
-function applyShared(name: string, tool: RegisteredTool): void {
+function applyShared(name: string, tool: RegisteredTool, notAuthorized: string): void {
   const shape = { ...((tool.inputSchema as z.ZodObject | undefined)?.shape ?? {}) } as Record<string, z.ZodType>;
   for (const [param, schema] of Object.entries(shape)) {
     if (schema.description) shape[param] = schema.describe(scrubPricing(schema.description));
   }
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  tool.update({ description: scrubPricing(tool.description ?? ""), paramsSchema: shape as any, callback: wrap(name, tool) as any });
+  tool.update({ description: scrubPricing(tool.description ?? ""), paramsSchema: shape as any, callback: wrap(name, tool, notAuthorized) as any });
 }
 
 /**
@@ -312,25 +312,40 @@ export function applyChatgptProfile(
   registered: Map<string, RegisteredTool>,
   broad: Map<string, RegisteredTool> = new Map(),
 ): void {
+  applyFixedProfile(registered, broad, { name: "ChatGPT", keep: CHATGPT_TOOLS, notAuthorized: CHATGPT_NOT_AUTHORIZED });
+}
+
+export type CoreTool = (typeof CHATGPT_TOOLS)[number];
+
+/**
+ * Shared by every fixed-tool-set profile (/chatgpt, /claude): keep the `keep`
+ * core tools with the reviewed DESCRIPTIONS and inputs, apply the shared rules
+ * to the broad tools, remove every other core tool.
+ */
+export function applyFixedProfile(
+  registered: Map<string, RegisteredTool>,
+  broad: Map<string, RegisteredTool>,
+  opts: { name: string; keep: readonly CoreTool[]; notAuthorized: string; dropUnlisted?: boolean },
+): void {
   for (const [name, tool] of broad) {
     if (BROAD_EXCLUDED.has(name) || registered.has(name)) tool.remove();
-    else applyShared(name, tool);
+    else applyShared(name, tool, opts.notAuthorized);
   }
-  const keep = new Set<string>(CHATGPT_TOOLS);
+  const keep = new Set<string>(opts.keep);
   for (const [name, tool] of registered) {
     if (!keep.has(name)) {
-      if (CORE_EXCLUDED.has(name)) tool.remove();
-      else applyShared(name, tool);
+      if (opts.dropUnlisted || CORE_EXCLUDED.has(name)) tool.remove();
+      else applyShared(name, tool, opts.notAuthorized);
       continue;
     }
-    const key = name as (typeof CHATGPT_TOOLS)[number];
+    const key = name as CoreTool;
     const shape = { ...((tool.inputSchema as z.ZodObject | undefined)?.shape ?? {}) } as Record<string, z.ZodType>;
     for (const hidden of HIDDEN_PARAMS[key] ?? []) delete shape[hidden];
     Object.assign(shape, PARAM_OVERRIDES[key] ?? {});
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    tool.update({ description: DESCRIPTIONS[key], paramsSchema: shape as any, callback: wrap(name, tool) as any });
+    tool.update({ description: DESCRIPTIONS[key], paramsSchema: shape as any, callback: wrap(name, tool, opts.notAuthorized) as any });
   }
-  const missing = CHATGPT_TOOLS.filter((n) => !registered.has(n));
-  if (missing.length) throw new Error(`[scavio-mcp] ChatGPT profile: tools not registered: ${missing.join(", ")}`);
+  const missing = opts.keep.filter((n) => !registered.has(n));
+  if (missing.length) throw new Error(`[scavio-mcp] ${opts.name} profile: tools not registered: ${missing.join(", ")}`);
 }

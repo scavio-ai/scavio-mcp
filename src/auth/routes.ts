@@ -25,7 +25,7 @@ const buildOAuthMetadata = () => ({
   client_id_metadata_document_supported: true,
 });
 
-const buildResourceMetadata = (path: "mcp" | "chatgpt" = "mcp") => ({
+const buildResourceMetadata = (path: "mcp" | "chatgpt" | "claude" = "mcp") => ({
   resource: `${env.ISSUER_URL}/${path}`,
   authorization_servers: [env.ISSUER_URL],
   resource_name: "Scavio MCP Server",
@@ -49,6 +49,13 @@ authApp.get(
   "/.well-known/oauth-protected-resource/chatgpt",
   cors({ origin: "*" }),
   (c) => c.json(buildResourceMetadata("chatgpt"))
+);
+
+// The /claude endpoint (Claude directory plugin), same authorization server.
+authApp.get(
+  "/.well-known/oauth-protected-resource/claude",
+  cors({ origin: "*" }),
+  (c) => c.json(buildResourceMetadata("claude"))
 );
 
 // --- Dynamic Client Registration (RFC 7591) ---
