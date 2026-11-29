@@ -16,7 +16,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const entry = join(root, "dist", "index.js");
 
 const EXPECTED = [
-  "search_google", "google_news", "company_enrich", "extract_url", "map_website", "crawl_website",
+  "company_enrich", "extract_url", "map_website", "crawl_website",
   "get_crawl_status", "cancel_crawl", "batch_extract", "get_batch_status", "cancel_batch", "get_usage",
 ];
 // Anti-bot features, bypass instructions, and named platforms as the product.
@@ -26,7 +26,7 @@ const BANNED = new RegExp(
     "stealth", "prox(y|ies)", "residential", "rotat", "bypass", "evade", "evasion", "unblock", "fingerprint",
     "cloudflare", "login wall", "fresh browser", "retry .* (tier|mode)", "escalate",
     "amazon", "walmart", "tiktok", "instagram", "youtube", "reddit", "linkedin", "twitter", "\\bx\\.com",
-    "\\bmaps\\b", "place_id", "shopping", "scrap(e|er|ing)",
+    "\\bgoogle\\b", "\\bmaps\\b", "place_id", "shopping", "scrap(e|er|ing)",
     "\\b\\d+\\s*cr\\b", "PRICE-BEARING",
   ].join("|"),
   "i",
@@ -141,7 +141,7 @@ try {
   const errPort = 3922;
   children.push(await startServer(errPort, { SCAVIO_API_BASE_URL: "http://127.0.0.1:3923" }));
   const call = async (k, name, args) => (await rpc(errPort, "/claude", "tools/call", { name, arguments: args }, k)).body;
-  const r402 = await call("sk_broke", "search_google", { query: "x" });
+  const r402 = await call("sk_broke", "extract_url", { url: "https://example.com" });
   const t402 = r402.result?.content?.[0]?.text ?? JSON.stringify(r402);
   check(r402.result?.isError === true && !/https?:\/\//.test(t402), "402 text has no link", t402);
   const r401 = await call("sk_revoked", "extract_url", { url: "https://example.com" });

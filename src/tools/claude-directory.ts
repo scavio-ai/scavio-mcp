@@ -6,9 +6,10 @@
  * three findings: anti-bot evasion offered as a feature, a vendor backend that
  * scrapes named platforms as the main purpose, and text telling Claude how to
  * get past a site's defences. This profile answers all three with a fixed,
- * narrow tool set: web search and page reading only.
- *  - no platform tools (retail, social, real estate, Maps, Shopping): none is
- *    exposed, so no named platform's content is the product;
+ * narrow tool set: reading public pages and sites only.
+ *  - no platform tools at all, Google included: plugin 0.4.0 (search_google +
+ *    google_news) was still refused as "vendor backend scrapes a named
+ *    platform" (2026-11-29), so no named platform's content is the product;
  *  - extract, map, crawl and batch take mode 'normal' or 'advanced' only; the
  *    'ultra' tier and every "escalate when blocked" instruction are not served;
  *  - descriptions, inputs, result minimization and the 402 text are the ones
@@ -22,12 +23,10 @@ import { z } from "zod";
 import { applyFixedProfile, type CoreTool } from "./chatgpt-app.js";
 
 /** The platform registrars the profile draws from (keys of PLATFORMS in index.ts). */
-export const CLAUDE_PLATFORMS = ["extract", "company", "google"] as const;
+export const CLAUDE_PLATFORMS = ["extract", "company"] as const;
 
 /** Exposed tools. Anything else the registrars add is removed. */
 export const CLAUDE_TOOLS = [
-  "search_google",
-  "google_news",
   "company_enrich",
   "extract_url",
   "map_website",
