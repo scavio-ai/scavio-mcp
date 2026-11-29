@@ -116,7 +116,7 @@ export function registerCostcoTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_costco_product",
-    `Get full Costco product detail for up to 20 items: description, features, specs, variants, member-only flag, purchase limits, delivery fee, promotions with dates. Online price only; use get_costco_prices for warehouse prices. With include_online_stock, each item adds online_stock: live ship-to-home status (in_stock, low_stock, out_of_stock, back_order, presell, ship_restricted, or no_record) and estimated_delivery_date for a ZIP - the only way to read online stock, and it works for items search does not return. buyable is a catalog flag, not stock. 1 credit; with online stock 1 per 5 lookups counting the product call (1-4 ids = 1, 20 = 5).`,
+    `Get full Costco product detail for up to 20 items: description, features, specs, variants, member-only flag, purchase limits, delivery fee, promotions with dates. Online price only; use get_costco_prices for warehouse prices. With include_online_stock, each item adds online_stock: live ship-to-home status (in_stock, low_stock, out_of_stock, back_order, presell, ship_restricted, or no_record) and estimated_delivery_date for a ZIP - the only way to read online stock, and it works for items search does not return. online_stock is distribution-center stock: a limited drop can read in_stock while its page is closed. With include_storefront_status, each item adds storefront_status: status open (page loads), waiting_room (Costco's Queue-it queue), event_ended, page_unavailable (Costco error page) or unknown - alert on restocks only when online_stock is in_stock and storefront_status is open. buyable is a catalog flag, not stock. 1 credit; with online stock 1 per 5 lookups counting the product call (1-4 ids = 1, 20 = 5); storefront status +2 per item and can take up to a minute.`,
     {
       item_id: itemId().optional(),
       item_ids: z.array(itemId()).min(1).max(20).optional()
@@ -126,6 +126,8 @@ export function registerCostcoTools(server: McpServer, getClient: () => ScavioCl
         .describe("Add each item's live ship-to-home stock and estimated delivery date (us/ca only). Default false."),
       zip: z.string().min(3).max(10).optional()
         .describe("Delivery destination for include_online_stock: 5-digit US ZIP, or a Canadian postal code with country ca. Default 98101 (us) / M5V 2T6 (ca). Only with include_online_stock."),
+      include_storefront_status: z.boolean().optional()
+        .describe("Add whether each item's product page can be shopped right now: open, waiting_room, event_ended, page_unavailable or unknown (us/ca only). +2 credits per item. Default false."),
     },
     post("product"),
   );
