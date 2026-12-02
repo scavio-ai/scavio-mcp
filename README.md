@@ -5797,14 +5797,14 @@ not charged; a not-found is charged.
 
 | Tool | Description |
 |------|-------------|
-| `alibaba1688_search` | Search offers: 60 a page (up to 2,000 per search), 5 sorts, price, minimum-order and supplier province / city filters, 13 language views |
-| `alibaba1688_product` | One offer by id or link, in Chinese with CNY prices: price breaks by quantity, MOQ, SKUs with stock, specs, pack sizes, shipping, supplier |
-| `alibaba1688_product_reviews` | The reviews shown on one offer page (first page only), the review summary and the supplier's business card |
+| `search_alibaba1688` | Search offers: 60 a page (up to 2,000 per search), 5 sorts, price, minimum-order and supplier province / city filters, 13 language views |
+| `get_alibaba1688_product` | One offer by id or link, in Chinese with CNY prices: price breaks by quantity, MOQ, SKUs with stock, specs, pack sizes, shipping, supplier |
+| `get_alibaba1688_product_reviews` | The reviews shown on one offer page (first page only), the review summary and the supplier's business card |
 
-Platform key `alibaba1688` (`1688` works too): an identifier cannot start with a digit, so the tools
-use that prefix; the API path stays `/api/v1/1688/...`. Credits: 1 per call on every tool;
+Platform key `alibaba1688` (`1688` works too): an identifier cannot start with a digit, so the tool
+names use `alibaba1688`; the API path stays `/api/v1/1688/...`. Credits: 1 per call on every tool;
 `credits_used` in the response is what was charged. Search and product usually take 2-10 s;
-`alibaba1688_product_reviews` 12-21 s (allow at least 180 s).
+`get_alibaba1688_product_reviews` 12-21 s (allow at least 180 s).
 
 Reviews carry no star rating each (the page's own per-review values disagree with each other), so
 use the summary's average rating. When 1688.com asks for a verification step, the call fails and is
