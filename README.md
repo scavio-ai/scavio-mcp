@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 1601 tools across 203 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 1622 tools across 206 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 1601 tools puts ~3504KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 1622 tools puts ~3538KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 1601 tools. Loading all of them costs ~3504KB of `tools/list` —
+Scavio exposes 1622 tools. Loading all of them costs ~3538KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,14 +218,15 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **1601 tools, ~3504KB** |
+| `all` | every platform — **1622 tools, ~3538KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
 | `none` | no platform tools, only `get_usage` |
 
 Keys are matched case- and punctuation-insensitively, so `meta-ads`, `metaads`
-and `META_ADS` are the same thing, and `twitter` resolves to `x`. An unknown key
+and `META_ADS` are the same thing, `twitter` resolves to `x` and `1688` to
+`alibaba1688`. An unknown key
 is logged to stderr and skipped rather than failing the server.
 
 `get_usage` always registers — it is free, and it is what every install guide
@@ -233,7 +234,7 @@ tells you to call to check the server works.
 
 **Platform keys:** `extract`, `company`, `google`, `chatgpt`, `gemini`, `youtube`, `tiktok`, `instagram`,
 `reddit`, `x`, `linkedin`, `threads`, `kuaishou`, `amazon`, `walmart`, `ebay`,
-`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
+`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
 `tripadvisor`, `yelp`, `zillow`, `redfin`, `realtor`, `rightmove`, `rentcom`, `trulia`, `streeteasy`, `rentcafe`, `movoto`, `hotpads`, `apartmentlist`, `compass`, `affordablehousing`, `lennar`, `extraspace`, `publicstorage`, `uhaul`, `indeed`, `glassdoor`,
 `appstore`, `googleplay`, `g2`, `capterra`, `trustpilot`, `goodreads`, `googleads`, `metaads`, `sec`, `companieshouse`
 
@@ -5764,6 +5765,82 @@ The struck-through price comes back under the name of the page's own note on it:
 Cuisinox Gourmet pan was 59.90 EUR against a comparison price of 85.60 EUR (30% off); the Dyson
 brand listed 120 products. No reviews exist on the pages. Failed calls and refused inputs are not
 charged; a not-found is charged.
+
+### [Alibaba.com](https://scavio.dev/docs/alibaba-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Alibaba.com API for Alibaba.com (the global B2B marketplace where buyers source from manufacturers and wholesale suppliers), one global catalogue in 16 display languages (`language`) and 10 display currencies (`currency`): product search with the site's filters, one product with its quantity price tiers, MOQ, lead time per quantity band, sample price, variants with stock and ships-from, supplier search, a supplier's company profile and business metrics, a supplier's product list, category listings and the search box suggestions. See the [Alibaba.com API page](https://scavio.dev/alibaba-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_alibaba` | Search products: 48 a page, unit price or range, MOQ, units sold, supplier badges; supplier country, Trade Assurance, Verified Supplier, price, MOQ, rating and sample filters |
+| `get_alibaba_product` | One product by id or link: quantity price tiers, MOQ, order multiple, lead times, sample price, variants with stock and ships-from, specs, supplier metrics |
+| `search_alibaba_suppliers` | Search manufacturers and trading companies: 20 a page, years, rating, response time, main products, sample products |
+| `get_alibaba_supplier` | One supplier's company profile: business type, years, verification, 12-month performance against the industry average, main markets, capabilities, certifications |
+| `get_alibaba_supplier_products` | One supplier's product list, most recently updated first, 16 a page, with the shop's own product groups |
+| `get_alibaba_category` | One category's products, 40 a page, with its subcategories and breadcrumb (USD only) |
+| `get_alibaba_search_suggestions` | Up to 10 search phrases for the start of a query |
+
+Platform key `alibaba`. Credits: 1 per call on every tool; `credits_used` in the response is what
+was charged. Usually 1-15 s (allow at least 180 s).
+
+Prices are the suppliers' wholesale quotes, set in USD and converted by the site for display;
+every `*_usd` field on a product keeps the supplier's USD price whatever the display currency.
+Category pages are shown in USD only. Captured 2026-12-02: "led strip lights" matched 311,878
+products; an IP67 COB LED strip sold by the meter (MOQ 5) was 1.80 USD from 5 to 495 meters,
+1.60 from 500 to 995 and 1.45 from 1,000, with a 25-day lead time up to 5,000 meters. Not covered:
+review text, top-ranking and deals pages, and image search. Failed calls and refused inputs are
+not charged; a not-found is charged.
+
+### [1688.com](https://scavio.dev/docs/1688-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+1688.com API for 1688.com (Alibaba's China domestic wholesale marketplace, where factories sell in bulk in CNY): keyword search with the site's price, minimum-order and supplier province / city filters, in the domestic Chinese view (CNY) or the site's overseas language views (en, ja, ru, zh-tw and more; machine-translated titles, prices in USD); one offer with its price breaks by quantity, MOQ, SKU table with stock, specs, shipping and the supplier's profile; and the reviews the offer page shows, with the offer's review summary and the supplier's business card. See the [1688.com API page](https://scavio.dev/1688-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `alibaba1688_search` | Search offers: 60 a page (up to 2,000 per search), 5 sorts, price, minimum-order and supplier province / city filters, 13 language views |
+| `alibaba1688_product` | One offer by id or link, in Chinese with CNY prices: price breaks by quantity, MOQ, SKUs with stock, specs, pack sizes, shipping, supplier |
+| `alibaba1688_product_reviews` | The reviews shown on one offer page (first page only), the review summary and the supplier's business card |
+
+Platform key `alibaba1688` (`1688` works too): an identifier cannot start with a digit, so the tools
+use that prefix; the API path stays `/api/v1/1688/...`. Credits: 1 per call on every tool;
+`credits_used` in the response is what was charged. Search and product usually take 2-10 s;
+`alibaba1688_product_reviews` 12-21 s (allow at least 180 s).
+
+Reviews carry no star rating each (the page's own per-review values disagree with each other), so
+use the summary's average rating. When 1688.com asks for a verification step, the call fails and is
+not charged; try again later. Captured 2026-12-02: "保温杯" (thermos cup) matched 2,000 offers in
+CNY, the first at 9.50 CNY; "thermos cup" in the English view also matched 2,000, the first at 1.37 USD; a
+dress from a Dongguan factory was 17 CNY a piece from 1 to 99, 16 from 100 to 199 and 15 from 200.
+Not covered: shop pages, full review history, Taobao, search suggestions and the category tree.
+Other failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Mercato](https://scavio.dev/docs/mercato-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Mercato API for Mercato (the US online marketplace for independent grocers, butchers, bakeries and specialty food shops; US only, USD): product search across the stores near a ZIP, the stores serving a ZIP, one store's page, catalogue, discounted items, categories, reviews and published business details, one store's listing of a product with nutrition and ingredients, one product across the stores near a ZIP, and a store's delivery and pickup windows. Prices are set by each store. See the [Mercato API page](https://scavio.dev/mercato-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_mercato` | The stores near a ZIP that list a product, nearest first, each with up to 15 matching products at its own prices |
+| `get_mercato_stores` | The stores that serve a ZIP: distance, order minimum, delivery fee, next delivery and pickup, rating |
+| `get_mercato_store` | One store's page: hours, about, aisles, the first 20 products and its groupings (Featured, New Items...) |
+| `get_mercato_store_products` | One store's products, 20 a page, by keywords and category, sorted by featured, popularity, price or name |
+| `get_mercato_deals` | One store's discounted items with original and sale price, the offer, its limit and end time |
+| `get_mercato_product` | One store's listing: price (each or per lb), sale, stock flag, nutrition, ingredients, the seller store |
+| `get_mercato_product_global` | One product as a ZIP sees it: the first store's offer and the other stores that list it |
+| `get_mercato_categories` | One store's categories in three levels with item counts |
+| `get_mercato_store_reviews` | One store's reviews, newest first, 20 a page (no reviewer names) |
+| `get_mercato_store_info` | One store's published business details: address, phone, rating, delivery ZIPs |
+| `get_mercato_delivery_slots` | One store's delivery and pickup windows for the next 30 days for a ZIP (nothing is booked) |
+
+Platform key `mercato`. Credits: 1 per call on every tool; `credits_used` in the response is what
+was charged. Usually 1-10 s (allow at least 120 s).
+
+A ZIP is required for search, stores, product-global and delivery-slots. Mercato shows no UPC or
+SKU: `store_product_id` (one store's listing) and `product_id` (the product across stores) are the
+ids. Captured 2026-12-02: "olive oil" near ZIP 11201 matched 166 stores, the nearest Sahadi's in
+Brooklyn Heights (1.0 mi) with 53 matching products; at Dumbo Market, yellow bananas were on sale at
+0.49 USD per lb against 0.99. Failed calls and refused inputs are not charged; a not-found is
+charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
