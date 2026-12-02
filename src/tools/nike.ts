@@ -42,7 +42,7 @@ const MARKET_LIST = Object.entries(MARKETS)
   })
   .join(", ");
 const MARKETS_TEXT = `Storefronts (country, default us; language, default the first listed): ${MARKET_LIST}. cn is www.nike.com.cn. Not served (a 400, not charged): ae, sa, ar, br, cl, in (separate partner sites), co, pe, kw, qa, eg, ma, nz, pr, ru, uy, hk; uk is gb. Every answer carries market {country, language, currency, locale}.`;
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const PRICES =
   "Price and full price as Nike shows them; discount_percent as Nike gives it. Prices are per storefront, in its own currency, and differ between markets (also inside the euro zone); no store prices.";
 const FIRST_PAGE =

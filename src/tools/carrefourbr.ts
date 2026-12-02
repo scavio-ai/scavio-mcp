@@ -14,7 +14,7 @@ const SITE =
 const REGION =
   "On mercado, cep or store (a store_id from get_carrefourbr_stores) gives that region's prices and assortment (region, price_scope regional); without them the site's default prices (price_scope national). www prices are national.";
 const COST =
-  "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged. Usually 2 to 25 s on mercado, up to about 50 s on www; allow a client timeout of at least 120 s.";
+  "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged. Usually 2 to 25 s on mercado, up to about 50 s on www; allow a client timeout of at least 120 s.";
 const ITEM =
   "items [{position, product_id, item_id (what get_carrefourbr_product takes), name, brand, product_reference, url, categories, measurement_unit (kg: priced per kg), price, list_price, spot_price (the single-payment price), discount_percent, available (a flag, no unit counts), seller {seller_id, name}, seller_count, variant_count, stamps [{text, type, image}], image, sponsored, international}]";
 const GRID = `15 items a page: total, page, page_size, total_pages (up to 50), sort, count, ${ITEM}, sponsored_count and sponsored [the site's sponsored placements, kept apart from items: same fields plus placement], facets [{key, name, type, values [{name, value, count, selected, filter (what filters takes)}] or ranges [{from, to, count}] for price}], region, price_scope and notes.`;

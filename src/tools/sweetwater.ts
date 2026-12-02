@@ -10,7 +10,7 @@ import { trimResponse } from "../lib/trim-response.js";
 // values each. No zod `.default()`: the MCP SDK would post a defaulted field on every call.
 
 const SITE = "Sweetwater (sweetwater.com, the US online music instrument and pro audio retailer), US only, prices in USD";
-const ONE = "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const TIME = "Usually 2 to 15 s; allow a client timeout of at least 120 s.";
 const MARKET = "Every answer carries store, host, country (us), currency (USD) and language (en).";
 const HIT =

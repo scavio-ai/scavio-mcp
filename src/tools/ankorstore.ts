@@ -12,7 +12,7 @@ import { trimResponse } from "../lib/trim-response.js";
 
 const SITE =
   "Ankorstore (ankorstore.com, the European wholesale marketplace where independent shops buy from brands; storefronts in English, French, German, Spanish and Italian)";
-const BILL = "Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const BILL = "Failed calls and refused inputs are not charged; a not-found is charged.";
 const ONE = `1 credit. ${BILL}`;
 const FIVE = `5 credits. ${BILL} Typically 20-45 s: allow a client timeout of at least 180 s.`;
 const PRICES =

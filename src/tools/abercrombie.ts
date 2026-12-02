@@ -13,7 +13,7 @@ import { trimResponse } from "../lib/trim-response.js";
 
 const SITE =
   "Abercrombie & Fitch Co. (abercrombie.com: Abercrombie & Fitch, abercrombie kids, YPB; hollisterco.com: Hollister, Gilly Hicks), chosen with brand";
-const ONE = "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const PRICE =
   "price {text, current, original, was, discount_text, flag} as the storefront shows it, member_price {text, value, label} (the member price the site shows to every visitor, with the site's own label, e.g. Black Friday Price; null when none is shown)";
 const WD =
@@ -150,7 +150,7 @@ export function registerAbercrombieTools(server: McpServer, getClient: () => Sca
 
   server.tool(
     "get_abercrombie_reviews",
-    `The 8 newest reviews of one ${SITE} product as its product page shows them (us, ca, uk, eu and eu_de storefronts): ${MARKET}, product_id, sort (newest), total, count, summary {average, count, distribution, recommended_count, not_recommended_count, fit_average}, reviews [{id, rating, title, text, submitted_at, recommended, incentivized, syndicated, language, fit_rating, ratings, helpful_yes, helpful_no, brand_responses}], notes. No reviewer names. Deeper pages, other sorts and star filters are not offered; the same rating summary comes with get_abercrombie_product as reviews_summary. Captured 2026-11-27: the Baggy Jean had 3676 reviews averaging 4.81, 2602 recommending it, fit average 3.09. Takes 15 to 60 s: allow a client timeout of at least 120 s. 1 credit with url, 2 credits without it (one extra lookup); credits_used is what was charged. Failed upstream calls and refused inputs are not charged; a not-found is charged.`,
+    `The 8 newest reviews of one ${SITE} product as its product page shows them (us, ca, uk, eu and eu_de storefronts): ${MARKET}, product_id, sort (newest), total, count, summary {average, count, distribution, recommended_count, not_recommended_count, fit_average}, reviews [{id, rating, title, text, submitted_at, recommended, incentivized, syndicated, language, fit_rating, ratings, helpful_yes, helpful_no, brand_responses}], notes. No reviewer names. Deeper pages, other sorts and star filters are not offered; the same rating summary comes with get_abercrombie_product as reviews_summary. Captured 2026-11-27: the Baggy Jean had 3676 reviews averaging 4.81, 2602 recommending it, fit average 3.09. Takes 15 to 60 s: allow a client timeout of at least 120 s. 1 credit with url, 2 credits without it (one extra lookup); credits_used is what was charged. Failed calls and refused inputs are not charged; a not-found is charged.`,
     {
       ...market,
       product_id: productId,

@@ -11,11 +11,11 @@ import { trimResponse } from "../lib/trim-response.js";
 //
 // No zod `.default()` anywhere in this file. The MCP SDK applies a zod default
 // BEFORE the handler runs, so a defaulted field is posted on every call whether
-// the model set it or not. Upstream defaults are documented in the describe
+// the model set it or not. Site defaults are documented in the describe
 // text and left for the backend to apply.
 
 const SORT_DESCRIPTION =
-  "Sort order. Upstream default is 'relevance'.";
+  "Sort order. the site's default is 'relevance'.";
 
 const storeIdField = z.string().optional()
   .describe("Target store id for prices. Default '3991'. For in-store stock use get_target_availability.");
@@ -116,7 +116,7 @@ export function registerTargetTools(server: McpServer, getClient: () => ScavioCl
       zip: z.string().regex(/^\d{5}$/, "zip must be a 5-digit US ZIP code")
         .describe("5-digit US ZIP to search around, e.g. '79407'."),
       radius: z.number().int().min(1).max(100).optional()
-        .describe("Radius in miles, 1-100. Upstream default 25."),
+        .describe("Radius in miles, 1-100. the site's default 25."),
       store_id: z.string().regex(/^\d+$/).optional()
         .describe("Return only this store id; must be within radius."),
     },

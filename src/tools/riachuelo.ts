@@ -12,7 +12,7 @@ import { trimResponse } from "../lib/trim-response.js";
 const SITE =
   "Riachuelo (riachuelo.com.br, the Brazilian fashion retailer), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
 const COST =
-  "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const SEARCH_TIME = "Keyword searches are slow at the source: usually 5 to 90 s; allow a client timeout of at least 300 s.";
 const PAGE_TIME = "Usually 3 to 35 s; allow a client timeout of at least 180 s.";
 const CARD =

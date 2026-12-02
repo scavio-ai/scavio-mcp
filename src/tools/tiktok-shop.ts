@@ -63,7 +63,7 @@ export function registerTiktokShopTools(server: McpServer, getClient: () => Scav
         const data = await getClient().post("/api/v1/tiktok-shop/product", params);
         return trimResponse(data);
       } catch (err) {
-        // A 404 means upstream carries no detail data for this product id. It is the
+        // A 404 means the source site carries no detail data for this product id. It is the
         // expected outcome for roughly 56% of ids that search returns, so it must NOT be
         // surfaced as isError: clients read isError as a tool failure and retry, which is
         // exactly what this endpoint must not do. Genuine failures still go to handleApiError.
@@ -76,7 +76,7 @@ export function registerTiktokShopTools(server: McpServer, getClient: () => Scav
                 http_status: 404,
                 product_id: params.product_id,
                 region: params.region ?? "US",
-                message: "No detail data exists upstream for this product id. This is a normal outcome for about 56% of ids returned by search_tiktok_shop, not a failure.",
+                message: "No detail data exists on the source site for this product id. This is a normal outcome for about 56% of ids returned by search_tiktok_shop, not a failure.",
                 retryable: false,
                 next_step: "Skip this product. Do not retry and do not change region. For an unresolvable id, get_tiktok_shop_product_reviews often still returns data; exact prices come from search_tiktok_shop, get_tiktok_shop_shop_products or get_tiktok_shop_category_products.",
               }, null, 2),

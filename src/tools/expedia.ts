@@ -28,7 +28,7 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const FIRST = "Expedia (expedia.com, Expedia Group's travel booking site)";
 const NAME = "Expedia";
 const BILL =
-  "Billed on what the request actually cost: credits_used is what was charged (2 credits for most pages, 1 on some New Zealand, Korea and Indonesia pages). Failed upstream calls and another market's page are not charged; refused inputs are not charged; a not-found is charged.";
+  "Billed on what the request actually cost: credits_used is what was charged (2 credits for most pages, 1 on some New Zealand, Korea and Indonesia pages). Failed calls and another market's page are not charged; refused inputs are not charged; a not-found is charged.";
 const HEAD = "market, language, currency";
 const SLOW = "Answers can take up to about 4 minutes when Expedia answers slowly: allow a client timeout of at least 250 s.";
 const LANG = "Labels and texts are in the market's language, as Expedia writes them; field names are English.";

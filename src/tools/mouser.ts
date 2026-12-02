@@ -12,7 +12,7 @@ import { trimResponse } from "../lib/trim-response.js";
 
 const SITE =
   "Mouser Electronics (mouser.com, the electronic component distributor), markets us (mouser.com, USD, default) and uk (mouser.co.uk, GBP), prices as the storefront shows them to a visitor who is not signed in, per piece; stock as the page shows it when fetched";
-const BILL = "Costs 2 credits; credits_used is what was charged. Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const BILL = "Costs 2 credits; credits_used is what was charged. Failed calls and refused inputs are not charged; a not-found is charged.";
 const SLOW = "Mouser pages are slow: usually 30 to 160 s, up to about 240 s; allow a client timeout of at least 300 s.";
 const ITEM =
   "position, mouser_part_number, mfr_part_number, manufacturer, manufacturer_slug (the input of get_mouser_manufacturer), description, url (the input of get_mouser_product), image, datasheet_url, currency, availability (In Stock, On Order, Non-Stocked, Not Available ...), in_stock_quantity, on_order_quantity, on_order [{quantity, expected, expected_date}], factory_lead_time_weeks, lifecycle (e.g. End of Life, when Mouser marks it), price_breaks [{packaging (Cut Tape, Reel, MouseReel or null), quantity, unit_price}], minimum_order_quantity, order_multiple, reel_quantity, mousereel_available, has_alternative_packaging";

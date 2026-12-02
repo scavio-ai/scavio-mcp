@@ -25,7 +25,7 @@ const PRIVACY = "Most OLX sellers are private individuals: a seller name is retu
 const PRICE = "price has value, currency, negotiable, type (price, free, exchange or budget), label as shown and previous_value when the seller lowered it; when the site converts a price (olx.uz y.e. to UZS, EUR to RON on ro, USD / EUR to UAH on ua) value is the converted figure and original_value with original_currency keep what the seller entered";
 const ITEM = `id, url, title, description_snippet, ${PRICE}, salary (jobs: from, to, period, currency, gross), condition, params (key, name, value, normalized_value), category_id, location (city, district, region with their ids), created_at, refreshed_at, valid_to, status, is_promoted with promoted_position (the slot on the page), is_highlighted, is_business, olx_delivery and photos, seller (id; business_name for business sellers only)`;
 const GRID = `Items with ${ITEM}. Also total (the site's count; null on kz and uz once a search reaches 1000 ads), total_capped (true when there are more ads than the 1000 OLX lets anyone page through), total_pages, page, page_size, has_next_page, count, promoted_count, sort, applied_filters, country, language and currency`;
-const CHARGE = "1 credit. Failed upstream calls are not charged (they are retried automatically); a not-found is charged.";
+const CHARGE = "1 credit. Failed calls are not charged (they are retried automatically); a not-found is charged.";
 
 const country = () => z.enum(COUNTRIES).optional()
   .describe(`The OLX site: ${MARKETS}. Defaults to pl. Titles and labels come in the site's language, prices in its currency.`);

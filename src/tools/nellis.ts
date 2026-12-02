@@ -18,7 +18,7 @@ const FIRST =
 const NAME = "Nellis Auction";
 const LOCATIONS_TEXT =
   "Shopping locations (location, default las-vegas): las-vegas (Las Vegas, NV), phoenix (Phoenix, AZ), houston (Houston, TX), philadelphia (Philadelphia, PA; pickup in Delran, NJ), denver (Denver, CO) and dallas (Dallas, TX; run by Lots Of Auctions), 13 pickup warehouses in all. Every answer carries location {id, slug, name}.";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const FEES =
   'Fees as Nellis\'s FAQ and terms state them: a buyer\'s premium added to the winning bid ("typically 15% but may vary based on the auction event"; each item carries buyer_premium_percent), plus sales tax. Pickup only, no shipping.';
 const PRICES =

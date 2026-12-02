@@ -14,7 +14,7 @@ const SITE =
 const STORE_NOTE =
   "Prices are the online prices of the store you choose with store_id; without one, the site's default store (atacadaobr60, Vila Maria, Sao Paulo).";
 const COST =
-  "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged. Usually 2 to 20 s; allow a client timeout of at least 90 s.";
+  "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged. Usually 2 to 20 s; allow a client timeout of at least 90 s.";
 const CARD =
   "position, sku (what get_atacadao_product takes), product_id, name, brand, url, image, measurement_unit, unit_multiplier, units_per_box (the case size), reference_code, price (the unit price for 1 unit), price_tiers [{min_quantity, unit_price}] (every quantity tier the store gives, ascending; the unit price drops at larger quantities, e.g. from 6 or 10 units), bulk_unit_price (the unit price at the largest tier), online_exclusive_price, priced_store_id, categories [{name, path}] and collections [{id, name}]";
 const GRID = `Returns store_id, priced_store_id, page, page_size, total (the store's matching items), total_pages, has_more, count, sort, filters_applied, items [{${CARD}}] and notes. Items the chosen store does not sell are left out. There is no was-price: the quantity tiers are the deal. The price sorts follow the site's own order, which does not always follow the chosen store's price.`;

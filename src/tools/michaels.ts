@@ -17,7 +17,7 @@ const SELLERS = ["michaels", "marketplace", "michaels_pro"] as const;
 const DEAL_TYPES = ["sale", "new", "clearance", "great_buy"] as const;
 
 const NAME = "Michaels (michaels.com, the US and Canada arts and crafts retailer)";
-const CHARGES = "Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const CHARGES = "Failed calls and refused inputs are not charged; a not-found is charged.";
 const TWO = `Costs 2 credits (credits_used is what was charged). ${CHARGES}`;
 const PRICES =
   "Price and was price as Michaels shows them (was_price_text keeps its own Reg. label); discount_percent is computed by Scavio from the two. Prices are national per country (USD on www.michaels.com, CAD on canada.michaels.com): the store does not change them, the store matters for stock.";

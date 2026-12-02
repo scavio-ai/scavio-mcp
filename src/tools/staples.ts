@@ -17,7 +17,7 @@ const QUESTION_SORTS = ["newest", "most_answered"] as const;
 
 const NAME = "Staples (staples.com, the US office supply retailer; Staples Canada at staples.ca)";
 const ONE =
-  "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const PRICES =
   "Price and was price as Staples shows them (was_price is Staples' Regular price, given only when above the price); discount_percent is computed by Scavio from the two. Prices are national (USD): ZIP and store change availability, not price.";
 const NOT_AVAILABLE =

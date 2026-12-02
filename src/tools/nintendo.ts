@@ -30,7 +30,7 @@ const TYPES = ["game", "dlc", "bundle", "all"] as const;
 const PLATFORMS = ["switch", "switch_2"] as const;
 const RELEASE_TYPES = ["new", "upcoming"] as const;
 
-const CHARGE = "Costs 1 credit. Failed upstream calls are not charged; a not-found is charged.";
+const CHARGE = "Costs 1 credit. Failed calls are not charged; a not-found is charged.";
 const MARKET_LIST =
   "Americas: us (USD; en), ca (CAD; en or fr), mx (MXN; es), br (BRL; pt), ar (ARS), cl (CLP), co (COP), pe (PEN) (es). Europe, in the market's language: gb (GBP; en), ie (EUR; en), de and at (EUR; de), ch (CHF; de, fr or it), fr (fr), be (fr or nl), nl (nl), lu (fr), it (it), es (es), pt (pt) (EUR); au (AUD), nz (NZD), za (ZAR) (en). Europe without a Nintendo site of its own (the English European catalog with that country's own prices): pl (PLN), cz (CZK), se (SEK), no (NOK), dk (DKK), fi, sk, hu, ro, bg, gr, hr, si, ee, lv, lt, mt, cy (EUR) (en). Japan: jp (JPY; ja). Prices only: kr (KRW; ko), hk (HKD; zh), tw (TWD; zh), il (EUR; en, European item ids)";
 const MARKETS = `Markets (country, default us; language, default the market's first): ${MARKET_LIST}. ph (no Philippines item ids published yet), ru (no eShop), uk (use gb) and countries with no eShop data answer 400 before anything is charged. Every answer carries country, language, currency and region (americas, europe, japan or asia).`;

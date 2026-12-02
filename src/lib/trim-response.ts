@@ -54,7 +54,7 @@ export interface TrimOptions {
  * or a tool's `dropKeys`.
  */
 const GLOBAL_DROP_KEYS = new Set<string>([
-  // Session / tracking echoed back from the upstream request.
+  // Session / tracking echoed back from the fetch.
   "cookie",
   "tt_chain_token",
   "log_pb",

@@ -12,7 +12,7 @@ import { trimResponse } from "../lib/trim-response.js";
 const SITE =
   "C&A Brasil (cea.com.br, the Brazilian arm of the C&A fashion chain), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
 const COST =
-  "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const SLOW_TIME = "Listings are large: usually 5 to 100 s; allow a client timeout of at least 240 s.";
 const FAST_TIME = "Usually 2 to 15 s; allow a client timeout of at least 120 s.";
 const SIZE =

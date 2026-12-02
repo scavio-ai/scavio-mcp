@@ -61,7 +61,7 @@ const IDS =
 const ITEM =
   "product_id, price_group, title (in the request language), url, gender, price, promo_price, currency, discount_percent, on_sale, limited_offer, price_flags, flags (Uniqlo's raw flag codes), colors (code, display_code, name), sizes (code, name), lengths, rating, review_count, image, store_only";
 const LIST = "total, count, page, page_size, has_more, sort, facets";
-const charge = (cost: string) => `Costs ${cost}. Failed upstream calls are not charged; a not-found is charged.`;
+const charge = (cost: string) => `Costs ${cost}. Failed calls are not charged; a not-found is charged.`;
 const ONE = charge("1 credit");
 
 const country = (markets: readonly string[], description: string) =>

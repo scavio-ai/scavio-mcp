@@ -13,7 +13,7 @@ import { trimResponse } from "../lib/trim-response.js";
 const SITE =
   "QVC (qvc.com) and HSN (hsn.com), the video shopping networks of QVC Group; site qvc (default) or hsn; QVC markets us (qvc.com, USD), uk (qvcuk.com, GBP), de (qvc.de, EUR), it (qvc.it, EUR) and jp (qvc.jp, JPY); HSN is US only. Data comes in each storefront's language and currency";
 const ONE =
-  "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged. Usually 2 to 20 s: allow a client timeout of at least 90 s.";
+  "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged. Usually 2 to 20 s: allow a client timeout of at least 90 s.";
 const QVC_PRICE =
   "price is the current selling price; qvc_price is QVC's own everyday price; special_price names QVC's price code as given (TSV = Today's Special Value, SPB = Black Friday Sale, ...) with its window when given; easy_pay lists Easy Pay instalments as given.";
 const HSN_PRICE = "price is the current price; original_price is HSN's struck price; flexpay lists FlexPay instalments as given.";
@@ -171,7 +171,7 @@ export function registerQvcTools(server: McpServer, getClient: () => ScavioClien
 
   server.tool(
     "get_qvc_reviews",
-    `The first page of reviews of one product of QVC (qvc.com, us) or HSN (hsn.com), as the product page shows it: QVC the 8 newest, HSN the 12 highest rated. First page only: no paging, sort or star filter. Returns item_number, page, order, count, total (written reviews), average_rating, review_count (rating-only reviews included), ratings_only_count, rating_distribution, recommended_count, not_recommended_count, reviews [review_id, rating, title, text, submitted_at, recommended, syndicated, syndicated_from, helpful_votes, unhelpful_votes, pros, cons, verified_purchaser, badges, secondary_ratings, language, photo_count], questions_total and questions [question, submitted_at, answer_count, answers [answer, submitted_at, is_brand_answer]]. No reviewer names, nicknames or locations. Captured 2026-11-27: the Ninja Professional Plus Duo Blender (K82223) showed its 8 newest of 918 written reviews, 950 ratings averaging 4.67. Takes 20 to 60 s: allow a client timeout of at least 120 s. 1 credit (credits_used is what was charged); a not-found is charged, failed upstream calls and refused inputs are not.`,
+    `The first page of reviews of one product of QVC (qvc.com, us) or HSN (hsn.com), as the product page shows it: QVC the 8 newest, HSN the 12 highest rated. First page only: no paging, sort or star filter. Returns item_number, page, order, count, total (written reviews), average_rating, review_count (rating-only reviews included), ratings_only_count, rating_distribution, recommended_count, not_recommended_count, reviews [review_id, rating, title, text, submitted_at, recommended, syndicated, syndicated_from, helpful_votes, unhelpful_votes, pros, cons, verified_purchaser, badges, secondary_ratings, language, photo_count], questions_total and questions [question, submitted_at, answer_count, answers [answer, submitted_at, is_brand_answer]]. No reviewer names, nicknames or locations. Captured 2026-11-27: the Ninja Professional Plus Duo Blender (K82223) showed its 8 newest of 918 written reviews, 950 ratings averaging 4.67. Takes 20 to 60 s: allow a client timeout of at least 120 s. 1 credit (credits_used is what was charged); a not-found is charged, failed calls and refused inputs are not.`,
     {
       site,
       ...itemTarget,

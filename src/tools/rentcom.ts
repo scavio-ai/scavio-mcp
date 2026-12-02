@@ -28,7 +28,7 @@ const AMENITIES = [
 
 const FIRST = "Rent.com (rent.com) and Apartment Guide (apartmentguide.com, the same rentals), the US rental listing sites run by Redfin";
 const NAME = "Rent.com";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const NO_CONTACT = "No phone number, email or agent / landlord name is returned; management_company is given only for listings a property manager pays to list.";
 const CARD =
   "id (the input of get_rentcom_listing; ids of kind building are the input of get_rentcom_building), kind (listing or building), name, address, address_full, city, state, state_code, zip, latitude, longitude, property_type, price (lowest listed rent, USD a month), price_text, rent_min, rent_max, beds_min, beds_max, baths_min, baths_max, sqft_min, sqft_max, bed_text, bath_text, sqft_text, rent_by_beds [{beds, rent_min, rent_max, sqft_min, sqft_max}], units_available_text, availability, deals_text, deals [{category, description, expires}], special_terms, has_price_drops, price_drops (USD amounts), pet_friendly, amenities_highlighted, highlights, image, url, management_company, verified, private_listing, updated_at";

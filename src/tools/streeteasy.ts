@@ -33,7 +33,7 @@ const THIS_YEAR = new Date().getUTCFullYear();
 
 const FIRST = "StreetEasy (streeteasy.com, Zillow Group's New York City real estate site, covering NYC's five boroughs and North New Jersey)";
 const NAME = "StreetEasy";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const PEOPLE = "No agent or private landlord names, emails, phones or photos are returned; the brokerage is.";
 const CARD =
   "id (with listing_type, the input of get_streeteasy_listing), url, placement (organic, featured or sponsored: StreetEasy's paid placements come first), address, unit, area, area_id, zip, state, latitude, longitude, price (USD; rent per month), currency, sold_price, net_effective_rent, months_free, lease_term_months, total_monthly_price, price_change, beds, full_baths, half_baths, sqft, building_type, sale_type, status, available_date, off_market_date, is_new_development, furnished, has_videos, has_3d_tour, source_type, listed_by_owner, brokerage, open_house {start, end, appointment_only}, photo, photos";

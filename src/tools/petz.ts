@@ -11,7 +11,7 @@ import { trimResponse } from "../lib/trim-response.js";
 const SITE =
   "Petz (petz.com.br, the Brazilian pet store of Grupo Petz Cobasi), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
 const COST =
-  "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const LIST_TIME = "Listing pages are slow at the source: usually 50 to 150 s, up to about 245 s; allow a client timeout of at least 300 s.";
 const PAGE_TIME = "Usually 30 to 95 s; allow a client timeout of at least 300 s.";
 const ITEM =

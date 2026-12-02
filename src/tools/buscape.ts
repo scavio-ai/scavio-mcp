@@ -11,7 +11,7 @@ import { trimResponse } from "../lib/trim-response.js";
 
 const SITE = "Buscape and Zoom (buscape.com.br and zoom.com.br, Brazil's price comparison sites; one catalog with the same ids), Portuguese text, prices in BRL";
 const TAIL =
-  "(credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "(credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const ONE = `1 credit ${TAIL} Usually 1 to 9 s; allow a client timeout of at least 120 s.`;
 const ONE_PAGE = `1 credit ${TAIL} Usually 5 to 30 s, up to about 80 s when busy; allow a client timeout of at least 180 s.`;
 const NO_LINKS = "Store links are not returned.";

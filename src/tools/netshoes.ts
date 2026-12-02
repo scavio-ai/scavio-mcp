@@ -11,7 +11,7 @@ import { trimResponse } from "../lib/trim-response.js";
 const SITE =
   "Netshoes (netshoes.com.br, Brazil's sporting-goods store, part of Magalu), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
 const COST =
-  "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const LIST_TIME = "Usually 2 to 30 s (slower when the site is busy); allow a client timeout of at least 180 s.";
 const FAST_TIME = "Usually 2 to 10 s; allow a client timeout of at least 120 s.";
 const CARD =

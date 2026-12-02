@@ -30,7 +30,7 @@ const PATTERNS = [
 ] as const;
 
 const STORE = "thredUP's US store (thredup.com, USD; it ships to the US and Canada; no country input)";
-const CREDITS = "Costs 1 credit. Failed upstream calls are not charged; a not-found is charged.";
+const CREDITS = "Costs 1 credit. Failed calls are not charged; a not-found is charged.";
 const RETAIL =
   "estimated_retail is the estimated original retail price (thredUP's estimate; on Direct Listing items the seller enters it); percent_off is round((1 - price / estimated_retail) * 100), computed from the price and the estimated retail, null when there is no estimated retail or it is not above the price.";
 const SELLER_TEXT =

@@ -25,7 +25,7 @@ const PRODUCT_TYPES = ["tires", "wheels"] as const;
 const NAME =
   "Discount Tire (discounttire.com, the US tire and wheel retailer, America's Tire in parts of CA, PA, NJ and NY)";
 const ONE =
-  "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const PER_STORE =
   "Prices, stock and promotions are per store: send store (a store code) or zip (the nearest store is used), not both; the store used is echoed in store {store_code, brand (Discount Tire or America's Tire), name, location_name, address, city, state, zip, phone, distance_miles, chosen_by}. Price can differ between stores and is not different at every store: measured 2026-11-25, Michelin Defender 2 225/65R17 (item 108547) was $206 a tire at 9 stores in 8 states and $205 at an America's Tire store in New Jersey.";
 const NO_SET =

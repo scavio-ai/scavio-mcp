@@ -10,7 +10,7 @@ import { trimResponse } from "../lib/trim-response.js";
 
 const SITE =
   "B-Stock (bstock.com, the liquidation marketplace where retailers and brands sell customer returns and overstock by the pallet or truckload), as a visitor who is not signed in sees it";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const FAST = `${ONE} Usually 1 to 10 s; allow a client timeout of at least 180 s.`;
 const SLOW = `${ONE} Usually 3 to 45 s; allow a client timeout of at least 180 s.`;
 const MONEY =

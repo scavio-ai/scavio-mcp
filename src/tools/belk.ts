@@ -12,7 +12,7 @@ import { trimResponse } from "../lib/trim-response.js";
 
 const SITE = "Belk (belk.com, the US Southern department store), US only, prices in USD";
 const TAIL =
-  "credits_used is what was charged. Failed upstream calls and refused inputs are not charged; a not-found is charged what it spent. Usually 2 to 15 s; allow a client timeout of at least 90 s.";
+  "credits_used is what was charged. Failed calls and refused inputs are not charged; a not-found is charged what it spent. Usually 2 to 15 s; allow a client timeout of at least 90 s.";
 const TWO = `2 credits (${TAIL})`;
 const PRICES =
   "Prices are as belk.com shows them to visitors who are not signed in: original_price and sale_price {min, max}, on_sale, belk_rewards_tier_prices (Belk's Belk Rewards+ insider / premier / elite prices as shown there, when Belk lists them), coupons [{code, discount_percent, promo_price (Belk's own price with the code, as given), ends (as Belk writes it), requirement}] and promotions [{id, type, message}].";

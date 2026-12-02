@@ -22,7 +22,7 @@ const MAX_YEAR = new Date().getUTCFullYear() + 2;
 
 const FIRST = "Trulia (trulia.com, Zillow Group's home and neighborhood site)";
 const NAME = "Trulia";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const NO_PII = "No listing-agent names, phones, emails or license numbers and no reviewer names are returned; brokerage company names are.";
 const LISTING =
   "id, zpid (the input of get_trulia_property), building_id (rental buildings: also its input), url, status (for_sale, for_rent, sold, rented, off_market), listing_type, price (USD; sold rows read from the sale price Trulia prints), price_min, price_max (rental buildings), price_display, price_note (e.g. Total price) and price_note_details, currency, price_change_direction, address, street_address, city, state, zip_code, community_name, latitude, longitude, beds, beds_min, beds_max, baths, baths_min, baths_max, living_area (sqft), living_area_min, living_area_max, lot_size_display, home_type, tags, date_listed, sold_date, open_houses, brokerage (company), has_3d_tour, has_video, image, images";

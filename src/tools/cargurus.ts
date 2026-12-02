@@ -54,7 +54,7 @@ const EXTRA_FILTER_KEYS = [
 const FIRST = "CarGurus (cargurus.com, the car marketplace run by CarGurus, Inc., in the US, Canada and the UK)";
 const NAME = "CarGurus";
 const ONE =
-  "Costs 1 credit per request, also when a make or model name is resolved with a first page (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "Costs 1 credit per request, also when a make or model name is resolved with a first page (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const MARKETS =
   "Markets (market, default us): us = cargurus.com (USD, miles), us-es = its Spanish pages, ca = cargurus.ca (CAD, km), ca-fr = its French pages, uk = cargurus.co.uk (GBP, miles). Data comes in the market's language and currency; every answer carries market {market, country, language, currency, distance_unit}.";
 const DEAL =

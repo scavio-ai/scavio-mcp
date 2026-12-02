@@ -26,7 +26,7 @@ const GENDERS = ["male", "female", "unisex"] as const;
 const LANGUAGES = ["en", "en-US", "de", "fr", "it"] as const;
 const ROLES = ["seller", "buyer"] as const;
 
-const charge = (n: string) => `Costs ${n}. Failed upstream calls are not charged; a not-found is charged.`;
+const charge = (n: string) => `Costs ${n}. Failed calls are not charged; a not-found is charged.`;
 const LIST_CREDITS = charge("1 credit on us, gb, au, ie, ca, de, fr, it and 5 on nz");
 const FIRST_24 =
   "Only the first 24 results per query: Depop serves no next page, so narrow with filters, sort or a price range to reach more listings. price_asc / price_desc return Depop's first 24 for that order, in strict listing-price order (listings priced in another currency than the market's come last).";

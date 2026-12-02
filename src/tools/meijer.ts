@@ -11,7 +11,7 @@ import { trimResponse } from "../lib/trim-response.js";
 
 const SITE =
   "Meijer (meijer.com, the Midwest grocery and general-merchandise chain: Michigan, Ohio, Indiana, Illinois, Kentucky, Wisconsin; US only, USD)";
-const BILL = "1 credit. Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const BILL = "1 credit. Failed calls and refused inputs are not charged; a not-found is charged.";
 const SLOW = "Allow a client timeout of at least 180 s.";
 const STORE =
   "Meijer prices by store: prices, stock and aisles are those of the store_id you send, and they differ by store (Meijer Whole Milk, Gallon was $2.88 at Franklin IN, $2.99 at Jeffersonville IN and Cincinnati OH on 2026-11-28). store_requested is the store asked for, store_used {store_id, name} the store the page used, store_matches whether they agree; without store_id Meijer picks a store by location and store_used names it.";

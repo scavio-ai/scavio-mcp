@@ -68,7 +68,7 @@ const PRICES =
 const ITEM =
   "product_id, reference, display_reference, title (in the request language), url, seo_slug, section, family, subfamily, price, old_price, discount_percent, currency, availability, colors (product_id, color_id, name, price, old_price, discount_percent, availability, tags), additional_colors, tags and image";
 const CN = "China (cn) costs 1 credit per call instead of 2.";
-const CHARGE = `Failed upstream calls are not charged; a not-found is charged. ${CN}`;
+const CHARGE = `Failed calls are not charged; a not-found is charged. ${CN}`;
 
 const country = (markets: readonly string[], description: string) =>
   z.enum(markets as unknown as [string, ...string[]]).optional().describe(description);

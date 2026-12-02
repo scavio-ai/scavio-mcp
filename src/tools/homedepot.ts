@@ -9,7 +9,7 @@ import { trimResponse } from "../lib/trim-response.js";
 // the model set it or not. That matters more here than elsewhere: Home Depot
 // does NOT fall back on an unknown sort — it answers 200 with an empty page
 // that is still billed — so a bad value costs credits and returns
-// nothing. Upstream defaults are documented in the describe text instead.
+// nothing. Site defaults are documented in the describe text instead.
 //
 // Shapes mirror backend/src/routes/homedepot.ts + homedepot-ca.ts. `country`
 // is optional and absent by default, so a US call posts exactly what it did

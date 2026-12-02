@@ -19,7 +19,7 @@ const STATUSES = ["on_sale", "sold", "all"] as const;
 const SORTS = ["relevance", "newest", "price_asc", "price_desc", "likes", "recently_sold"] as const;
 const SHIPPING = ["free", "buyer_pays"] as const;
 
-const CHARGE = "Costs 1 credit. Failed upstream calls are not charged; a not-found is charged.";
+const CHARGE = "Costs 1 credit. Failed calls are not charged; a not-found is charged.";
 const IDS = "Item, category, brand and seller ids are per market: an id from us is not valid on jp (a not-found, charged).";
 const JP =
   "jp data is in Japanese as sellers wrote it (not translated), prices in yen; jp answers are slower than us (typically 10-20 s, up to about a minute).";

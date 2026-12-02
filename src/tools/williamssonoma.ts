@@ -21,11 +21,11 @@ const SITE =
 const WHERE = "Every answer carries brand, brand_name, market, currency, language and host, plus notes.";
 const NATIONAL = "Prices are the brand's online prices in the market's currency, the same at every ZIP code and store.";
 const ONE =
-  "1 credit (credits_used is what was charged). A not-found is charged; failed upstream calls and refused inputs are not. Usually 1 to 20 s (product pages up to 50 s): allow a client timeout of at least 150 s.";
+  "1 credit (credits_used is what was charged). A not-found is charged; failed calls and refused inputs are not. Usually 1 to 20 s (product pages up to 50 s): allow a client timeout of at least 150 s.";
 const FIVE =
-  "5 credits (credits_used is what was charged). A not-found is charged; failed upstream calls and refused inputs are not. Usually 15 to 60 s: allow a client timeout of at least 150 s.";
+  "5 credits (credits_used is what was charged). A not-found is charged; failed calls and refused inputs are not. Usually 15 to 60 s: allow a client timeout of at least 150 s.";
 const REVIEW_COST =
-  "1 credit (credits_used is what was charged). A not-found is charged; failed upstream calls and refused inputs are not. Usually 25 to 60 s: allow a client timeout of at least 150 s.";
+  "1 credit (credits_used is what was charged). A not-found is charged; failed calls and refused inputs are not. Usually 25 to 60 s: allow a client timeout of at least 150 s.";
 const LISTING =
   "page (1), page_size, total, count, items [position, product_id (what get_williamssonoma_product takes), name, url, leader_sku, image, price_min, price_max, regular_price_min, regular_price_max, sale_price_min, sale_price_max, price_type (regular, limited_time_offer or set_savings), max_discount_percent, flags, more_swatches], facets [{name, label, type, options [{value, label, count}], min / max on a price range}], sort_options, related_searches. Page 1 (20 products) as the site lists it, prices as numbers in the market's currency";
 

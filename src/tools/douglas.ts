@@ -21,7 +21,7 @@ const FIRST =
 const NAME = "Douglas";
 const MARKET_TEXT =
   "Markets (market, default de): de (Germany), at (Austria), ch-de / ch-fr (Switzerland, German / French, CHF), nl (Netherlands), be-nl / be-fr (Belgium, Dutch / French), es (Spain), it (Italy), pl (Poland, PLN), cz (Czechia, CZK), sk (Slovakia), hu (Hungary, HUF), ro (Romania, RON), lt (Lithuania); the rest in EUR. Names and texts come in the storefront's language; prices are numbers in its currency, and prices and assortment differ per storefront.";
-const BILL = "Failed upstream calls and refused inputs are not charged; a not-found is charged (credits_used is what was charged).";
+const BILL = "Failed calls and refused inputs are not charged; a not-found is charged (credits_used is what was charged).";
 const CREDIT = "Costs 1 credit (2 on it).";
 const SLOW = "Slow: a listing page takes 5 to 210 seconds: allow up to 4 minutes.";
 const TILE =

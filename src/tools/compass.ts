@@ -16,7 +16,7 @@ const PROPERTY_TYPES = ["homes", "condos", "townhomes", "co_ops", "multi_family"
 
 const FIRST = "Compass (compass.com, the US real estate brokerage)";
 const NAME = "Compass";
-const TWO = "Costs 2 credits (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const TWO = "Costs 2 credits (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const NO_PII = "No agent names, emails, phones, license numbers or photos are returned; the listing brand (Compass, Corcoran, Coldwell Banker, Sotheby's International Realty) is.";
 const CARD =
   "id (the input of get_compass_listing), url, property_url, address, neighborhood, city, state, zip, latitude, longitude, price (USD; rent per month on for_rent), price_text, price_period, currency, beds, baths, baths_detail, sqft, lot_size, property_types, status (active, pending, sold, coming_soon), status_code, sold_date, brand, badges, open_houses [{start, end, by_appointment_only, virtual}], photo, thumbnail";

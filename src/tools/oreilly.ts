@@ -19,8 +19,8 @@ const LEVELS = ["types", "years", "makes", "models", "submodels", "engines", "re
 const MX_STATES = ["agu", "bcs", "col", "gua", "jal", "mic", "nay", "sin", "son"] as const;
 
 const NAME = "O'Reilly Auto Parts (oreillyauto.com, the US auto parts retailer)";
-const CREDITS = "Costs 2 credits. Failed upstream calls and refused inputs are not charged; a not-found is charged.";
-const CHARGES = "Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const CREDITS = "Costs 2 credits. Failed calls and refused inputs are not charged; a not-found is charged.";
+const CHARGES = "Failed calls and refused inputs are not charged; a not-found is charged.";
 const PRICES =
   "Prices are as O'Reilly shows them for the store it assigns to the request: every answer names that store in priced_for {store_id, address, city, state, zip}. O'Reilly prices differ by store and there is no store or ZIP input for prices, so two calls can be priced for different stores; never report a price as national. Availability is as O'Reilly reports it, not a promise.";
 const NOT_AVAILABLE =
@@ -238,7 +238,7 @@ export function registerOreillyTools(server: McpServer, getClient: () => ScavioC
 
   server.tool(
     "get_oreilly_deals",
-    `${NAME}'s coupons, offers and promotions page plus its deals menu: country, count, offers [{section, title, code (a promo code the offer text names), validity_text, details, url, image, image_text}], highlights [{title, description, url}], by_category [{title, url}]. Titles, details and validity are O'Reilly's free text. Costs 4 credits. Failed upstream calls and refused inputs are not charged.`,
+    `${NAME}'s coupons, offers and promotions page plus its deals menu: country, count, offers [{section, title, code (a promo code the offer text names), validity_text, details, url, image, image_text}], highlights [{title, description, url}], by_category [{title, url}]. Titles, details and validity are O'Reilly's free text. Costs 4 credits. Failed calls and refused inputs are not charged.`,
     {},
     post("deals"),
   );

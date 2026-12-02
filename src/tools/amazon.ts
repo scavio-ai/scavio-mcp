@@ -7,7 +7,7 @@ import { trimResponse, type TrimOptions } from "../lib/trim-response.js";
 // Amazon changed and now returns a normalized shape
 // instead of the old raw passthrough. Two consequences for these tool schemas:
 //
-// 1. Eleven params were removed because the current upstream has no equivalent:
+// 1. Eleven params were removed because the current source site has no equivalent:
 //    sort_by, pages, category_id, merchant_id, language, currency, device,
 //    zip_code, autoselect_variant, and the domain/start_page aliases. sort_by is
 //    the one worth calling out - the marketplace accepts every sort value and

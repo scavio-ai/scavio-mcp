@@ -11,7 +11,7 @@ import { trimResponse } from "../lib/trim-response.js";
 // must differ from pickup. No zod `.default()`: the MCP SDK would post a defaulted field on every call.
 
 const SITE = "U-Haul (uhaul.com, the US and Canada truck rental and self-storage company)";
-const ONE = "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const MARKET = "The market (US: USD and miles, or Canada: CAD and km) follows the place.";
 
 const LANGUAGES = ["en", "es", "fr"] as const;

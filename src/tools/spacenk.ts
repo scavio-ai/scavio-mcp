@@ -18,7 +18,7 @@ const REVIEW_SORTS = ["newest", "most_helpful", "highest_rating", "lowest_rating
 const FIRST = "Space NK (spacenk.com, the London-based luxury beauty retailer, owned by Ulta Beauty)";
 const MARKETS =
   "Markets (market, default uk): uk (United Kingdom, GBP), ie (Ireland, EUR), nl (Netherlands, EUR, Dutch copy), au (Australia, AUD), each in its own currency as Space NK prices it. Not offered (400, not charged): us (Space NK's US path shows UK prices), de, ca.";
-const BILL = "Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const BILL = "Failed calls and refused inputs are not charged; a not-found is charged.";
 const ONE = `Costs 1 credit (credits_used is what was charged). ${BILL}`;
 const TILE =
   "product_id, sku (the shade / size the tile shows), name, brand, url, image, price, list_price (struck-through price), currency, on_sale, discount_badge (e.g. 25% OFF), promo_badges (e.g. FREE GIFT), badges (e.g. Trending this week, new shade), rating, review_count, in_stock, availability, stock_count (online stock of the shade / size shown)";

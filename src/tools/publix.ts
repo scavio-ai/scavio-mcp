@@ -12,7 +12,7 @@ import { trimResponse } from "../lib/trim-response.js";
 const SORTS = ["relevance", "featured", "name_asc", "name_desc", "popularity", "savings_amount", "most_viewed"] as const;
 const SECTIONS = ["subs", "all"] as const;
 
-const CHARGE = "Failed upstream calls are not charged (they are retried automatically); a not-found is charged. 1 credit.";
+const CHARGE = "Failed calls are not charged (they are retried automatically); a not-found is charged. 1 credit.";
 const STORE = "Store-scoped: aisles, promotions and prices are those of the store_id you send (from find_publix_stores), echoed in store (id, name). Prices differ by store.";
 const PRICES =
   "Publix shows prices online only for items on sale and for order-ahead (deli and bakery) items, so price is a number only when the site shows one and null otherwise; it is never estimated (no regular shelf prices). price_text is the price as shown ('$5.49/lb', '3 for $10.00'), price_unit lb when per pound, bundle {quantity, price} for multi-buys, starting_price for 'Starts at' items, regular_price the crossed-out price.";

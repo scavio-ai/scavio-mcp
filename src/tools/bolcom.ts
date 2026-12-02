@@ -19,7 +19,7 @@ const LIST_SORTS = ["popularity", "price_asc", "price_desc", "rating", "wishlist
 const CONDITIONS = ["new", "refurbished", "second_hand"] as const;
 const DELIVERY = ["today", "tomorrow", "evening", "sunday", "free_shipping"] as const;
 
-const CHARGE = "Costs 2 credits. Failed upstream calls are not charged; a not-found is charged.";
+const CHARGE = "Costs 2 credits. Failed calls are not charged; a not-found is charged.";
 const STORES =
   "Storefronts: nl-nl (bol.com Netherlands, Dutch), be-nl (Belgium, Dutch) and be-fr (Belgium, French), all EUR. Every answer carries country, language, storefront and currency.";
 const IDS =
@@ -102,7 +102,7 @@ export function registerBolcomTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_bolcom_product",
-    `One bol.com product by product_id, link or EAN, the competitor-price call: product_id, ean, title, subtitle, brand, description (plain text), specifications (group, name, key, value), category_path, buy_box (offer_id, price, reference_price and reference_price_type, discount_percent, condition, seller with seller_id, name, sold_by_bol, rating out of 10 and top_seller, shipping_cost, delivery_text, delivery_date, low_stock, labels), offer_count, cheapest_new, fastest_new (price and delivery promise), cheapest_second_hand, refurbished (grades with their cheapest offer), energy_label, images, video, series, rating (average, count, 1-5 distribution), review_topics and review_summary (bol's own AI-generated summaries; review_summary can be null), reviews (the first 10 as bol shows them, pooled across the product family, each with the product_id it was written for: rating, title, text, pros, cons, verified, is_translated, date, helpful counts; no reviewer names), more_reviews. By EAN the answer adds requested_ean. The 10 lowest-priced offers are on get_bolcom_offers. An unknown product answers 404 (charged). ${PRICES} ${IDS} ${BEFR} ${NOT_BUILT} ${STORES} Costs 2 credits (4 by EAN: a search plus the product page, billed on actual cost). Failed upstream calls are not charged; a not-found is charged.`,
+    `One bol.com product by product_id, link or EAN, the competitor-price call: product_id, ean, title, subtitle, brand, description (plain text), specifications (group, name, key, value), category_path, buy_box (offer_id, price, reference_price and reference_price_type, discount_percent, condition, seller with seller_id, name, sold_by_bol, rating out of 10 and top_seller, shipping_cost, delivery_text, delivery_date, low_stock, labels), offer_count, cheapest_new, fastest_new (price and delivery promise), cheapest_second_hand, refurbished (grades with their cheapest offer), energy_label, images, video, series, rating (average, count, 1-5 distribution), review_topics and review_summary (bol's own AI-generated summaries; review_summary can be null), reviews (the first 10 as bol shows them, pooled across the product family, each with the product_id it was written for: rating, title, text, pros, cons, verified, is_translated, date, helpful counts; no reviewer names), more_reviews. By EAN the answer adds requested_ean. The 10 lowest-priced offers are on get_bolcom_offers. An unknown product answers 404 (charged). ${PRICES} ${IDS} ${BEFR} ${NOT_BUILT} ${STORES} Costs 2 credits (4 by EAN: a search plus the product page, billed on actual cost). Failed calls are not charged; a not-found is charged.`,
     {
       product_id: productId(),
       url: z.string().min(20).max(500).optional()

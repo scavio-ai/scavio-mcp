@@ -11,7 +11,7 @@ import { trimResponse } from "../lib/trim-response.js";
 const SITE =
   "Centauro (centauro.com.br, the sporting-goods retailer of Grupo SBF), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
 const COST =
-  "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const LIST_TIME = "Usually 10 to 45 s; allow a client timeout of at least 150 s.";
 const FAST_TIME = "Usually 2 to 20 s; allow a client timeout of at least 120 s.";
 const CARD =

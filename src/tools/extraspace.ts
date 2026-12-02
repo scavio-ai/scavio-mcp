@@ -17,7 +17,7 @@ const REVIEW_SORTS = ["recent", "oldest", "rating_desc", "rating_asc"] as const;
 
 const FIRST = "Extra Space Storage (extraspace.com, the US self-storage REIT)";
 const NAME = "Extra Space";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const PRICES =
   "Prices are monthly USD and labelled as the facility pages label them: in_store_price (IN STORE) and web_rate (WEB RATE); a price Extra Space does not give is null.";
 const CARD =

@@ -15,7 +15,7 @@ const SERVICE_TYPES = ["delivery", "pickup", "instore"] as const;
 const SORTS = ["best_match", "price_asc", "price_desc"] as const;
 
 const NAME = "Instacart (instacart.com, the US and Canada grocery delivery and pickup marketplace)";
-const CREDITS = "Costs 1 credit. Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const CREDITS = "Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.";
 const MARKET = "country, language, currency, zip, place (Instacart's name for the ZIP)";
 const PRICED_FOR =
   "priced_for {retailer_id, retailer_slug, retailer_name, service_type, shop_id, retailer_location_id, zip, pricing_label (the retailer's pricing statement as Instacart shows it, e.g. Prices are higher than your local warehouse.)}";
@@ -64,7 +64,7 @@ export function registerInstacartTools(server: McpServer, getClient: () => Scavi
 
   server.tool(
     "search_instacart",
-    `Search one store on ${NAME} at a ZIP: sort by price, filter to sale items or a brand, page through every match, for delivery, pickup or in-store prices. Returns query, sort, on_sale, brand_id, page, limit, ${LIST}, brand_filters [{brand_id, name}]. A retailer that does not serve the ZIP (or not in that service type) is a charged 404. ${PRICES} ${NOT_AVAILABLE} Costs 3 credits (2 when the page fits in Instacart's first answer). Failed upstream calls and refused inputs are not charged.`,
+    `Search one store on ${NAME} at a ZIP: sort by price, filter to sale items or a brand, page through every match, for delivery, pickup or in-store prices. Returns query, sort, on_sale, brand_id, page, limit, ${LIST}, brand_filters [{brand_id, name}]. A retailer that does not serve the ZIP (or not in that service type) is a charged 404. ${PRICES} ${NOT_AVAILABLE} Costs 3 credits (2 when the page fits in Instacart's first answer). Failed calls and refused inputs are not charged.`,
     {
       query: z.string().min(1).max(200).describe("Search keywords, e.g. yogurt (French keywords with language fr, e.g. lait)."),
       retailer,
@@ -84,7 +84,7 @@ export function registerInstacartTools(server: McpServer, getClient: () => Scavi
 
   server.tool(
     "get_instacart_cross_search",
-    `One query across up to 10 stores delivering to a US ZIP on ${NAME}, each store's first matching products priced for delivery from that store (us only). Returns ${MARKET}, query, service_type, max_retailers, items_per_retailer, retailers_matched (stores Instacart found matches at, up to 50), count, groups [{retailer_id, retailer_slug, retailer_name, shop_id, retailer_location_id, no_markups, matches, count, items [{${ITEM}}]}], note. Stores come in Instacart's order. ${PRICES} Costs 3 credits for up to 5 stores, 4 for 6 to 10. Failed upstream calls and refused inputs are not charged.`,
+    `One query across up to 10 stores delivering to a US ZIP on ${NAME}, each store's first matching products priced for delivery from that store (us only). Returns ${MARKET}, query, service_type, max_retailers, items_per_retailer, retailers_matched (stores Instacart found matches at, up to 50), count, groups [{retailer_id, retailer_slug, retailer_name, shop_id, retailer_location_id, no_markups, matches, count, items [{${ITEM}}]}], note. Stores come in Instacart's order. ${PRICES} Costs 3 credits for up to 5 stores, 4 for 6 to 10. Failed calls and refused inputs are not charged.`,
     {
       query: z.string().min(1).max(200).describe("Search keywords, e.g. milk."),
       zip,

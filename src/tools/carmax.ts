@@ -19,7 +19,7 @@ const MAX_YEAR = new Date().getUTCFullYear() + 2;
 
 const FIRST = "CarMax (carmax.com, the largest US used-car retailer, with 263 stores in 42 states and no-haggle prices)";
 const NAME = "CarMax";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const NO_VIN = "No VIN is returned.";
 const CAR =
   "stock_number (the input of get_carmax_listing and get_carmax_photos), url, year, make, model, trim, body, price (CarMax's no-haggle price, USD), original_price and price_drop (as CarMax gives them), currency, mileage, exterior_color, interior_color, transmission, drivetrain, engine_type, engine_size, cylinders, horsepower, mpg_city, mpg_highway, battery_range_miles, vehicle_size, vehicle_types, features, highlighted_features, packages, feature_score, prior_uses, store {id, name, city, state}, distance_miles (from zip), shipping {fee (USD, to zip), text, type, transferable, arrival, min_days, max_days}, model_rating {average, count} (owner reviews of that model-year), badge, new_arrival, coming_soon, reserved, saleable, made_saleable_at, photo";

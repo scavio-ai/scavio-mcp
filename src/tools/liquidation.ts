@@ -12,7 +12,7 @@ import { trimResponse } from "../lib/trim-response.js";
 
 const SITE =
   "Liquidation.com (liquidation.com, the US online liquidation auction site of Liquidity Services, where retailers, brands and marketplace sellers sell customer returns, overstock and shelf pulls by the package, pallet or truckload), as a visitor who is not signed in sees it";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const SLOW = `${ONE} Usually 3 to 60 s; allow a client timeout of at least 180 s.`;
 const FAST = `${ONE} Usually 1 to 10 s; allow a client timeout of at least 180 s.`;
 const MONEY =

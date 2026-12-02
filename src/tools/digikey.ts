@@ -12,7 +12,7 @@ import { trimResponse } from "../lib/trim-response.js";
 
 const SITE =
   "DigiKey (digikey.com, the electronic component distributor; digikey.ca CAD and digikey.de EUR by country), prices as DigiKey lists them to a visitor who is not signed in, with price breaks per packaging. Stock is one number for every market, as the page shows it when fetched";
-const BILL = "credits_used is what was charged. Failed upstream calls and refused inputs are not charged; a not-found is charged what it spent.";
+const BILL = "credits_used is what was charged. Failed calls and refused inputs are not charged; a not-found is charged what it spent.";
 const SLOW = "Usually 10 to 40 s, up to about 200 s when DigiKey is slow; allow a client timeout of at least 300 s.";
 const ITEM =
   "position, product_id, digikey_part_number, digikey_part_number_packaging, mpn, manufacturer, manufacturer_id, description, url, image, datasheet_url, rohs_compliant, quantity_available, stock [{label, quantity}] (DigiKey, factory and marketplace stock as the row lists them), unit_price, pricing [{packaging, min_order_quantity, unit_price, price_breaks [{quantity, unit_price, extended_price}]}], product_status, series, packaging, tariff_note, specs [{id, name, value}]";

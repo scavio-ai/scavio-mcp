@@ -20,7 +20,7 @@ const MAX_YEAR = new Date().getUTCFullYear() + 2;
 
 const FIRST = "Movoto (movoto.com, the US home search site owned by Lower)";
 const NAME = "Movoto";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const NO_PII = "No listing-agent names, phones, emails or license numbers are returned; brokerage company names are (a brokerage label that is a person's name is null).";
 const CARD =
   "id, property_id, url, path (the input of get_movoto_property), status, status_code, is_sold, is_rental, price (USD; monthly rent on rentals), sold_price (null in non-disclosure states such as Texas), currency, sold_date, list_date, days_on_movoto, price_change, price_changed_date, beds, baths, sqft, lot_sqft, year_built, hoa_fee_monthly, garage_spaces, property_type, property_type_label, mls_number, mls_id, brokerage, address {street, unit, city, state, zip, county, neighborhood, full}, latitude, longitude, photo, photo_count, open_houses [{date, start_time, end_time}], has_3d_tour, has_video_tour";

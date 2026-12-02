@@ -12,7 +12,7 @@ import { trimResponse } from "../lib/trim-response.js";
 const SITE =
   "Natura (the Brazilian beauty brand of Natura &Co) on its own storefronts in Brazil, Argentina, Chile, Colombia, Mexico and Peru (country), text in the market's language, prices in its currency";
 const ONE =
-  "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged. Usually 2 to 30 s, up to a minute for pages of 100; allow a client timeout of at least 120 s.";
+  "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged. Usually 2 to 30 s, up to a minute for pages of 100; allow a client timeout of at least 120 s.";
 const PRICES =
   "Prices are as Natura shows them to a visitor who is not signed in: no consultant prices, no regional prices by CEP / postal code.";
 const CARD =

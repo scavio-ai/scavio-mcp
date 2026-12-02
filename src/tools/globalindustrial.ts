@@ -12,7 +12,7 @@ import { trimResponse } from "../lib/trim-response.js";
 const SITE =
   "Global Industrial (globalindustrial.com, the US industrial-equipment and MRO supplier; Global Industrial Canada at globalindustrial.ca with market ca), prices as shown to a visitor who is not signed in, in USD (us) or CAD (ca)";
 const COST =
-  "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged. Usually 5 to 60 s; allow a client timeout of at least 180 s.";
+  "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged. Usually 5 to 60 s; allow a client timeout of at least 180 s.";
 const PRICES =
   "price is the price of one selling unit (a pack or case where package_quantity is above 1) and unit_price the price per piece; quantity_breaks [{qty_start, qty_end, unit_price, package_price}] are the site's volume prices, counted in selling units. A MAP-priced item shows 'See price in cart' on the site instead of a price: its price fields are null and map_pricing is true. msrp is a list price Global Industrial does not show on the page, and it can sit below the price.";
 const ITEM =

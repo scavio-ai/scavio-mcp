@@ -17,7 +17,7 @@ const ACCESSIBILITY = ["physical", "visual_hearing"] as const;
 
 const FIRST = "AffordableHousing.com (affordablehousing.com, the US affordable and Section 8 rental site run by Affordable Housing Network)";
 const NAME = "AffordableHousing.com";
-const BILL = "credits_used is what was charged. Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const BILL = "credits_used is what was charged. Failed calls and refused inputs are not charged; a not-found is charged.";
 const ONE = `Costs 1 credit. ${BILL}`;
 const TWO = `Costs 2 credits. ${BILL}`;
 const NO_PII = "Private landlords are never named and their contact details are never returned; phone numbers and email addresses are cut out of listing text.";

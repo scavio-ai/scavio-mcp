@@ -11,7 +11,7 @@ import { trimResponse } from "../lib/trim-response.js";
 
 const SITE =
   "SupplyHouse.com (supplyhouse.com, the US online plumbing, HVAC and electrical supply store), United States, prices in USD as supplyhouse.com shows them to a visitor who is not signed in";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const SLOW = "SupplyHouse pages are slow: usually 20 to 120 s, up to about 240 s; allow a client timeout of at least 250 s.";
 const PRICES =
   "unit_price is the price of one piece (each); box_price the price of one box of box_quantity pieces; *_special_price a sale price when SupplyHouse shows one (discount_reason says why); price_tiers [{tier, quantity_break, price, special_price}] SupplyHouse's quantity-break prices as given; price_hidden true when SupplyHouse does not show the price on the page (no price returned).";

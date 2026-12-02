@@ -24,7 +24,7 @@ const SORTS = ["distance", "start_date", "end_date", "newest", "most_pictures"] 
 
 const FIRST = "EstateSales.net (estatesales.net, the US estate sale directory run by Vintage Software)";
 const NAME = "EstateSales.net";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const PRIVATE =
   "Private sellers are never identified: a private sale gives its city, state and ZIP only (no name, phone, street address or coordinates). A company's name, phones, website and address are its public business contact.";
 const DATES =

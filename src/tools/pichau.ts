@@ -12,7 +12,7 @@ import { trimResponse } from "../lib/trim-response.js";
 const SITE =
   "Pichau (pichau.com.br, Brazil's PC-parts store), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
 const COST =
-  "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const FAST_TIME = "Usually 2 to 8 s; allow a client timeout of at least 60 s.";
 const PAGE_TIME = "Usually 5 to 60 s; allow a client timeout of at least 240 s.";
 const LIST_TIME = "Listing pages took 5 to 170 s in Black Friday week (2026-11-27); allow a client timeout of at least 240 s.";

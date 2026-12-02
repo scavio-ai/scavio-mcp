@@ -28,7 +28,7 @@ const ITEM_FIELDS = "id (for get_fanatics_product and get_fanatics_reviews), tit
 const GRID = `Items with ${ITEM_FIELDS}. Also returns total (the US site counts at most 9000: total_capped is true when the real number is 9000 or more), page, page_size, total_pages, the sort, every facet (id, label, values with label, filter, value and count: send {filter: value} in filters), country, language, currency, site and data_as_of (when Fanatics built the page; listings can be a few minutes old)`;
 const GRID_SHORT = "The same item fields, totals (9000 cap on the US site), facets and data_as_of as search_fanatics";
 const WHERE = `Storefronts (country): ${MARKETS}. US league stores (site): ${STORES}.`;
-const CHARGE = "Failed upstream calls are not charged (they are retried automatically); a not-found is charged. 1 credit.";
+const CHARGE = "Failed calls are not charged (they are retried automatically); a not-found is charged. 1 credit.";
 
 const country = () => z.enum(COUNTRIES).optional()
   .describe(`The storefront: ${MARKETS}. Defaults to us. Titles come in the storefront's language, prices in its currency.`);

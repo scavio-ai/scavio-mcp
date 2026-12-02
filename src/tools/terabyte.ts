@@ -11,7 +11,7 @@ import { trimResponse } from "../lib/trim-response.js";
 const SITE =
   "Terabyteshop (terabyteshop.com.br, Brazil's PC-parts store), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
 const COST =
-  "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const SLOW_TIME = "Usually 5 to 30 s, up to about 90 s; allow a client timeout of at least 180 s.";
 const FAST_TIME = "Usually 2 to 6 s; allow a client timeout of at least 60 s.";
 const ITEM =

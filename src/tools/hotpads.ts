@@ -17,7 +17,7 @@ const AMENITIES = ["parking", "furnished"] as const;
 
 const FIRST = "HotPads (hotpads.com, Zillow Group's rental search site)";
 const NAME = "HotPads";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const NO_PII = "Landlord and agent names, phones and emails are not returned; company_name is given for property-managed listings.";
 const CARD =
   "alias (the listing_alias of get_hotpads_fees), url (the url of get_hotpads_listing), property_type, listing_type, title, unit, address {street, city, state, zip}, beds_min, beds_max, baths_min, baths_max, sqft_min, sqft_max, price_min, price_max, currency, unit_count, new_unit_count, price_drop_count, special_offer, tags (HotPads' card tags, e.g. New Today, Price Drop), labels, total_monthly_price, room {furnished, private_bath, roommates, room_sqft}, photo_count, photos, activated, updated";

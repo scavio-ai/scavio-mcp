@@ -31,7 +31,7 @@ const LANGUAGES = [
 const SORTS = ["relevance", "newest", "price_asc", "price_desc"] as const;
 const DEPARTMENTS = ["women", "men", "kids", "baby", "home"] as const;
 
-const charge = (n: number) => `Costs ${n} credit${n === 1 ? "" : "s"}. Failed upstream calls are not charged; a not-found is charged.`;
+const charge = (n: number) => `Costs ${n} credit${n === 1 ? "" : "s"}. Failed calls are not charged; a not-found is charged.`;
 const CHARGE = charge(1);
 const MARKET_LIST =
   "us (USD), ca (CAD; en or fr), mx (MXN; es), gb (GBP), ie (EUR; en), de and at (EUR; de), ch (CHF; de, fr or it), fr (EUR), be (EUR; nl or fr), nl, it, es, pt (EUR), se (SEK; sv), fi (EUR; fi or sv), dk (DKK; da), no (NOK), pl (PLN), cz (CZK; cs), sk (EUR), hu (HUF), ro (RON), bg (EUR), gr (EUR; el), rs (RSD; sr), tr (TRY), ua (UAH; uk), il (ILS; he), hk and mo (HKD; zh or en), tw (TWD; zh or en), jp (JPY; ja), kr (KRW; ko), in (INR), my (MYR), ph (PHP), sg (SGD) (en), vn (VND; vi), au (AUD); and hr, cy, ee, lv, lt, lu, si on H&M's shared English EUR store (the answer says store \"eu\")";

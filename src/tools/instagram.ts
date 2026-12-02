@@ -5,7 +5,7 @@ import { handleApiError } from "../lib/tool-error.js";
 import { trimResponse } from "../lib/trim-response.js";
 
 /**
- * Result lists that `count` caps in the MCP output. Upstream treats count as
+ * Result lists that `count` caps in the MCP output. The source site treats count as
  * best effort (count=3 returned 12 posts), so it is enforced here. Responses
  * are also deduplicated (items vs raw edges vs the raw envelope) and
  * records projected to agent-useful fields, see src/lib/trim-platforms.ts.
@@ -47,7 +47,7 @@ export function registerInstagramTools(server: McpServer, getClient: () => Scavi
       user_id: z.string().optional()
         .describe("Numeric user ID."),
       count: z.number().int().min(1).max(50).default(12)
-        .describe("Max posts returned; upstream may fetch more, extras are trimmed."),
+        .describe("Max posts returned; the source may return more, extras are trimmed."),
       cursor: z.string().optional()
         .describe("pagination_token from previous response."),
     },

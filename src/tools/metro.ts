@@ -10,7 +10,7 @@ import { trimResponse } from "../lib/trim-response.js";
 // SDK would post a defaulted field on every call.
 
 const SITE = "METRO / Makro (METRO AG's cash-and-carry wholesale online shops across Europe)";
-const BILL = "1 credit. Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const BILL = "1 credit. Failed calls and refused inputs are not charged; a not-found is charged.";
 const MARKETS =
   "Prices are shown to visitors in nl, es, bg, hu, kz, md, pl, ro, rs and ua, each in its own currency (EUR, HUF, KZT, MDL, PLN, RON, RSD, UAH); fr shows non-food prices only (food prices are for logged-in customers); de, at, hr, cz, it, pt, sk and tr show prices to registered business customers only, so their answers carry the catalog with every price null (price_visible false, price_hidden_reason login_required). Names come in the market's language as the shop writes them.";
 const STORE =

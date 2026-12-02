@@ -21,7 +21,7 @@ const GENRE_LISTS = ["popular", "most_read"] as const;
 
 const FIRST = "Goodreads (goodreads.com, Amazon's book community)";
 const NAME = "Goodreads";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const NO_PII = "Reviewer names, avatars and profile links are never returned (profile links are cut out of review text).";
 const BOOK_CARD = "book_id, work_id, title, url, cover_url, author {author_id, name, url, goodreads_author}, rating (0-5), ratings_count";
 const REVIEW = "{review_id, rating (1-5; null when the reader gave no stars), created_at, updated_at, text (plain text), spoiler, recommend_for, likes, comments}";

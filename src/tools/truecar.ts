@@ -33,7 +33,7 @@ const MAX_YEAR = new Date().getUTCFullYear() + 2;
 
 const FIRST = "TrueCar (truecar.com, the US car-buying marketplace)";
 const NAME = "TrueCar";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const NO_VIN = "No VIN, stock number, listing link or dealer photo is returned (TrueCar's listing links and photos carry the VIN), so search results cannot be passed to get_truecar_listing.";
 const TILE =
   "year, make, model, trim, style, condition, certified_pre_owned, price, msrp, base_msrp, price_label, price_rating (TrueCar's own label as given), no_extra_dealer_fees, mileage, exterior_color, exterior_color_generic, interior_color, drivetrain, engine, fuel_type, transmission, body_style, mpg {city, highway, combined}, electric_range, key_features, history {accident_count, owner_count, clean_title}, listed_at, days_on_market, distance_miles, nationwide_delivery, dealer {id, name, group, address, city, state, zip}, currency";

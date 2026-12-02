@@ -33,7 +33,7 @@ const FIRST =
   "YesStyle (yesstyle.com, the Hong Kong-based online store for Asian beauty and fashion, shipping to 150+ countries; owned by YesAsia Holdings)";
 const NAME = "YesStyle";
 const BILL =
-  "Billed on what the request actually costs (credits_used is what was charged). Failed upstream calls, a page that came back for another country, and refused inputs are not charged; a not-found is charged.";
+  "Billed on what the request actually costs (credits_used is what was charged). Failed calls, a page that came back for another country, and refused inputs are not charged; a not-found is charged.";
 const MARKET =
   "Prices are YesStyle's own for the shipping country, in that country's currency (YesStyle keeps regional price lists, so the same product can cost a different amount in two countries that share a currency); which products ship differs by country. Every answer is checked for its country; market {country, country_name, currency, language} says which.";
 const PAGE_MARKETS = `Countries (country, default us; uk is read as gb): the ${PAGE_COUNTRIES.length} countries ${PAGE_COUNTRIES.join(", ")}. Brazil is held back (YesStyle answered for another country). Any other country is a 400 before anything is charged; reviews and suggestions take any of the 153 countries YesStyle ships to.`;

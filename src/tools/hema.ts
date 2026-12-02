@@ -19,7 +19,7 @@ const REVIEW_SORTS = ["newest", "highest"] as const;
 
 const NAME = "HEMA (hema.com, the Dutch variety store; not the chemical HEMA, hydroxyethyl methacrylate)";
 const STORE = `${NAME} on its four webshops: nl (www.hema.nl), be in Dutch or French, fr and de. Names, labels and promotion texts come in the market's language as HEMA writes them (Dutch on the default nl market); prices are numbers in EUR. Article numbers (sku) are the same in every market; prices are set per market, so price one article on each market you report. HEMA notes that online prices can differ from store prices.`;
-const CREDITS = "Costs 1 credit. Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const CREDITS = "Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.";
 const NOT_AVAILABLE = "Not available: price history (poll and store the answers), brands (HEMA sells its own brand), checkout or ordering, the photo service and cake ordering, other countries (no UK or Spain).";
 const MARKET_OUT = "country, language, market (e.g. nl-nl), currency";
 const ITEM =

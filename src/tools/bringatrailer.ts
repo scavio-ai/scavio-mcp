@@ -25,7 +25,7 @@ const ERAS = "2020, 2010, 2000, 1990, 1980, 1970, 1960, 1950, 1940, 1930, 1920, 
 
 const FIRST = "Bring a Trailer (bringatrailer.com, the online collector-car auction site owned by Hearst)";
 const NAME = "Bring a Trailer";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const CUR = "Amounts are in each lot's own currency (USD, EUR, GBP and others, as the site shows it).";
 const PRIV = "No usernames, member profile links, chassis numbers / VINs or seller ZIP codes are returned.";
 const LOT =

@@ -36,7 +36,7 @@ const MARKET_LIST = Object.entries(MARKETS)
   })
   .join(", ");
 const MARKETS_TEXT = `Storefronts (country, default us; language, default the first listed): ${MARKET_LIST}. eu is eur.vevor.com, VEVOR's storefront for the other European countries; uk is gb. Every answer carries market {country, language, currency, host}. Text is in the storefront language, and each storefront language has its own search index: send search terms in that language.`;
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const PRICES =
   "Prices are VEVOR's prices on that storefront for a visitor without an account, in its own currency (no conversion). The same SKU has its own price on each storefront; price and stock do not change by ZIP or state (shipping fee and delivery date do: get_vevor_shipping). was_price is given only while a VEVOR deal is active (or VEVOR's page shows its own strikethrough price); otherwise null, never computed from VEVOR's reference price.";
 const NOT_AVAILABLE =
@@ -218,7 +218,7 @@ export function registerVevorTools(server: McpServer, getClient: () => ScavioCli
 
   server.tool(
     "get_vevor_prices",
-    `The same ${NAME} SKU on all 13 storefronts in one call: sku, sold_in, storefronts [{country, host, currency, status (sold, not_sold or unavailable), sold, price, was_price, deal_ends, stock_units}], notes. Each storefront in its own currency (no conversion; vevor.co.no and eur.vevor.com sell in EUR); most European storefronts share one stock pool. Captured 2026-11-25: one SKU (GYQXJBMQJQYPKEO1LV0) was 195.01 USD on us, 233.90 CAD on ca, 175.90 GBP on gb, 170.90 EUR on de, 261.99 EUR on no and 721.90 PLN on pl, and not sold on mx. Takes sku only (no country or language). A SKU no storefront sells is a charged 404. Costs 3 credits, billed on what the request spent (credits_used is what was charged: storefronts that did not answer are not billed). Failed upstream calls and refused inputs are not charged.`,
+    `The same ${NAME} SKU on all 13 storefronts in one call: sku, sold_in, storefronts [{country, host, currency, status (sold, not_sold or unavailable), sold, price, was_price, deal_ends, stock_units}], notes. Each storefront in its own currency (no conversion; vevor.co.no and eur.vevor.com sell in EUR); most European storefronts share one stock pool. Captured 2026-11-25: one SKU (GYQXJBMQJQYPKEO1LV0) was 195.01 USD on us, 233.90 CAD on ca, 175.90 GBP on gb, 170.90 EUR on de, 261.99 EUR on no and 721.90 PLN on pl, and not sold on mx. Takes sku only (no country or language). A SKU no storefront sells is a charged 404. Costs 3 credits, billed on what the request spent (credits_used is what was charged: storefronts that did not answer are not billed). Failed calls and refused inputs are not charged.`,
     { sku },
     post("prices"),
   );

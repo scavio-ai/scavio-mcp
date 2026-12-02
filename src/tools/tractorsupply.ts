@@ -16,7 +16,7 @@ const SORTS = ["popular", "rating", "name_asc", "name_desc", "price_asc", "price
 const PAGE_SIZES = [24, 48, 96, 200] as const;
 
 const NAME = "Tractor Supply (tractorsupply.com, the US rural lifestyle retailer)";
-const CHARGES = "Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const CHARGES = "Failed calls and refused inputs are not charged; a not-found is charged.";
 const ONE = `Costs 1 credit (credits_used is what was charged). ${CHARGES}`;
 const PRICED =
   "Tractor Supply prices by store, so store (a store number) or zip (the nearest store Tractor Supply lists for it) is required: priced_for {store_id, zone (the store's price zone), city, state, from (store or zip), zip} names the store the prices are for. Tractor Supply's terms note that prices may vary in different geographic markets, so the same item can be priced differently at different stores.";

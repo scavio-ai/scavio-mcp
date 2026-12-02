@@ -12,7 +12,7 @@ import { trimResponse } from "../lib/trim-response.js";
 const SITE =
   "Zoro (zoro.com, the US online industrial and business supply store, part of Grainger), United States only, English, prices in USD as zoro.com lists them to a visitor who is not signed in";
 const BILL =
-  "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const QUICK = `${BILL} Usually 5 to 60 s; allow a client timeout of at least 180 s.`;
 const SLOW = `${BILL} Usually 60 to 120 s, up to about 230 s when Zoro is slow; allow a client timeout of at least 240 s. A failed call is not charged and can be retried.`;
 const PRICES =

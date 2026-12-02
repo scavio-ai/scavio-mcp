@@ -8,7 +8,7 @@ import { trimResponse } from "../lib/trim-response.js";
 // zod default BEFORE the handler runs, so a defaulted field is posted on every
 // single call whether the model set it or not — which is exactly how the
 // shipped Walmart tool ended up sending a value the backend enum rejected.
-// Upstream defaults are documented in the .describe() text instead and left for
+// Site defaults are documented in the .describe() text instead and left for
 // the backend to apply.
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -104,7 +104,7 @@ export function registerAirbnbTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_airbnb_reviews",
-    `Get Airbnb review text for a listing. Rating breakdown is on get_airbnb_listing, not here. Paginate with limit+offset. Send limit explicitly or upstream returns only 7. 1 credit/page.`,
+    `Get Airbnb review text for a listing. Rating breakdown is on get_airbnb_listing, not here. Paginate with limit+offset. Send limit explicitly or the source site returns only 7. 1 credit/page.`,
     {
       listing_id: listingIdField(),
       currency: currencyField(),

@@ -23,7 +23,7 @@ const DEAL_RATINGS = ["great", "good", "fair"] as const;
 
 const FIRST = "Edmunds (edmunds.com, the US car research and shopping site owned by CarMax)";
 const NAME = "Edmunds";
-const TWO = "Costs 2 credits (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const TWO = "Costs 2 credits (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const PRIVATE =
   "VINs are input only and never returned (listing photos are not returned: every Edmunds photo link carries the VIN); no stock numbers; private sellers city and state only; reviewer names are never returned. Dealer business name, address, phone, website, hours and ratings are kept.";
 const DEAL =

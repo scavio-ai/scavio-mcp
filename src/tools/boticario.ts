@@ -12,9 +12,9 @@ import { trimResponse } from "../lib/trim-response.js";
 const SITE =
   "O Boticario or Eudora (boticario.com.br, eudora.com.br, the beauty brands of Grupo Boticario; brand picks the storefront), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
 const PAGE =
-  "1 credit, 2 when the page needs a second route (credits_used is what was charged). Pages come from the site's own cache: prices can be up to about 15 minutes old. Failed upstream calls and refused inputs are not charged; a not-found is charged. The site's pages are slow: usually 10 to 130 s; allow a client timeout of at least 240 s.";
+  "1 credit, 2 when the page needs a second route (credits_used is what was charged). Pages come from the site's own cache: prices can be up to about 15 minutes old. Failed calls and refused inputs are not charged; a not-found is charged. The site's pages are slow: usually 10 to 130 s; allow a client timeout of at least 240 s.";
 const ONE =
-  "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged. Usually 2 to 25 s; allow a client timeout of at least 90 s.";
+  "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged. Usually 2 to 25 s; allow a client timeout of at least 90 s.";
 const ITEM =
   "items [{position, sku (what get_boticario_product, get_boticario_prices and get_boticario_pickup take), name, product_brand, url, slug, image, price (card price), pix_price (the Pix price; Pix is Brazil's instant payment), was_price, discount_percent, installments {count, amount}, badges (deal text as given), available, free_shipping, deal_ends_at (the item's countdown end), rating, review_count}]";
 const GRID = `36 per page in 7 sorts, filtered by product brand, line, category, rating, price and any other facet the listing offers: page, page_size, total, total_pages, has_more, count, sort, title, redirected_to, ${ITEM}, facets [{key, name, values [{name, value, count, selected}]}], price_ranges [{range, count}], filters_applied and notes.`;
@@ -127,7 +127,7 @@ export function registerBoticarioTools(server: McpServer, getClient: () => Scavi
 
   server.tool(
     "get_boticario_prices",
-    `Current prices of up to 10 SKUs on ${SITE}, one SKU lookup per SKU: requested, count, found and items [{sku, found, name, slug, url, product_brand, department, price, was_price, discount_percent, pix_price, installments, shade, presentation, image, seller}]. Unknown SKUs come back found false; if none is found, a charged not-found. Costs 1 credit per 5 SKUs (ceil(skus / 5); credits_used is what was charged). Failed upstream calls and refused inputs are not charged. Captured 2026-11-27: B01863, B48734 and B2022081233 all found, the first at 59.90 BRL (was 99.90), for 1 credit. Usually 2 to 25 s; allow a client timeout of at least 90 s.`,
+    `Current prices of up to 10 SKUs on ${SITE}, one SKU lookup per SKU: requested, count, found and items [{sku, found, name, slug, url, product_brand, department, price, was_price, discount_percent, pix_price, installments, shade, presentation, image, seller}]. Unknown SKUs come back found false; if none is found, a charged not-found. Costs 1 credit per 5 SKUs (ceil(skus / 5); credits_used is what was charged). Failed calls and refused inputs are not charged. Captured 2026-11-27: B01863, B48734 and B2022081233 all found, the first at 59.90 BRL (was 99.90), for 1 credit. Usually 2 to 25 s; allow a client timeout of at least 90 s.`,
     {
       brand,
       skus: z.union([z.array(z.string().min(1).max(24)).min(1).max(10), z.string().min(1).max(300)])

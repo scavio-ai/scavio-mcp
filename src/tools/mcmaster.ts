@@ -11,7 +11,7 @@ import { trimResponse } from "../lib/trim-response.js";
 
 const SITE =
   "McMaster-Carr (mcmaster.com, the US industrial-supply catalog), United States, prices in USD as the site shows them to a visitor who is not signed in";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const CATALOG =
   "McMaster-Carr sells under its own part numbers: no manufacturer part numbers or UPCs are shown, and it has no reviews, stores, store stock or deals. CAD and PDF files are not returned.";
 

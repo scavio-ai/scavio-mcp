@@ -12,7 +12,7 @@ import { trimResponse } from "../lib/trim-response.js";
 
 const SITE =
   "Ferguson (ferguson.com, the US plumbing, HVAC and waterworks distributor), US only, prices in USD as ferguson.com shows them to a visitor who is not signed in (never Pro or account pricing)";
-const BILL = "credits_used is what was charged. Failed upstream calls and refused inputs are not charged; a not-found is charged (2 credits).";
+const BILL = "credits_used is what was charged. Failed calls and refused inputs are not charged; a not-found is charged (2 credits).";
 const ITEM =
   "position, item, name, brand, collection, url, image, part_number (Ferguson's part number), manufacturer_part_number, family_id, rating, variant_attribute {name, values, selected}, unit_of_measure, price_shown (false: price and availability for signed-in customers only), availability {can_ship, has_shipping_inventory, shipping_restricted, ready_to_order, tariff_applies}, compliance";
 const GRID = `Returns page, page_size (24), sort, total, total_pages, has_more, count, items [{${ITEM}}] and notes. Results carry no prices (Ferguson adds them after its page loads): use get_ferguson_product for an item's price. Store pickup counts depend on the store Ferguson picks for the visitor and are not returned.`;

@@ -10,7 +10,7 @@ import { trimResponse } from "../lib/trim-response.js";
 // defaulted field on every call.
 
 const SITE = "Magazine Luiza (magazineluiza.com.br, Magalu, the Brazilian retailer), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
-const COST = "2 credits (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const COST = "2 credits (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const PAGE_TIME = "Usually 10 to 60 s; deal pages took 127 to 161 s on Black Friday 2026: allow a client timeout of at least 180 s.";
 const FAST_TIME = "Usually 3 to 15 s; allow a client timeout of at least 90 s.";
 const PRICES =

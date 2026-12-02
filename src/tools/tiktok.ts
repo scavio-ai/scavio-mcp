@@ -5,7 +5,7 @@ import { handleApiError } from "../lib/tool-error.js";
 import { trimResponse } from "../lib/trim-response.js";
 
 /**
- * Result lists that `count` caps in the MCP output. Upstream often returns
+ * Result lists that `count` caps in the MCP output. The source site often returns
  * more than was asked for (a count=3 search returned full pages), and each
  * TikTok record is large, so the requested count is enforced here. Records are
  * also projected to agent-useful fields (see src/lib/trim-platforms.ts); the
@@ -323,7 +323,7 @@ export function registerTiktokTools(server: McpServer, getClient: () => ScavioCl
         .describe("The sound's numeric id."),
       cursor: cursor(),
       count: z.number().min(1).max(30).optional()
-        .describe("Videos per page, 1-30 (default 10). Ignored upstream; pages hold about 14."),
+        .describe("Videos per page, 1-30 (default 10). Ignored by the source site; pages hold about 14."),
     },
     depth("music/videos", ["aweme_list"]),
   );

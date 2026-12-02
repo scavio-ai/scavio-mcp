@@ -16,7 +16,7 @@ const DEALS = ["sale", "clearance", "both"] as const;
 
 export const CTC_SLOW = "Answers take about 10-90 seconds: allow up to 2 minutes.";
 export const CTC_ONE =
-  "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 export const CTC_FOOTNOTE = "Was price reflects the last national regular price this product was sold for.";
 
 export interface CtcBannerTools {

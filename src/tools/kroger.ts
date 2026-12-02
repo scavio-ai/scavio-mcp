@@ -15,7 +15,7 @@ import { trimResponse } from "../lib/trim-response.js";
 const BANNERS = ["kroger", "qfc", "fred_meyer", "jaycfoods"] as const;
 
 const BANNER_TEXT = "kroger (kroger.com, default), qfc (QFC, qfc.com: Washington and Oregon), fred_meyer (Fred Meyer, fredmeyer.com: the Pacific Northwest and Alaska, grocery plus general merchandise, apparel and home) or jaycfoods (Jay C Food Stores, jaycfoods.com: southern Indiana)";
-const CHARGE = "Failed upstream calls are not charged (they are retried automatically); a not-found is charged.";
+const CHARGE = "Failed calls are not charged (they are retried automatically); a not-found is charged.";
 const CENTS = "Prices are integer cents (price 399 = $3.99).";
 const SITE_STORE = "Prices, promotions, stock and aisle are those of the store returned in store (location_id, name, banner, division, store_number, address): a store the site chooses, which can change between calls and cannot be picked here. For one specific store use get_kroger_prices with a store_id from find_kroger_stores.";
 const ITEM = "upc (for get_kroger_product and get_kroger_prices), name, brand, url, image, price, list_price, promo_price with promo_ends_at, price_display, unit_price_display, nfor / nfor_price (multi-buy), size, in_stock (null when the store has no stock record), stock_level, SNAP eligibility, dietary info, category and rating (average, count, star distribution; no review text)";

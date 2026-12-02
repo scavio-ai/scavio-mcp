@@ -30,7 +30,7 @@ const REVIEW_SORTS = ["recommended", "newest", "oldest", "rating_desc", "rating_
 const RANKINGS = ["best_seller", "most_favourited", "most_rated", "top_viewed"] as const;
 const DEAL_TYPES = ["flash", "super_discounts"] as const;
 
-const CHARGE = "Costs 1 credit. Failed upstream calls are not charged; a not-found is charged.";
+const CHARGE = "Costs 1 credit. Failed calls are not charged; a not-found is charged.";
 const MARKET_LIST =
   "tr (TRY; tr, en or ar), de and at (EUR; de), fr, be, hr, dk, ee, fi, it, lv, lt, nl, pt, si, es, se, lu (EUR; en), bg (EUR; bg or en), gr (EUR; el or en), cz (CZK; cs or en), hu (HUF; hu or en), pl (PLN; pl or en), ro (RON; ro or en), sk (EUR; sk or en), rs (RSD; sr Latin or en), ua (UAH; uk or en), md (MDL; ro or en), ae (AED; en or ar), sa (SAR; ar or en), qa, kw, om, bh (QAR, KWD, OMR, BHD; ar or en), az (AZN; tr)";
 const MARKETS = `Markets (country, default tr; language, default the market's first): ${MARKET_LIST}. ge, kz, kg and iq are served as the Turkish storefront and ie, mt, gb, ru, us, ca, jo and lb are not sold to: 400 before anything is charged. Every answer carries country, language and currency.`;

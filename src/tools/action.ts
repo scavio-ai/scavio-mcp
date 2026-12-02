@@ -25,7 +25,7 @@ const NAME = "Action (action.com, the European non-food discount store; not Acti
 const STORE = `${NAME} on 19 storefronts in 16 countries. Titles, descriptions and labels come in the storefront's language, as Action writes them (Dutch on the default nl storefront); prices are numbers in the market's currency (EUR, CHF on ch, PLN on pl, CZK on cz, RON on ro), never converted. Article numbers (product_code) are the same in every market; prices are set per market, so price one article on each market you report.`;
 const MARKETS =
   "nl (Netherlands), be (Belgium: language nl or fr), fr (France), lu (Luxembourg), de (Germany), at (Austria), ch (Switzerland: language de, fr or it), it (Italy), es (Spain), pt (Portugal), pl (Poland), cz (Czechia), sk (Slovakia), ro (Romania), hr (Croatia), si (Slovenia)";
-const CREDITS = "Costs 1 credit. Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const CREDITS = "Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.";
 const NO_STOCK = "Action does not publish store stock.";
 const NOT_AVAILABLE = "Not available: store stock (Action does not publish it), price history (poll and store the answers), leaflets, checkout, other countries.";
 const MARKET_OUT = "country, language, market (the storefront, e.g. nl-nl), currency";

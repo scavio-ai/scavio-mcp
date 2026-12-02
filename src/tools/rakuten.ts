@@ -22,7 +22,7 @@ const SEARCH_TYPES = ["all", "stores", "coupons"] as const;
 const DEAL_PAGES = ["black_friday", "cyber_monday", "coupons"] as const;
 
 const RK = "Rakuten (rakuten.com, the cashback site, formerly Ebates)";
-const ONE = "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const LINKS = "Rakuten's shopping-trip links are never returned: page_path is the store's Rakuten page path as a plain identifier.";
 const NO_DATES = "Rakuten publishes no end dates for cash back rates: poll and store the answers to track rate changes.";
 const STORE =

@@ -9,7 +9,7 @@ import { trimResponse } from "../lib/trim-response.js";
 // the model set it or not. Here that would be actively harmful: a bare ZIP in
 // `location` works alone but silently resolves to a DIFFERENT city as soon as
 // any filter or sort rides along, and a defaulted listing_status or sort would
-// attach one to every call. Upstream defaults are documented in describe text.
+// attach one to every call. Site defaults are documented in describe text.
 
 export function registerZillowTools(server: McpServer, getClient: () => ScavioClient) {
   server.tool(

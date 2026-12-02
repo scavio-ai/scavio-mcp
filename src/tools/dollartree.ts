@@ -15,7 +15,7 @@ const DEAL_TYPES = ["sale", "clearance", "new", "more_choices"] as const;
 
 const NAME = "Dollar Tree (dollartree.com, the US and Canada discount variety store chain)";
 const ONE =
-  "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const PRICES =
   "Prices are Dollar Tree's online unit prices (USD) from one national online price list (the same at every store and ZIP measured); Dollar Tree notes that prices and availability may vary between stores and online, and in-store shelf prices are not published online. Online orders are by the case: case_price is the price of case_pack units and minimum_quantity the order minimum, as Dollar Tree gives them (null when Dollar Tree gives 0, never computed); stores sell single units.";
 const SLOW = "Slow: usually 10-35 s, up to about 2.5 minutes.";
@@ -165,7 +165,7 @@ export function registerDollarTreeTools(server: McpServer, getClient: () => Scav
 
   server.tool(
     "get_dollartree_stores",
-    `The ${NAME} stores near a US ZIP or city, as Dollar Tree's store locator lists them (20 per answer, in its order): market, location, total, count, stores [{position, ${STORE_HEAD}, distance_miles, ${STORE_TAIL}}], notes. Services include EBT, frozen foods and More Choices as Dollar Tree lists them. Send zip or city. ${SLOW} Costs 5 credits (credits_used is what was charged). Failed upstream calls and refused inputs are not charged.`,
+    `The ${NAME} stores near a US ZIP or city, as Dollar Tree's store locator lists them (20 per answer, in its order): market, location, total, count, stores [{position, ${STORE_HEAD}, distance_miles, ${STORE_TAIL}}], notes. Services include EBT, frozen foods and More Choices as Dollar Tree lists them. Send zip or city. ${SLOW} Costs 5 credits (credits_used is what was charged). Failed calls and refused inputs are not charged.`,
     {
       zip: zip.optional().describe("A US ZIP code (e.g. \"60540\"; zip or city is required)."),
       city: z.string().min(4).max(80).optional().describe("A US city and state, e.g. \"Naperville, IL\", instead of zip."),

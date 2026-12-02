@@ -14,9 +14,9 @@ const SITE = "Leroy Merlin (the home improvement retailer of the ADEO group)";
 const MARKETS =
   "Markets: br (Brazil, pt-BR, BRL, prices per region), it (Italy, EUR), es (Spain, EUR), pt (Portugal, EUR), pl (Poland, PLN), ro (Romania, RON), fr (France, EUR). Data comes in the market's language and currency.";
 const BILL =
-  "Billed on what the request spent in its market (credits_used is what was charged): Brazil 1; Italy 1 (product and category pages 2); Romania 1; Spain, Portugal and Poland 2; France 5. Refused inputs and upstream failures are not charged; a not-found is charged.";
+  "Billed on what the request spent in its market (credits_used is what was charged): Brazil 1; Italy 1 (product and category pages 2); Romania 1; Spain, Portugal and Poland 2; France 5. Refused inputs and failed calls are not charged; a not-found is charged.";
 const TIMEOUT = "Allow a client timeout of at least 120 s (240 s for Brazil search and category).";
-const BR_ONE = "Brazil only, 1 credit (credits_used is what was charged). Refused inputs and upstream failures are not charged. Allow a client timeout of at least 120 s.";
+const BR_ONE = "Brazil only, 1 credit (credits_used is what was charged). Refused inputs and failed calls are not charged. Allow a client timeout of at least 120 s.";
 const EU_ITEM =
   "position, id (what get_leroymerlin_product takes), name, brand, url, image, price, price_excluding_vat, original_price, discount_percent, currency, unit_price (as the page gives it, e.g. 3,56 EUR / Litro), price_validity (the page's promotion dates line), promotion, rating, review_count, seller {name, type (leroy_merlin or marketplace)}, offer_count, marketing_tags, sponsored, delivery";
 const BR_ITEM =
@@ -93,7 +93,7 @@ export function registerLeroymerlinTools(server: McpServer, getClient: () => Sca
 
   server.tool(
     "get_leroymerlin_offers",
-    `Leroy Merlin Italia's offers page (offerte) as a product list, sorted, filtered and paged: site, country, language, currency, category, url and ${EU_LIST}. Captured 2026-11-27: the offers page held 923 products over 20 pages, full details for 18 of the first 48, with price validity lines such as "Prezzi validi dal 11 novembre al 29 novembre". 1 credit (credits_used is what was charged). Refused inputs and upstream failures are not charged. Allow a client timeout of at least 120 s.`,
+    `Leroy Merlin Italia's offers page (offerte) as a product list, sorted, filtered and paged: site, country, language, currency, category, url and ${EU_LIST}. Captured 2026-11-27: the offers page held 923 products over 20 pages, full details for 18 of the first 48, with price validity lines such as "Prezzi validi dal 11 novembre al 29 novembre". 1 credit (credits_used is what was charged). Refused inputs and failed calls are not charged. Allow a client timeout of at least 120 s.`,
     {
       country: z.literal("it")
         .describe("it (the market whose offers page is a product list)."),

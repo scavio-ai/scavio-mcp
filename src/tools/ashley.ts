@@ -18,7 +18,7 @@ const SORTS = ["best_sellers", "price_asc", "price_desc", "newest", "rating", "n
 const DEALS = ["black_friday", "clearance", "hot_buys"] as const;
 const RADII = [10, 25, 50, 100] as const;
 
-const FAILED = "Failed upstream calls are not charged; a not-found is charged.";
+const FAILED = "Failed calls are not charged; a not-found is charged.";
 const CHARGE_MARKETS = `Costs 2 credits on us and mx, 1 credit on ca, ph, sa and tr. ${FAILED}`;
 const CHARGE_US = `us only (ashleyfurniture.com). Costs 2 credits. ${FAILED}`;
 const MARKETS =

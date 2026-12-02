@@ -19,7 +19,7 @@ const UNIT_SIZES = ["5x5", "5x10", "5x15", "10x10", "10x15", "10x20", "10x25", "
 
 const FIRST = "Public Storage (publicstorage.com, the largest US self-storage operator, now also in Canada)";
 const NAME = "Public Storage";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const UNIT =
   "id, name, size_class, size, dimension, vehicle, features, currency, in_store_rent (In-Store Rent), online_price (Online price), first_month_rent, first_month_after_promotion, second_month_after_promotion, move_in_cost, admin_fee, lock_charge, promotion {id, name, label, reward_type, amount, length_months, promotion_months_label, in_store_months_label}, availability, units_left (only where the page says so)";
 const PRICES =

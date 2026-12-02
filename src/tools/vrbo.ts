@@ -27,7 +27,7 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 const FIRST = "Vrbo (vrbo.com, Expedia Group's vacation rental site)";
 const NAME = "Vrbo";
-const BILL = "credits_used is what was charged. Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const BILL = "credits_used is what was charged. Failed calls and refused inputs are not charged; a not-found is charged.";
 const HEAD = "market, language, currency";
 const PRICE =
   "price {nightly, nightly_display, total, total_display, was, was_display, was_applies_to, lead (nightly or total: which one is the card's large price; markets differ), stay_text, fees_text (Vrbo's own line, e.g. All fees included), price_messages, currency}";

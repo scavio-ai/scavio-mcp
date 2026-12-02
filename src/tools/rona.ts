@@ -19,7 +19,7 @@ const FIRST =
   "RONA (rona.ca, the Canadian home improvement retailer: RONA+ and RONA stores, about 425 corporate and affiliated dealer stores per RONA inc.)";
 const NAME = "RONA";
 const SLOW = "Answers can take up to about a minute: allow up to 2 minutes.";
-const BILL = "Failed upstream calls and refused inputs are not charged; a not-found is charged (credits_used is what was charged).";
+const BILL = "Failed calls and refused inputs are not charged; a not-found is charged (credits_used is what was charged).";
 const STORE =
   "Without store_id the prices and units are for the store RONA's site picks for the visit (store.requested false); with store_id every item is priced at that store (store.requested true).";
 const UNITS = "units are exact store units; null means RONA showed no count, not zero.";

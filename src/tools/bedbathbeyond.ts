@@ -14,7 +14,7 @@ import { trimResponse } from "../lib/trim-response.js";
 
 const SITE = "Bed Bath & Beyond (bedbathandbeyond.com, the US online home goods store), US only, prices in USD";
 const BILL =
-  "credits_used is what was charged. Failed upstream calls and refused inputs are not charged; a not-found is charged. Usually 2 to 25 s; allow a client timeout of at least 90 s.";
+  "credits_used is what was charged. Failed calls and refused inputs are not charged; a not-found is charged. Usually 2 to 25 s; allow a client timeout of at least 90 s.";
 const WHERE = "Every answer carries market (us), host, language (en-US) and currency (USD).";
 const NO_STORE = "Bed Bath & Beyond publishes online stock only: no store stock and no store prices.";
 const LIST =

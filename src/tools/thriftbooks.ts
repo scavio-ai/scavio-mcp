@@ -23,7 +23,7 @@ const EDITION_SORTS = ["bestselling", "newest", "oldest", "price_asc", "price_de
 const LISTS = ["bestsellers", "deals", "new_releases"] as const;
 
 const SITE = "ThriftBooks (thriftbooks.com, the US online used-book seller), prices in USD";
-const ONE = "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const PRICES =
   "Prices are ThriftBooks' own in USD for its US storefront, as shown to a visitor who is not signed in (no member or cart prices). Every answer carries store, host, country (us), currency (USD) and language (en).";
 const QTY = "A New copy quantity of 500 is the most ThriftBooks shows: 500 means 500 or more.";

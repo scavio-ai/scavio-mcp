@@ -10,7 +10,7 @@ import { trimResponse } from "../lib/trim-response.js";
 // hold at most 10 values in all. No zod `.default()`: the MCP SDK would post a defaulted field on every call.
 
 const SITE = "Barnes & Noble (barnesandnoble.com, the US bookseller), US only, prices in USD";
-const ONE = "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const HEAVY = "Collection, list and deal pages are large: usually 8 to 35 s; allow a client timeout of at least 90 s.";
 const PRICE =
   "price is what Barnes & Noble charges a visitor now, original_price the struck-through price when the page shows one. Member prices are not shown to visitors and are not returned.";

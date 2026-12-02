@@ -25,7 +25,7 @@ const COLORS = [
 ];
 const RANGES = ["plus", "petite", "tall", "maternity", "hourglass", "wide_fit", "fuller_bust"];
 
-const CHARGE = "Costs 1 credit. Failed upstream calls are not charged; a not-found is charged.";
+const CHARGE = "Costs 1 credit. Failed calls are not charged; a not-found is charged.";
 const MARKETS =
   "Markets: 235 countries in ASOS's own country selector, served by 13 ASOS stores: gb (GBP, English), us and pr (USD, en-US), fr and mc (EUR; French; the French overseas territories in USD), de and at (EUR, German), es and ad (EUR, Spanish), it, sm and va (EUR, Italian), au (AUD), dk (DKK, Danish), nl (EUR, Dutch), pl (PLN, Polish), se (SEK, Swedish); \"europe\" (ASOS's European store, English: ie, pt, be, lu, fi, gr, cz, hu, ro, bg, hr, si, sk, ee, lv, lt, cy, mt (EUR), no (NOK), fo and gl (DKK), am, ge, kz, kg and ba (GBP) ...) and \"international\" (English: ca (CAD), mx, in, za (USD), ch (CHF), nz (NZD), ae (AED or GBP), sa (SAR or GBP), hk (HKD or GBP), il (ILS, GBP or USD), jp and kr (USD or GBP), sg, tw, cn and 150 more). get_asos_markets lists every country with its store, language and currencies. Russia and Belarus are held (ASOS is not selling there). Every answer carries country, currency, store and language.";
 const SEE_MARKETS =

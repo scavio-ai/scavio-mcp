@@ -38,7 +38,7 @@ const ITEM = "offer_id (for get_allegro_offer), product_id (for get_allegro_prod
 const GRID = `Items with ${ITEM}. Also total (the exact number of matches), total_pages (at most 100), page, page_size (60 organic per page; sponsored slots come on top), sort, applied_filters, facets (every filter with its values, url parameter and offer count), country, language and currency`;
 const GRID_SHORT = "The same item fields, totals and facets as search_allegro";
 const SLOW = "sk and hu calls can take up to about a minute.";
-const CHARGE = "Failed upstream calls are not charged (they are retried automatically); a not-found is charged. 2 credits.";
+const CHARGE = "Failed calls are not charged (they are retried automatically); a not-found is charged. 2 credits.";
 
 const country = () => z.enum(COUNTRIES).optional()
   .describe(`The Allegro site: ${MARKETS}. Defaults to pl. Titles and labels come in the site's language, prices in its currency.`);

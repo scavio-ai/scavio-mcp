@@ -1,7 +1,7 @@
 /**
  * Per-platform record projections for trimResponse (see trim-response.ts).
  *
- * TikTok and Instagram are the two platforms whose MCP tools pass upstream
+ * TikTok and Instagram are the two platforms whose MCP tools pass source-site
  * app-API records through nearly raw: a single TikTok video record has ~155
  * keys (77KB), an Instagram media record ~130 keys (24KB). Generic rules can
  * only shave those, so each recognised record type is projected onto the

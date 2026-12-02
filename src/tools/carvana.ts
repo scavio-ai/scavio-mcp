@@ -19,7 +19,7 @@ const TAGS = "great_deal, new_price, no_reported_accidents, single_owner, recent
 const FIRST = "Carvana (carvana.com, the US online used-car retailer)";
 const NAME = "Carvana";
 const ONE =
-  "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const MARKET = "US only, prices in USD, before taxes, title, registration and fees.";
 const TILE =
   "vehicle_id (the input of get_carvana_vehicle), stock_number, url, year, make, model, model_variant, trim, kbb_trim, exterior_color, interior_color, body_style, mileage, mpg, fuel_type, seats, horsepower, price, kbb_value (the Kelley Blue Book value Carvana shows next to the price), msrp, market_adjustment, previous_price, price_updated_at, shipping_cost (0 = free), tags (Carvana's labels such as Great Deal and New Price), purchase_pending, purchase_type, offering, remaining_warranty_months, remaining_warranty_miles, image, currency";

@@ -25,7 +25,7 @@ const COLORS = [
 const AVAILABILITY = ["available", "sold", "all"] as const;
 const PARTY_STATUSES = ["all", "scheduled", "archived"] as const;
 
-const CREDITS = "Costs 1 credit. Failed upstream calls are not charged; a not-found is charged.";
+const CREDITS = "Costs 1 credit. Failed calls are not charged; a not-found is charged.";
 const ITEM =
   "listing_id, url, title, price {amount, currency}, original_price (the original price the seller entered, null when none), first_price (the price it was first listed at: above price after a price drop, below it when the seller raised the price), price_drop_percent, size, brand, brand_slug, condition, department, category, subcategories, colors, status (available, sold, not_for_sale), sold_at, picture_url, picture_count, like_count, comment_count, share_count, shipping_discount, seller_username, created_at, updated_at, market";
 const LIST_OUT = `market, currency, sort, availability, filters, page, page_size, total, has_more, count, items (${ITEM}), facets (top 25 brands, colours and category counts)`;

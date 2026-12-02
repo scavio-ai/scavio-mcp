@@ -12,7 +12,7 @@ import { trimResponse } from "../lib/trim-response.js";
 // every call.
 
 const SITE = "L.L.Bean (llbean.com, the US outdoor apparel and gear retailer)";
-const ONE = "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const SLOW = "Usually 2 to 15 s; allow a client timeout of at least 120 s.";
 const PRICES =
   "Prices are as L.L.Bean shows them to a visitor who is not signed in; member and card prices (L.L.Bean Rewards, L.L.Bean Mastercard) are never returned. Prices are national: the same in every store and online.";

@@ -26,7 +26,7 @@ const AMENITIES = [
 
 const FIRST = "RentCafe (rentcafe.com, Yardi's US and Canada rental listing site)";
 const NAME = "RentCafe";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const LISTING =
   "id (the property_id of get_rentcafe_reviews and get_rentcafe_floorplan_units), name, url (the input of get_rentcafe_property), address, city, state, zip, latitude, longitude, beds, baths, rent_min, rent_max, currency, rent_by_bed [{beds, rent, rent_text}], rating, review_count, pets_allowed, rent_specials, units_available, tags, badges, featured_type, management_company, image, image_count";
 
@@ -123,7 +123,7 @@ export function registerRentcafeTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "get_rentcafe_rent_trends",
-    `${NAME}'s rent trends for a US city, as it publishes them: city, state, currency, url, title, last_updated, source (as RentCafe states it), average_rent, average_rent_previous_year, yoy_change_pct, highlights, by_bed_type [{type, average_rent, average_sqft}], budget_share [{range, share_pct}], households {renter_occupied, renter_pct, owner_occupied, owner_pct}, most_affordable_neighborhoods and most_expensive_neighborhoods [{name, average_rent, location (the location input of search_rentcafe)}], rent_by_neighborhood [{name, average_rent}], compared_cities [{name, average_rent}], notes. Captured 2026-11-26 (last updated October 30, 2026): Austin, TX averaged 1643 USD (1664 a year earlier, -1.26%); Chicago, IL 2531 USD (+3.91%). US only (RentCafe has no Canada rent trends pages). A city with no rent trends page is a 404, not charged. Costs 1 credit (credits_used is what was charged); failed upstream calls and refused inputs are not charged.`,
+    `${NAME}'s rent trends for a US city, as it publishes them: city, state, currency, url, title, last_updated, source (as RentCafe states it), average_rent, average_rent_previous_year, yoy_change_pct, highlights, by_bed_type [{type, average_rent, average_sqft}], budget_share [{range, share_pct}], households {renter_occupied, renter_pct, owner_occupied, owner_pct}, most_affordable_neighborhoods and most_expensive_neighborhoods [{name, average_rent, location (the location input of search_rentcafe)}], rent_by_neighborhood [{name, average_rent}], compared_cities [{name, average_rent}], notes. Captured 2026-11-26 (last updated October 30, 2026): Austin, TX averaged 1643 USD (1664 a year earlier, -1.26%); Chicago, IL 2531 USD (+3.91%). US only (RentCafe has no Canada rent trends pages). A city with no rent trends page is a 404, not charged. Costs 1 credit (credits_used is what was charged); failed calls and refused inputs are not charged.`,
     {
       city: z.string().min(2).max(80).describe("Required. A US city (e.g. Austin)."),
       state: z.string().length(2).describe("Required. Its 2-letter state code (e.g. TX)."),

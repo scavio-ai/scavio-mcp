@@ -12,7 +12,7 @@ import { trimResponse } from "../lib/trim-response.js";
 const SITE =
   "Estante Virtual (estantevirtual.com.br, Brazil's used and new book marketplace of sebos and booksellers, part of Magalu), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
 const COST =
-  "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const LIST_TIME = "Usually 3 to 30 s (up to 70 s when the site is busy); allow a client timeout of at least 180 s.";
 const PAGE_TIME = "Usually 4 to 25 s; allow a client timeout of at least 180 s.";
 const FAST_TIME = "Usually 2 to 10 s; allow a client timeout of at least 120 s.";
@@ -98,7 +98,7 @@ export function registerEstantevirtualTools(server: McpServer, getClient: () => 
 
   server.tool(
     "get_estantevirtual_copies",
-    `Every copy of a ${SITE} book on sale, by book_id and condition (used / new), up to 50 per page, sorted by price in either direction, filtered by printing year, publisher, seller city, seller or price: book_id, condition, sort, sellers_included, filters_applied, page, page_size, total, total_pages, has_more, count, items [{${COPY}, seller {id, name} with sellers: true, weight_grams}], facets and notes. The list carries no seller per copy: sellers: true adds each copy's seller with one extra call per copy, billed ceil((1 + copies) / 5) credits (10 copies = 3, 50 = 11); otherwise 1 credit. credits_used is what was charged; failed upstream calls and refused inputs are not charged; a not-found is charged. Captured 2026-11-27: 1984 (017-4778-000-BK) had 198 used copies, the cheapest at 18 BRL. Usually 2 to 10 s, 10 to 60 s with sellers: true; allow a client timeout of at least 180 s.`,
+    `Every copy of a ${SITE} book on sale, by book_id and condition (used / new), up to 50 per page, sorted by price in either direction, filtered by printing year, publisher, seller city, seller or price: book_id, condition, sort, sellers_included, filters_applied, page, page_size, total, total_pages, has_more, count, items [{${COPY}, seller {id, name} with sellers: true, weight_grams}], facets and notes. The list carries no seller per copy: sellers: true adds each copy's seller with one extra call per copy, billed ceil((1 + copies) / 5) credits (10 copies = 3, 50 = 11); otherwise 1 credit. credits_used is what was charged; failed calls and refused inputs are not charged; a not-found is charged. Captured 2026-11-27: 1984 (017-4778-000-BK) had 198 used copies, the cheapest at 18 BRL. Usually 2 to 10 s, 10 to 60 s with sellers: true; allow a client timeout of at least 180 s.`,
     {
       ...bookRef,
       condition: z.enum(["used", "new"]).optional().describe("used (default) or new copies."),

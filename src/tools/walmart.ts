@@ -17,7 +17,7 @@ const domainField = z.enum(["com", "ca", "com.mx"]).optional()
 
 /**
  * The backend enum is CLOSED to today|tomorrow. '2_days' leaks items 3-4 days
- * out and 'anytime' is a no-op, so both were retired upstream — and a zod
+ * out and 'anytime' is a no-op, so both were retired by the site — and a zod
  * default here would post the retired value on every call and 400 the request.
  * There is deliberately no default.
  */

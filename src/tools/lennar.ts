@@ -25,7 +25,7 @@ const MAX_PAGE_SIZE = 200;
 
 const FIRST = "Lennar (lennar.com, the US homebuilder)";
 const NAME = "Lennar";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const NO_PII = "No sales consultant names are returned; the sales office phone is Lennar's public business number.";
 const SLOW = "Answers usually arrive within about 15 seconds: allow up to 4 minutes.";
 const HOME_CARD =

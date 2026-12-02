@@ -11,7 +11,7 @@ import { trimResponse } from "../lib/trim-response.js";
 
 const SITE =
   "RS Components (rs-online.com, RS Group's electronic and industrial component distributor), markets uk (uk.rs-online.com, GBP, default), de (de.rs-online.com, EUR, German text) and au (au.rs-online.com, AUD); prices exclude VAT, as shown to a visitor who is not signed in; stock is the market's own (it differs per market), as the page shows it when fetched. RS Americas (us.rs-online.com) is a different site and is not covered";
-const BILL = "Costs 2 credits; credits_used is what was charged. Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const BILL = "Costs 2 credits; credits_used is what was charged. Failed calls and refused inputs are not charged; a not-found is charged.";
 const SLOW = "Usually 15 to 120 s; allow a client timeout of at least 240 s.";
 const CARD =
   "position, stock_number (the input of get_rscomponents_product), title, mpn, brand, url, image, category, currency, unit_price (one base_unit), price_display, pack_price (one sales_unit), pack_size, pack_type, sales_unit (EA, PK pack, TU tube, RL reel), base_unit, unit_priced, first_break_qty, stock_status (IN_STOCK, OUT_OF_STOCK, CURRENTLY_UNAVAILABLE ...), in_stock, lifecycle (being_discontinued, being_removed or null), last_stock, has_datasheets, specs [{name, value}]";

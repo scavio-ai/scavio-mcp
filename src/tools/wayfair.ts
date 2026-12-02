@@ -16,7 +16,7 @@ const COUNTRIES = ["us", "ca", "gb", "ie"] as const;
 const SITES = ["wayfair", "allmodern", "birchlane", "jossandmain", "perigold"] as const;
 const SORTS = ["recommended", "price_asc", "price_desc", "rating"] as const;
 
-const CHARGE = "1 credit. Failed upstream calls are not charged; a not-found is charged.";
+const CHARGE = "1 credit. Failed calls are not charged; a not-found is charged.";
 const MARKETS =
   "Markets: us (wayfair.com, USD), ca (wayfair.ca, CAD; language en or fr), gb (wayfair.co.uk, GBP), ie (wayfair.ie, EUR). Wayfair no longer sells in Germany or Austria (de / at answer 400). Every answer echoes country, language, site and currency.";
 const PRICES =

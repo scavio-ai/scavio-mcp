@@ -27,7 +27,7 @@ const LANG =
 const MARKET_TEXT =
   "Storefronts (market, default de; a product or listing link picks its own): de at ch cz sk pl hu ro bg hr si ua fr be nl it es pt gr gb ie dk se fi lt lv ee. One language each (be is French, ch German), its own currency (EUR, GBP, CZK, HUF, PLN, RON, UAH, DKK, SEK, CHF) and its own prices. Every answer carries market, shop, language, currency.";
 const BILL =
-  "Billed on what the request actually costs (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "Billed on what the request actually costs (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const ONE = `Costs 1 credit (2 on gb). ${BILL}`;
 const PAGED =
   "Page 1, unsorted and unfiltered: 1 credit (2 on gb). Any other page, sort or filter: 3 credits (4 on gb), because Notino's page 1 is read for the list's own ids before the wanted page.";

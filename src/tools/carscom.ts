@@ -26,7 +26,7 @@ const RESEARCH_LEVELS = ["make", "model", "model_year", "trims"] as const;
 
 const FIRST = "Cars.com (cars.com, the US car marketplace run by Cars Commerce)";
 const NAME = "Cars.com";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const PRIVATE =
   "No VINs, stock numbers, private-seller names or contact details, reviewer names or towns, or dealer employee names are returned; the dealer's business name, address, phone, website and hours are kept. US only, prices in USD (asking prices as the seller lists them).";
 

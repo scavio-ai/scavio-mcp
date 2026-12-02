@@ -25,7 +25,7 @@ const ITEM_FIELDS = "id (the SKU, for get_footlocker_product), base_product, tit
 const GRID = `48 items per page, each with ${ITEM_FIELDS}. Also returns total, page, page_size, total_pages, the sort applied, applied_filters, every facet (id, label, values with value, label, count; any of them works in filters), country, language, currency and data_as_of: listings can be a few hours old, data_as_of says when this one was built`;
 const GRID_SHORT = "48 items per page with the same item fields, facets, totals and data_as_of as search_footlocker";
 const SLOW = "Slow: usually 25-90 s, up to about 3-4 minutes when a call is retried; failed calls are not charged. A product without an online page is a charged 404. US only.";
-const NOT_FOUND = "Failed upstream calls are not charged; a not-found is charged.";
+const NOT_FOUND = "Failed calls are not charged; a not-found is charged.";
 
 const country = () => z.enum(COUNTRIES).optional()
   .describe(`The storefront: ${MARKETS}. Titles come in the storefront's language, prices in its currency.`);

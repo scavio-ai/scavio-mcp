@@ -18,7 +18,7 @@ const DEALER_RADII = [10, 25, 50, 75, 100, 200, 300, 500, 0];
 const FIRST = "Autotrader (autotrader.com, the US car marketplace run by Cox Automotive)";
 const NAME = "Autotrader";
 const TWO =
-  "Costs 2 credits on every endpoint (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged. Answers can take up to 4 minutes: allow a client timeout of at least 240 s.";
+  "Costs 2 credits on every endpoint (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged. Answers can take up to 4 minutes: allow a client timeout of at least 240 s.";
 const MARKET = "US only, prices in USD (market {country: us, currency: USD}).";
 const DEAL =
   "deal_label is Autotrader's own label (Great, Good) as Autotrader gives it, based on the Kelley Blue Book Fair Purchase Price range: kbb_fair_purchase_price {amount, low, high, delta (that price minus the listing price; negative = above it)}, as given.";

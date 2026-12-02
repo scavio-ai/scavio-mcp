@@ -107,7 +107,7 @@ export function registerLinkedinTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "get_linkedin_job",
-    `Get full LinkedIn job details. 30 credits (most expensive LinkedIn tool; prefer search_linkedin_jobs fields when sufficient). 404 = no detail upstream, not billed.`,
+    `Get full LinkedIn job details. 30 credits (most expensive LinkedIn tool; prefer search_linkedin_jobs fields when sufficient). 404 = no detail on the source site, not billed.`,
     {
       job_id: z.string().min(1).optional().describe("Job listing ID."),
       url: z.string().url().optional().describe("Job URL (alternative to job_id)."),

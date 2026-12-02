@@ -11,7 +11,7 @@ import { trimResponse } from "../lib/trim-response.js";
 const SITE =
   "MSC Industrial Supply (mscdirect.com, the US metalworking and MRO distributor), United States, prices in USD: the Web Price MSC shows to a visitor who is not signed in (account pricing may differ)";
 const BILL =
-  "5 credits (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+  "5 credits (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const SLOW = `${BILL} Usually 4 to 30 s, up to about 120 s; allow a client timeout of at least 150 s.`;
 const QUICK = `${BILL} Usually about 4 s, up to about 120 s; allow a client timeout of at least 150 s.`;
 const ORDER =

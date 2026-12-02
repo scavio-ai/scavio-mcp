@@ -17,7 +17,7 @@ const CURRENCIES = ["USD", "AUD", "BRL", "GBP", "CAD", "CLP", "EUR", "HUF", "JPY
 
 const FIRST = "RockAuto (rockauto.com, the online auto parts catalog based in Madison, Wisconsin)";
 const NAME = "RockAuto";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const PRICES =
   "Prices are RockAuto's, in the requested currency as RockAuto converts them for display (currency is echoed); shipping is not included (RockAuto prices it per warehouse in the cart).";
 const NO_SORT = "RockAuto offers no sort and no paging on these lists: items are in RockAuto's own order.";

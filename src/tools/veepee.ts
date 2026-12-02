@@ -11,7 +11,7 @@ import { trimResponse } from "../lib/trim-response.js";
 
 const SITE =
   "the Veepee marketplace (France): Veepee's public marketplace catalogue on veepee.fr (home, leisure and beauty products from partner sellers). French names and labels as the page writes them, prices in EUR as shown to a visitor who is not signed in. Veepee's flash sales and keyword search are reserved for signed-in members and are not covered.";
-const BILL = "1 credit. Failed upstream calls and refused inputs are not charged; a not-found is charged. Usually 1-10 s; allow a client timeout of at least 120 s.";
+const BILL = "1 credit. Failed calls and refused inputs are not charged; a not-found is charged. Usually 1-10 s; allow a client timeout of at least 120 s.";
 const PRICE =
   "price, price_from (true: the page shows a from-price), currency, lowest_price_30_days (the struck-through price where the page notes it as the seller's lowest price of the last 30 days), comparison_price (the struck-through price where the page notes it as a comparison price: other sellers or the maker's list price), reference_price_note (the page's note on it), discount_percent";
 const CARD = `position, item_id, name, brand, color, seller_id, category_path, url, image, ${PRICE}`;

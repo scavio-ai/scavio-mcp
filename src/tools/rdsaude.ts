@@ -16,7 +16,7 @@ const PRICES =
 const REG =
   "regulatory {anvisa_registration, tarja, tarja_code, is_controlled, is_antibiotic, is_psychotropic, is_thermolabile} exactly as the site gives them.";
 const ONE =
-  "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged. Usually 2 to 15 s; allow a client timeout of at least 120 s.";
+  "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged. Usually 2 to 15 s; allow a client timeout of at least 120 s.";
 const ITEM =
   "items [{position, sku (what get_rdsaude_product takes), ean, name, brand, manufacturer, url, image, type (MEDICATION, PRODUCT), status, in_stock, price, list_price, discount_percent, price_type, quantity_discount {min_quantity, unit_price}, index_price, currency, labels, categories, quantity, active_ingredients, variant_count, variant_attributes, is_kit, sold_by, delivered_by, regulatory}]";
 const GRID = `sort, page, page_size, total, total_pages, reachable_pages, has_more, count, ${ITEM}, facets [{name, values [{value, count}]}] (send back in facets) and filters_applied. ${REG}`;

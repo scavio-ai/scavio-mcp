@@ -14,7 +14,7 @@ const STATES = [
 ] as const;
 
 const SITE = "BJ's Wholesale Club (bjs.com, the US warehouse club), US only, prices in USD";
-const ONE = "1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const MEMBER =
   "Where BJ's shows \"Member Only Price\" to a visitor, member_only_price is true and the answer carries the list price only: no member price, sale price or sale dates.";
 const CLUB_ONLY = "A club-only item (sold in clubs, no online price) has price null and club_only true.";

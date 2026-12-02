@@ -11,7 +11,7 @@ import { trimResponse } from "../lib/trim-response.js";
 const SITE =
   "Casas Bahia (casasbahia.com.br, the Brazilian retailer of Grupo Casas Bahia, with its Extra and Ponto stores), Brazil only, Portuguese text, prices in BRL";
 const TWO =
-  "2 credits (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged. Usually 10 to 60 s; allow a client timeout of at least 120 s.";
+  "2 credits (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged. Usually 10 to 60 s; allow a client timeout of at least 120 s.";
 const NO_PRICES =
   "List items carry no prices: read get_casasbahia_product with an item's sku for its price, Pix price, installments and sellers.";
 const FILTERS =

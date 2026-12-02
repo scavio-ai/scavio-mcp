@@ -15,7 +15,7 @@ const SORTS = ["relevance", "price_asc", "price_desc", "rating", "newest", "name
 const REVIEW_SORTS = ["most_helpful", "least_helpful", "newest", "oldest", "highest_rating", "lowest_rating"] as const;
 
 const STORE = "Media Expert is mediaexpert.pl, the Polish consumer-electronics and home-appliance chain: one Polish store, prices in PLN, so there is no country input. Names, specifications, labels and reviews come back in Polish, as Media Expert writes them.";
-const BILL = "Billed on what the request actually costs (credits_used reports it). Failed upstream calls are not charged; a not-found is charged.";
+const BILL = "Billed on what the request actually costs (credits_used reports it). Failed calls are not charged; a not-found is charged.";
 const PAGE_CREDITS = `Costs 1 credit. ${BILL}`;
 const LIST_CREDITS = `Costs 1 credit unsorted, 3 credits with a sort or when Media Expert loads the list lazily (one more lookup for the rest of the page). ${BILL}`;
 const PRICES =

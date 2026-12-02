@@ -12,7 +12,7 @@ import { trimResponse } from "../lib/trim-response.js";
 
 const SITE = "Reclame Aqui (reclameaqui.com.br, Brazil's company complaint and reputation site), Portuguese text as published";
 const ONE =
-  "1 credit (credits_used is what was charged). Refused inputs and upstream failures are not charged; a not-found is charged. Allow a client timeout of at least 120 s.";
+  "1 credit (credits_used is what was charged). Refused inputs and failed calls are not charged; a not-found is charged. Allow a client timeout of at least 120 s.";
 const PII =
   "Consumer names, emails, IPs, user ids, phones and cities are never returned (the consumer's state is); a consumer's name in a company's greeting is replaced with [nome]. Every answer carries note: text is as the consumer published it, with the names that can be detected removed.";
 const ITEM =
@@ -60,7 +60,7 @@ export function registerReclameaquiTools(server: McpServer, getClient: () => Sca
 
   server.tool(
     "get_reclameaqui_complaints",
-    `One company's complaints on ${SITE}, newest first (the site has no other order), with the site's tabs (status), category / product / problem filters, Black Friday purchases and a keyword inside the company; 5 or 10 a page, up to 51 pages of 10 per filter combination, with the exact total: company_id, shortname, company_name, status, category, product, problem, black_friday, query, sort (newest), page, page_size, total, total_pages, reachable_pages, count, ${ITEM}, filters {categories, products, problems [{id, name, complaints}]} (send the ids back as filters) and note. ${PII} Captured 2026-11-27: Nubank (88850) had 164495 resolved complaints, 51 pages of 10 reachable. Credits: 1 by company_id; 2 by shortname (the id is looked up first), 3 if the search misses it and the company page is read (credits_used is what was charged). Refused inputs and upstream failures are not charged; a not-found is charged. Allow a client timeout of at least 120 s.`,
+    `One company's complaints on ${SITE}, newest first (the site has no other order), with the site's tabs (status), category / product / problem filters, Black Friday purchases and a keyword inside the company; 5 or 10 a page, up to 51 pages of 10 per filter combination, with the exact total: company_id, shortname, company_name, status, category, product, problem, black_friday, query, sort (newest), page, page_size, total, total_pages, reachable_pages, count, ${ITEM}, filters {categories, products, problems [{id, name, complaints}]} (send the ids back as filters) and note. ${PII} Captured 2026-11-27: Nubank (88850) had 164495 resolved complaints, 51 pages of 10 reachable. Credits: 1 by company_id; 2 by shortname (the id is looked up first), 3 if the search misses it and the company page is read (credits_used is what was charged). Refused inputs and failed calls are not charged; a not-found is charged. Allow a client timeout of at least 120 s.`,
     {
       company_id: z.string().min(1).max(40).optional()
         .describe("The company id (id of search_reclameaqui_companies or get_reclameaqui_company), e.g. '88850'. 1 credit. Send company_id or shortname."),

@@ -20,7 +20,7 @@ const ALL_MARKETS = ["us", "br", "mx"] as const;
 const BRAND_FACET = "sub_brand_name_display_s";
 
 const NAME = "AutoZone (autozone.com, the US auto parts retailer)";
-const CREDITS = "Costs 1 credit. Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const CREDITS = "Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.";
 const PRICES =
   "Prices and stock are as AutoZone shows them for the store it assigns to the request: every answer names that store in priced_for {store_number, address, city, state, zip}. AutoZone prices differ by store (core charges too), so the same item can cost more or less elsewhere and two calls can be priced for different stores; never report a price as national. There is no store or ZIP input on us. Stock is as AutoZone reports it, not a promise.";
 const BR =
@@ -186,7 +186,7 @@ export function registerAutozoneTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "get_autozone_store_stock",
-    `One AutoZone Brazil product at a store you choose (autozone.com.br, Brazil only: AutoZone keeps a chosen store there; stock at a chosen US or Mexican store is not offered): country, requested_id, store_number, priced_for (the store AutoZone priced for: the one asked), id, part_number, name, brand, url, price, was_price, deal_price, core_charge, in_store {available, quantity}, ${AVAIL}. Portuguese text, BRL. Stock as AutoZone reports it, not a promise. If AutoZone does not apply the store the call fails unbilled. Costs 2 credits. Failed upstream calls and refused inputs are not charged; a not-found is charged.`,
+    `One AutoZone Brazil product at a store you choose (autozone.com.br, Brazil only: AutoZone keeps a chosen store there; stock at a chosen US or Mexican store is not offered): country, requested_id, store_number, priced_for (the store AutoZone priced for: the one asked), id, part_number, name, brand, url, price, was_price, deal_price, core_charge, in_store {available, quantity}, ${AVAIL}. Portuguese text, BRL. Stock as AutoZone reports it, not a promise. If AutoZone does not apply the store the call fails unbilled. Costs 2 credits. Failed calls and refused inputs are not charged; a not-found is charged.`,
     {
       id: id.optional().describe("AutoZone Brazil item id (items[].id from a br search_autozone), e.g. 100123563. Send one of id or url."),
       url: z.string().min(20).max(600).optional().describe("Or the autozone.com.br product link."),

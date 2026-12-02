@@ -14,7 +14,7 @@ const SITE =
   "Sally Beauty (sallybeauty.com, the US and Canadian beauty supply chain) or CosmoProf (its professional beauty distributor), chosen by site";
 const PRICES =
   "Sally Beauty prices in USD (sally-us) or CAD (sally-ca) as shown to a visitor who is not signed in; CosmoProf sells to licensed professionals, so its prices and stock are null.";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const QUICK = `${ONE} Usually 3 to 20 s; allow a client timeout of at least 180 s.`;
 const ITEM =
   "position, product_id (what get_sallybeauty_product takes), master_product_id (CosmoProf), name, brand, category, url, image, price, list_price (the regular price when a lower price applies), price_min / price_max (a range across sizes), currency, on_sale, clearance, promotions, rating, review_count, variation_count, variation_type, sizes (CosmoProf), pickup_eligible, same_day_delivery_eligible (CosmoProf)";

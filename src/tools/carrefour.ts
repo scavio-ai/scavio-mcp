@@ -44,7 +44,7 @@ const GRID = `Items with ${ITEM_FIELDS}. Also total, total_pages, page, page_siz
 const GRID_SHORT = "The same item fields, totals and facets as search_carrefour";
 const SCOPE = "Prices: without store, carrefour.fr's national online price; with store, that store's shelf price and assortment (they differ by store: Nutella 400 g was 3.99 national, 3.69 at two stores and 4.61 at another). The response says which (store, price_scope).";
 const FRENCH = "Titles, labels and descriptions come in French, as the site writes them.";
-const CHARGE = "Failed upstream calls are not charged (they are retried automatically); a not-found is charged.";
+const CHARGE = "Failed calls are not charged (they are retried automatically); a not-found is charged.";
 const C1 = `${CHARGE} 1 credit.`;
 const CM = `${CHARGE} 1 credit (2 on be).`;
 

@@ -17,7 +17,7 @@ const OFFERS = ["sale", "ace_rewards", "buy_and_get", "buy_more_save"] as const;
 const PAGE_SIZES = [15, 30, 50, 100, 200] as const;
 
 const NAME = "Ace Hardware (acehardware.com, the US hardware cooperative)";
-const CHARGES = "Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const CHARGES = "Failed calls and refused inputs are not charged; a not-found is charged.";
 const ONE = `Costs 1 credit (occasionally 2; credits_used is what was charged). ${CHARGES}`;
 const LISTING_PRICES =
   "Listing prices are the price Ace shows in its listing (price_list per item; CORP is Ace's online price), not a store's price. Ace stores are independently owned and operated and prices differ by store: for one store's price call get_acehardware_product with store.";

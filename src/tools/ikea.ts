@@ -32,7 +32,7 @@ const DEALS = [
   "time_restricted", "in_store_price_only", "reduced_price_offer",
 ] as const;
 
-const CHARGE = "1 credit. Failed upstream calls are not charged (they are retried automatically); a not-found is charged.";
+const CHARGE = "1 credit. Failed calls are not charged (they are retried automatically); a not-found is charged.";
 const LANG =
   "Data comes in the market's language and prices are numbers in the market's own currency (never converted); every answer echoes country, language and currency.";
 const ITEM =

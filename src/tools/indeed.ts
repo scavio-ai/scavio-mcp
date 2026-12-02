@@ -8,7 +8,7 @@ import { trimResponse } from "../lib/trim-response.js";
 // zod default BEFORE the handler runs, so a defaulted field is posted on every
 // single call whether the model set it or not — which is exactly how the
 // shipped Walmart tool ended up sending a value the backend enum rejected.
-// Upstream defaults are documented in the .describe() text instead and left for
+// Site defaults are documented in the .describe() text instead and left for
 // the backend to apply.
 
 const companyField = () =>

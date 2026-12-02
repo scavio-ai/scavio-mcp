@@ -22,7 +22,7 @@ const SORTS = ["best_match", "freshness", "price_asc", "price_desc"] as const;
 
 const FIRST = "Apartment List (apartmentlist.com, the US rental search site)";
 const NAME = "Apartment List";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const NO_PII = "No reviewer names are returned.";
 const CARD =
   "id, name, slug, url (the input of get_apartmentlist_listing), address, neighborhood, latitude, longitude, currency, show_price, price_min, price_max, price_by_beds [{beds, price_min, price_max}], bed_range, floor_plans [{id, name, beds, baths, sqft, sqft_max, price, price_max, photo, unit_count, units [{unit_id, name, price, base_price, total_price, required_fees, sqft, availability, available_on, available_now, lease_length_months, updated_at}]}], units_available, soonest_available, has_rent_special, fee_transparent, occupancy_types, amenities {community, unit}, amenities_text, photos, photo_count, highlight {title, text, tag}, unit_highlights [{unit_id, unit, unit_type, price, price_change, is_total_price, available_now, available_on, lease_length_months}], rating, value_rating, review_snippet, standout_category, updated_at";

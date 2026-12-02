@@ -21,7 +21,7 @@ const DIVISIONS = ["women", "curve"] as const;
 const NAV_DIVISIONS = ["women", "men", "curve"] as const;
 const EEA = "at, be, cy, cz, de, dk, ee, es, fi, fr, gr, hu, ie, is, it, lt, lu, lv, mt, nl, no, pl, pt, ro, se, si, sk";
 
-const CREDITS = "Costs 1 credit. Failed upstream calls are not charged; a not-found is charged.";
+const CREDITS = "Costs 1 credit. Failed calls are not charged; a not-found is charged.";
 const MARKETS =
   "Markets: 104 countries in Fashion Nova's own country selector (country, default us), each in its own currency (37 currencies: us USD, ca CAD, gb GBP, au AUD, mx MXN, jp JPY, ae AED, the euro countries EUR ...; zz is the site's International storefront, USD). English everywhere; Spanish (language es: titles, descriptions and attributes in Spanish) in 67 countries, not the US store. A country or language Fashion Nova does not run answers 400 before anything is charged. Every answer carries country, language and currency.";
 const PRICES =

@@ -19,7 +19,7 @@ const REVIEW_SORTS = ["newest", "oldest", "most_helpful", "highest_rating", "low
 const QUESTION_SORTS = ["newest", "oldest"] as const;
 
 const STORE = "Argos is argos.co.uk, the UK store, prices in GBP (Argos Ireland closed in 2023, so there is no country input).";
-const CREDITS = "Costs 2 credits. Failed upstream calls are not charged; a not-found is charged.";
+const CREDITS = "Costs 2 credits. Failed calls are not charged; a not-found is charged.";
 const PRICES =
   "Prices are numbers in GBP as Argos shows them: price (now), was_price (the site's was price, shown on offers), save = was_price - price (computed by Scavio where both exist), offer_text (the site's own words, e.g. Half Price, Save £60.00). Badges are the site's codes as given (e.g. Black_Friday, VALUE_amazing_deals, price_guarantee); neither says a price is the lowest anywhere.";
 const ITEM =

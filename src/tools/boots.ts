@@ -19,7 +19,7 @@ const NAME = "Boots";
 const MARKET_TEXT =
   "Markets (market, default uk): uk (boots.com, GBP) or ie (boots.ie, EUR: its own prices, and some UK products are not sold there).";
 const BILL =
-  "Failed upstream calls and refused inputs are not charged; a not-found is charged. A request answered on its second attempt costs 2 credits (3 for two-step lookups); credits_used is what was charged.";
+  "Failed calls and refused inputs are not charged; a not-found is charged. A request answered on its second attempt costs 2 credits (3 for two-step lookups); credits_used is what was charged.";
 const NOT_AVAILABLE =
   "Boots search is not available yet: start from a Boots product link or its 8-digit product id. Not available: category, brand and deal lists, reviews, ratings, type-ahead, stock counts, price history (poll and store the answers).";
 const SLOW = "Answers usually take 2 to 60 seconds: allow up to 4 minutes.";

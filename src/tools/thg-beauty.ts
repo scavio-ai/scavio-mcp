@@ -52,7 +52,7 @@ export interface ThgBeautySiteDoc {
   examples: { query: string; sku: string; suggest: string };
 }
 
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 
 export function registerThgBeautyTools(server: McpServer, getClient: () => ScavioClient, site: ThgBeautySiteDoc) {
   const { id, name: N, first: FIRST } = site;

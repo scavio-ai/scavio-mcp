@@ -16,7 +16,7 @@ const FIRST = "Dermstore (dermstore.com, the US skincare and beauty retailer, sh
 const NAME = "Dermstore";
 const MARKETS =
   "Markets (country, default us): us (prices in USD, shipping to the US) or ca (Dermstore's own Canadian dollar prices, shipping to Canada; not converted). Every answer carries market {country, currency, shipping_destination}.";
-const ONE = "Costs 1 credit (credits_used is what was charged). Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+const ONE = "Costs 1 credit (credits_used is what was charged). Failed calls and refused inputs are not charged; a not-found is charged.";
 const PRICES =
   "Prices are Dermstore's for a visitor without an account, in the market's currency. rrp is Dermstore's RRP as given; discount_percent is computed by Scavio from price and rrp, only when the RRP is above the price. offer is Dermstore's own promotion text (code, gift, end date inside the text), as given.";
 const NOT_AVAILABLE =

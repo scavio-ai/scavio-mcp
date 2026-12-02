@@ -21,7 +21,7 @@ const SORTS = ["relevance", "price_asc", "price_desc", "rating"] as const;
 const REVIEW_SORTS = ["newest", "rating_desc", "rating_asc"] as const;
 const EVENTS = ["black_friday", "second_chance"] as const;
 
-const CHARGE = "Costs 1 credit. Failed upstream calls are not charged; a not-found is charged.";
+const CHARGE = "Costs 1 credit. Failed calls are not charged; a not-found is charged.";
 const MARKETS =
   "Markets (country, default fr): fr (EUR, French), be (EUR, fr or nl), lu (EUR, fr), nl (EUR, nl), de (EUR, de), es (EUR, es), it (EUR, it), pt (EUR, pt), ch (CHF, fr, de or it). Maisons du Monde closed its Austrian store in 2026 and its UK business in 2023: at and gb answer 400 before anything is charged. Data comes in the request language; every answer carries country, language and currency.";
 const PRICES =
