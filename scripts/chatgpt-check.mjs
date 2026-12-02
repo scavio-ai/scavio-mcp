@@ -23,7 +23,7 @@ const EXPECTED = [
   "get_crawl_status", "cancel_crawl", "batch_extract", "get_batch_status", "cancel_batch", "get_usage",
 ];
 // Plugin 1.1: Google products, US retailers, then social and real estate as room allows.
-// Exact count pinned so an added or removed upstream tool is a deliberate review, not drift.
+// Exact count pinned so an added or removed API tool is a deliberate review, not drift.
 const EXCLUDED = [
   "get_tiktok_user_followers", "get_tiktok_user_followings", "get_tiktok_user_region",
   "get_instagram_user_followers", "get_instagram_user_followings", "get_instagram_post_likers",

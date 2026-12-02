@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Assert what trimResponse keeps and drops, against small synthetic records
- * shaped like the real upstream payloads. Run after any change to
+ * shaped like the real API payloads. Run after any change to
  * src/lib/trim-response.ts or src/lib/trim-platforms.ts.
  *
  *   npm run build
