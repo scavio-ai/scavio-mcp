@@ -4,8 +4,8 @@ import type { ScavioClient } from "../lib/client.js";
 import { handleApiError } from "../lib/tool-error.js";
 import { trimResponse } from "../lib/trim-response.js";
 
-// Shapes mirror backend/src/routes/vevor.ts (13 VEVOR storefronts, markets in scrapedo-vevor.ts
-// MARKET_ROWS). Rules the backend enforces and zod here does not: language must be one the
+// Shapes mirror backend/src/routes/vevor.ts (13 VEVOR storefronts, markets in the backend
+// market table). Rules the backend enforces and zod here does not: language must be one the
 // country offers (listed in MARKETS); product takes sku or url, and a url must be a link of the
 // storefront named by country; shipping needs state for country us and province for ca (other
 // storefronts take zip only); pickup is us only; collections type promotion takes url only and

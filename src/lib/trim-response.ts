@@ -1,7 +1,7 @@
 /**
  * Shapes an API response for a model's context window.
  *
- * The REST API returns upstream JSON close to raw, which is right for code and
+ * The REST API returns each platform's data close to its own shape, which is right for code and
  * wrong for an agent: a 3-video TikTok search was 225KB, a 3-post Instagram
  * page 291KB, a Google Shopping page 294KB. Almost all of it is media ladders
  * (the same video at five bitrates, the same avatar at five sizes, three CDN

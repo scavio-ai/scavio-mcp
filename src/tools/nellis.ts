@@ -4,8 +4,8 @@ import type { ScavioClient } from "../lib/client.js";
 import { handleApiError } from "../lib/tool-error.js";
 import { trimResponse } from "../lib/trim-response.js";
 
-// Shapes mirror backend/src/routes/nellis.ts (6 shopping locations in scrapedo-nellis.ts
-// NELLIS_LOCATIONS). Rules the backend enforces and zod here does not: item takes id or url;
+// Shapes mirror backend/src/routes/nellis.ts (6 shopping locations in the backend
+// location table). Rules the backend enforces and zod here does not: item takes id or url;
 // pickup_location must be a warehouse of the shopping location asked; page_size x page stays
 // within Nellis's 30,000 positions. No zod `.default()`: the MCP SDK would post a defaulted
 // field on every call.

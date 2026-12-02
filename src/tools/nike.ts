@@ -5,7 +5,7 @@ import { handleApiError } from "../lib/tool-error.js";
 import { trimResponse } from "../lib/trim-response.js";
 
 // Shapes mirror backend/src/routes/nike.ts (61 www.nike.com storefronts plus
-// www.nike.com.cn, markets in scrapedo-nike.ts MARKET_ROWS). Rules the backend
+// www.nike.com.cn, markets in the backend market table). Rules the backend
 // enforces and zod here does not: language must be one the country offers
 // (listed in MARKETS); product and reviews take url or style_color; release
 // takes url, slug or style_color; category takes path or url; a url sets the
