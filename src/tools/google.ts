@@ -73,6 +73,8 @@ export function registerGoogleTools(server: McpServer, getClient: () => ScavioCl
         .describe("Resolve deferred AI Overview (default true)."),
       web_only: z.boolean().optional()
         .describe("Google's Web results only: organic_results ranked for location (local rank tracking). No local pack, ads, PAA or AI Overview; call again without it for local_results."),
+      resolve_goto: z.boolean().optional()
+        .describe("Replace organic google.com/goto redirects with real page URLs (original in goto_link). Slow: waits ~2 min, max ~4. +1 credit per link resolved. Use only when exact URLs are needed; site_url already gives each result's site."),
     },
     async (params) => {
       try {

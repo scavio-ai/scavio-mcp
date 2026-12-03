@@ -155,7 +155,8 @@ export const DESCRIPTIONS: Record<(typeof CHATGPT_TOOLS)[number], string> = {
 
 /** Inputs not exposed in this profile. The zod object strips them if sent anyway. */
 export const HIDDEN_PARAMS: Partial<Record<(typeof CHATGPT_TOOLS)[number], string[]>> = {
-  search_google: ["include_html", "location", "uule", "web_only"],
+  // resolve_goto is not in the reviewed 1.2.2 set: a new param means a new review.
+  search_google: ["include_html", "location", "uule", "web_only", "resolve_goto"],
   google_shopping: ["location", "uule"],
   google_maps_search: ["ll"],
   crawl_website: ["webhook_url"],
