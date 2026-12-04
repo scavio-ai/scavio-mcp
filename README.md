@@ -5888,7 +5888,7 @@ inputs are not charged; a not-found (an unknown store or category) is charged.
 | `get_booking_hotel` | One property in full: rooms and rate plans, facilities, house rules, policies, images |
 | `get_booking_reviews` | Guest reviews with the score breakdown by category and Booking's own summary |
 
-1 credit per call. Search returns 25 properties per page; `get_booking_hotel` and `get_booking_reviews` are single-shot.
+1 credit per call. Search returns 25 properties per page; `get_booking_hotel` and `get_booking_reviews` are single-shot. All three take an optional `market`, the visitor country Booking prices for (two-letter code, default `us`): Booking can show different rates, and shows taxes differently, by visitor country.
 
 ### [Airbnb](https://scavio.dev/docs/airbnb-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 

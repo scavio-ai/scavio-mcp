@@ -28,6 +28,8 @@ const stayFields = () => ({
     .describe("Default 1."),
   currency: z.string().regex(/^[A-Za-z]{3}$/, "currency must be a 3-letter ISO 4217 code").optional()
     .describe("e.g. 'USD'. Default USD."),
+  market: z.string().regex(/^[A-Za-z]{2}$/, "market must be a two-letter country code").optional()
+    .describe("Visitor country Booking prices for; rates and tax display vary by it. e.g. 'fr'. Default us. One of: ar at au be br ca ch cl cr cy cz de dk ee es fi fr gb gr hr hu id ie in it jp lt lv mt mx nl no pl pt ro rs se sg si sk th tr us za."),
 });
 
 const hotelField = () =>
