@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 1622 tools across 206 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 1683 tools across 213 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 1622 tools puts ~3538KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 1683 tools puts ~3670KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 1622 tools. Loading all of them costs ~3538KB of `tools/list` —
+Scavio exposes 1683 tools. Loading all of them costs ~3670KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **1622 tools, ~3538KB** |
+| `all` | every platform — **1683 tools, ~3670KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -234,7 +234,7 @@ tells you to call to check the server works.
 
 **Platform keys:** `extract`, `company`, `google`, `chatgpt`, `gemini`, `youtube`, `tiktok`, `instagram`,
 `reddit`, `x`, `linkedin`, `threads`, `kuaishou`, `amazon`, `walmart`, `ebay`,
-`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
+`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
 `tripadvisor`, `yelp`, `zillow`, `redfin`, `realtor`, `rightmove`, `rentcom`, `trulia`, `streeteasy`, `rentcafe`, `movoto`, `hotpads`, `apartmentlist`, `compass`, `affordablehousing`, `lennar`, `extraspace`, `publicstorage`, `uhaul`, `indeed`, `glassdoor`,
 `appstore`, `googleplay`, `g2`, `capterra`, `trustpilot`, `goodreads`, `googleads`, `metaads`, `sec`, `companieshouse`
 
@@ -5841,6 +5841,178 @@ ids. Captured 2026-12-02: "olive oil" near ZIP 11201 matched 166 stores, the nea
 Brooklyn Heights (1.0 mi) with 53 matching products; at Dumbo Market, yellow bananas were on sale at
 0.49 USD per lb against 0.99. Failed calls and refused inputs are not charged; a not-found is
 charged.
+
+### [Coles](https://scavio.dev/docs/coles-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Coles API for Coles (coles.com.au, one of Australia's two largest supermarket chains; Australia only, AUD): product search, one product with ingredients, nutrition and country-of-origin label, category and brand listings, the category tree, this week's specials (half price and multibuy), one store's page and the Coles group stores near a postcode or suburb. Prices, stock units and aisles are per store. See the [Coles API page](https://scavio.dev/coles-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_coles` | Search products at the store you choose: price, was price and saving as shown by Coles, unit price, stock units, aisle, filter counts |
+| `get_coles_product` | One product at a store: price, stock units and aisle there, barcode, ingredients, allergens, nutrition, country of origin |
+| `get_coles_category` | One category's products (1 to 3 levels), priced at the store you choose |
+| `get_coles_categories` | The category tree: departments, categories and subcategories with product counts |
+| `get_coles_specials` | This week's specials, all or half price or multibuy only, priced at the store you choose |
+| `get_coles_brand` | One brand's products, priced at the store you choose |
+| `get_coles_store` | One store: address, phone, hours, holiday hours, services |
+| `find_coles_stores` | The Coles group stores nearest a postcode or suburb (Coles, Liquorland, First Choice Liquor, Vintage Cellars) |
+
+Platform key `coles`. Credits: 1 per call on every tool; `credits_used` in the response is what was
+charged. `find_coles_stores` takes 15-30 s (allow at least 180 s).
+
+Send `store_id` to price at a store (default 7674); `store_used` says which store the page priced at.
+Regional and remote stores can price differently from metro ones. Coles shows no end date for its
+specials; Flybuys member prices and reviews are not returned. In a December 2026 capture, "milk" at
+store 7674 matched 324 products; Coles Full Cream Milk 3L was 4.95 AUD ($1.65/ 1L) with 5,003 units
+at the store. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Woolworths Australia](https://scavio.dev/docs/woolworths-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Woolworths Australia API for Woolworths Australia (woolworths.com.au, Australia's largest supermarket chain; Australia only, AUD; not Woolworths New Zealand or South Africa): product search, one product with Health Star Rating, nutrition and the Australian country-of-origin label, the category tree, category and specials listings, search suggestions, stores near a postcode or suburb, one store, whether a product shows as available at the 5 nearest stores, and product reviews. See the [Woolworths Australia API page](https://scavio.dev/woolworths-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_woolworths` | Search products: price, was price, promotion tags as shown by Woolworths, unit price, Health Star Rating |
+| `get_woolworths_product` | One product by stockcode or link: ingredients, allergens, nutrition, country of origin, variants |
+| `get_woolworths_categories` | The category tree, specials groups included |
+| `get_woolworths_category` | One category's products, 36 a page, with sort |
+| `get_woolworths_specials` | One specials group: Half Price, Lower Shelf Price, Buy More Save More, Everyday Low Price, Seasonal |
+| `get_woolworths_suggestions` | The search suggestions for the start of a search |
+| `find_woolworths_stores` | The supermarkets nearest a postcode or suburb, optionally Click & Collect only |
+| `get_woolworths_store` | One supermarket by store number: address, phone, trading hours, facilities |
+| `get_woolworths_store_stock` | Whether a product shows as available (yes / no) at the up to 5 stores nearest a postcode or point |
+| `get_woolworths_reviews` | A product's reviews, newest first, 10 a page, with the rating summary (no reviewer names) |
+
+Platform key `woolworths`. Credits: 1 per call; `get_woolworths_category` and `get_woolworths_specials`
+2; `get_woolworths_store_stock` 2 with latitude / longitude, 3 with a postcode. `credits_used` in the
+response is what was charged. Allow at least 180 s on the 2- and 3-credit tools.
+
+Prices are the national online price; per-store prices and Everyday Rewards member prices are not
+returned. Store stock is yes / no per store, with no unit counts. In a December 2026 capture, Dairy
+Farmers Full Cream Milk 2L was 4.70 AUD with a Health Star Rating of 4 and 100% Australian
+ingredients. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Bunnings](https://scavio.dev/docs/bunnings-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Bunnings API for Bunnings (Australia and New Zealand's largest home improvement and hardware chain; `country` au, AUD, default, or nz, NZD): product search, one product with specs and exact stock units, aisle and bay at a store, one product at up to 10 stores, category, brand and promotion-label listings, the department menu, one store, the store locator, product reviews and search suggestions. Prices follow the store's pricing region. See the [Bunnings API page](https://scavio.dev/bunnings-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_bunnings` | Search products with nine sorts and brand and offer filters, priced at a store's pricing region |
+| `get_bunnings_product` | One product: price at the store, exact in-store units, aisle and bay, specs, variants |
+| `get_bunnings_stock` | One product at up to 10 stores: each store's price, units, aisle and bay |
+| `get_bunnings_category` | One category's products (a department lists its children) |
+| `get_bunnings_categories` | The department menu with its categories |
+| `get_bunnings_brand` | One brand's products |
+| `get_bunnings_specials` | Products carrying one Bunnings promotion label, inside a category or a search |
+| `get_bunnings_store` | One store: format, pricing region, address, phone, hours, services |
+| `find_bunnings_stores` | The store locator by state, suburb, postcode or nearest a point |
+| `get_bunnings_reviews` | A product's reviews, newest first, with the rating distribution (no reviewer names) |
+| `get_bunnings_suggestions` | The search terms the search box suggests for text typed |
+
+Platform key `bunnings`. Credits: 1 per call; `get_bunnings_stock` 1 per store answered.
+`credits_used` in the response is what was charged. `find_bunnings_stores`,
+`get_bunnings_reviews` and `get_bunnings_suggestions` take about 15-50 s (allow at least 180 s).
+
+Bunnings shows no was price: offers are its own promotion labels, returned verbatim. Not offered:
+questions and answers, the printed catalogue and trade prices. In a December 2026 capture, 90 x 45mm
+H3 treated pine (3.0 m) was 23.13 AUD at Mentone (VIC), 27.57 at Joondalup (WA, 43 in store) and
+35.49 at Alice Springs (NT, 42 in store). Failed calls and refused inputs are not charged; a not-found
+is charged.
+
+### [Tesco](https://scavio.dev/docs/tesco-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Tesco API for Tesco (the UK's largest supermarket; tesco.com, GBP, `country` gb, default, and tesco.ie, EUR, `country` ie): product search, one product with the Clubcard Price and its dates, ingredients, nutrition and the 10 most recent reviews, category listings, the category tree, every product on offer, one promotion's products and stores near a postcode, Eircode or town. See the [Tesco API page](https://scavio.dev/tesco-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_tesco` | Search products: price, unit price, offers with their dates, rating, 24 or 48 a page |
+| `get_tesco_product` | One product: Clubcard Price with its dates as shown by Tesco, ingredients, allergens, nutrition, 10 most recent reviews |
+| `get_tesco_category` | One category's products by browse path, with sort |
+| `get_tesco_categories` | The category tree one level at a time, with product counts |
+| `get_tesco_offers` | Every product on offer, 24 a page, optionally Clubcard Prices only |
+| `get_tesco_offer` | The products in one promotion |
+| `find_tesco_stores` | Stores near a postcode, Eircode or town: format, address, phone, hours, services |
+
+Platform key `tesco`. Credits: 2 per call in gb, 1 in ie, on every tool; `credits_used` in the
+response is what was charged. Allow at least 120 s.
+
+The online price is national per market (no store prices). Clubcard Prices are listed as shown by
+Tesco, with their dates. Not available: search suggestions, reviews past the 10 most recent and
+delivery slots. In a December 2026 capture, "semi skimmed milk" in gb matched 28 products; Tesco
+British Semi Skimmed Milk 2.272L was 1.75 GBP. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
+### [Sainsbury's](https://scavio.dev/docs/sainsburys-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Sainsbury's API for Sainsbury's (sainsburys.co.uk, one of the UK's largest supermarket chains; GBP): product search, one product with its Nectar Price and dates, ingredients and nutrition, product reviews, the category tree, category listings, offers (one multibuy's products, or what is on offer for a query or a category), stores near a point, one store, and the trending searches. See the [Sainsbury's API page](https://scavio.dev/sainsburys-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_sainsburys` | Search products: price, Nectar Price, promotions, rating; 30, 60 or 90 a page |
+| `get_sainsburys_product` | One product: Nectar Price with the non-Nectar price and dates, ingredients, allergy advice, nutrition |
+| `get_sainsburys_reviews` | A product's reviews, 10 a page, newest first (no reviewer names) |
+| `get_sainsburys_categories` | The whole grocery category tree |
+| `get_sainsburys_category` | One category's products, with sort and paging |
+| `get_sainsburys_offers` | One offer's products, or the products on offer for a query or a category |
+| `find_sainsburys_stores` | Supermarkets and Local stores within 15 miles of a latitude / longitude |
+| `get_sainsburys_store` | One store: address, phone, hours, facilities, the shops inside it |
+| `get_sainsburys_trending` | The searches the site lists as trending now |
+
+Platform key `sainsburys`. Credits: 1 per call on every tool; `credits_used` in the response is what
+was charged. Allow at least 120 s.
+
+The online price is national (no store prices). Nectar Prices are listed as shown by Sainsbury's,
+with their dates. Stores take a latitude and longitude (no postcode input). In a December 2026
+capture, Nescafe Gold Blend Intense 190g was 8.35 GBP, with a Nectar Price of 6.00 from 25 November
+to 15 December. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Asda](https://scavio.dev/docs/asda-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Asda API for Asda (asda.com groceries, one of the UK's largest supermarket chains; Great Britain, GBP): product search with the shop's query suggestions, aisle and shelf listings, the multibuy and Rollback offer lists, one product with ingredients, allergens and nutrition, the grocery menu, stores near a postcode or town, one store, and filling-station fuel prices. See the [Asda API page](https://scavio.dev/asda-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_asda` | Search products: price, was price, Rollback, multibuys and Asda Rewards values as shown by Asda |
+| `get_asda_product` | One product: price, aggregate rating, ingredients, allergens, dietary flags, nutrition |
+| `get_asda_category` | One aisle's or shelf's products (a category or department path answers its landing list) |
+| `get_asda_categories` | The grocery menu, or one department's aisles and shelves |
+| `get_asda_offers` | The multibuy or Rollback offer list |
+| `find_asda_stores` | Stores near a postcode or town: format, address, phone, hours, services, fuel prices |
+| `get_asda_store` | One store page |
+| `get_asda_fuel_prices` | Petrol and diesel prices in pence per litre at the Asda filling stations near a postcode or town |
+
+Platform key `asda`. Credits: 1 per call on every tool; `credits_used` in the response is what was
+charged. `search_asda`, `get_asda_category` and `get_asda_offers` take 10-60 s (allow at least 180 s).
+
+The online price is national (no store prices; stock varies by store). Ratings are the aggregate
+only (no review text); George clothing is not covered. In a December 2026 capture, the Asda
+Leckwith Road Superstore in Cardiff listed unleaded at 150.7 and diesel at 185.7 pence per litre,
+dated 2026-12-04. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Marktplaats](https://scavio.dev/docs/marktplaats-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Marktplaats API for Marktplaats (marktplaats.nl, the Netherlands' largest classifieds marketplace) plus its Belgian sites 2dehands.be and 2ememain.be (`site`; EUR): live-ad search with condition, facet, asking-price and postcode filters, subcategory pages, one ad, one seller, a seller's live ads, the category tree, the search box suggestions and the asking-price guide. See the [Marktplaats API page](https://scavio.dev/marktplaats-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_marktplaats` | Search live ads: asking price, condition, city, posted label, paid placements flagged |
+| `browse_marktplaats` | A subcategory's listing page with one facet value and keywords |
+| `get_marktplaats_listing` | One ad: description, price type, bids (amounts and times only), shipping, attributes |
+| `get_marktplaats_seller` | One seller: type, member since, rating, review count, city |
+| `get_marktplaats_seller_listings` | A seller's live ads, 30 a page |
+| `get_marktplaats_categories` | Top-level categories, or one category's subcategories with live listing counts |
+| `get_marktplaats_suggestions` | The search box's suggestions for typed text |
+| `get_marktplaats_price_guide` | The asking-price bands of current similar ads (marktplaats.nl only; not sold prices) |
+
+Platform key `marktplaats`. Credits: 1 per call; `get_marktplaats_seller_listings` page 2 and later
+can be 2. `credits_used` in the response is what was charged. Allow at least 120 s.
+
+Private sellers' names, bidders and contact details are never returned; a business seller's business
+name is. The price guide shows asking prices of live ads, not sold prices or a market value. In a
+December 2026 capture, "iphone 13" matched 5,172 live ads on marktplaats.nl; the price guide for
+"playstation 5" put its middle band at 525-850 EUR (average 720.81) across 261 similar ads. Failed
+calls and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
