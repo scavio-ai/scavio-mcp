@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 1683 tools across 213 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 1787 tools across 225 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 1683 tools puts ~3670KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 1787 tools puts ~3915KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 1683 tools. Loading all of them costs ~3670KB of `tools/list` —
+Scavio exposes 1787 tools. Loading all of them costs ~3915KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **1683 tools, ~3670KB** |
+| `all` | every platform — **1787 tools, ~3915KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -234,7 +234,7 @@ tells you to call to check the server works.
 
 **Platform keys:** `extract`, `company`, `google`, `chatgpt`, `gemini`, `youtube`, `tiktok`, `instagram`,
 `reddit`, `x`, `linkedin`, `threads`, `kuaishou`, `amazon`, `walmart`, `ebay`,
-`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
+`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
 `tripadvisor`, `yelp`, `zillow`, `redfin`, `realtor`, `rightmove`, `rentcom`, `trulia`, `streeteasy`, `rentcafe`, `movoto`, `hotpads`, `apartmentlist`, `compass`, `affordablehousing`, `lennar`, `extraspace`, `publicstorage`, `uhaul`, `indeed`, `glassdoor`,
 `appstore`, `googleplay`, `g2`, `capterra`, `trustpilot`, `goodreads`, `googleads`, `metaads`, `sec`, `companieshouse`
 
@@ -6013,6 +6013,283 @@ name is. The price guide shows asking prices of live ads, not sold prices or a m
 December 2026 capture, "iphone 13" matched 5,172 live ads on marktplaats.nl; the price guide for
 "playstation 5" put its middle band at 525-850 EUR (average 720.81) across 261 similar ads. Failed
 calls and refused inputs are not charged; a not-found is charged.
+
+### [Cdiscount](https://scavio.dev/docs/cdiscount-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Cdiscount API for Cdiscount (cdiscount.com, the French store and marketplace; France only, EUR, content in French): product search and category listings with Cdiscount's own filters, one product with specs, rating and the questions the page shows, every offer on a product from Cdiscount and its marketplace sellers, and one marketplace seller's shop. See the [Cdiscount API page](https://scavio.dev/cdiscount-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_cdiscount` | Search products: price, strike price with Cdiscount's own label, condition, seller, rating, filter counts |
+| `get_cdiscount_product` | One product: price and taxes, strike price as shown, seller, shipping, offers summary, specs, rating, five reviews (no names) |
+| `get_cdiscount_offers` | Every offer on a product from Cdiscount and marketplace sellers, low to high, with delivery options |
+| `get_cdiscount_category` | One category's products by id or link, with the same filters as search |
+| `get_cdiscount_seller` | One marketplace seller: rating, sales, legal form, and the shop's listing |
+
+Platform key `cdiscount`. Credits: 2 per call; `get_cdiscount_offers` 5. `credits_used` in the response is
+what was charged. Allow at least 120 s (180 s for offers).
+
+Results come in the site's own relevance order (no other sort). Strike prices carry Cdiscount's own label
+(Prix de comparaison, or Prix le + bas sur 30j) as shown. For a sole trader only the legal form is returned.
+In a December 2026 capture, "aspirateur dyson" matched 91 products; the DYSON V8 Cyclone stick vacuum was
+249 EUR. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [OTTO](https://scavio.dev/docs/otto-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+OTTO API for OTTO (otto.de, Germany's large online store and marketplace; Germany only, EUR, content in German): product search and category listings with OTTO's own sorts and filters, the filter panel of any listing, the category menu, campaign and reduced-price listings, one product with its variations, customer reviews, the search box suggestions and one marketplace seller's details. See the [OTTO API page](https://scavio.dev/otto-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_otto` | Search products with OTTO's sorts, brand, category, seller, campaign, reduced and price filters |
+| `get_otto_filters` | The filter panel of a search or category listing, with counts per value |
+| `get_otto_category` | One category's products by rule or path, with the same filters as search |
+| `get_otto_categories` | The category menu, one level at a time |
+| `get_otto_deals` | Products in an OTTO campaign or marked as reduced |
+| `get_otto_product` | One product: price and UVP as shown by OTTO, variations, specs, delivery, seller |
+| `get_otto_reviews` | A product's customer reviews, 30 a page, with sort and a star filter (no reviewer names) |
+| `get_otto_suggestions` | The search box suggestions for typed text |
+| `get_otto_seller` | One marketplace seller by seller id or a variation it sells: legal name, country, VAT id, registry |
+
+Platform key `otto`. Credits: 1 per call; `get_otto_product` 2. `credits_used` in the response is what
+was charged. Allow at least 120 s.
+
+UVP (the manufacturer's recommended price) is returned as shown by OTTO; Scavio computes no saving. In a
+December 2026 capture, a Samsung 55-inch 4K TV was 349 EUR with a UVP of 749 EUR as shown by OTTO, and
+"kaffeevollautomat" matched 131 products. Failed calls and refused inputs are not charged; a not-found is
+charged.
+
+### [MediaMarkt](https://scavio.dev/docs/mediamarkt-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+MediaMarkt API for MediaMarkt (Germany, Austria, the Netherlands, Belgium, Switzerland, Spain, Poland, Hungary and Turkey), MediaWorld (Italy, `country` it) and Saturn (Germany, `site` saturn), chosen with `country`, `language` and `site`; prices in the storefront's currency (EUR, CHF, PLN, HUF, TRY): product search with filters, category listings, the category navigation, one product, campaign and deal pages, brand pages, the store directory and one store. See the [MediaMarkt API page](https://scavio.dev/mediamarkt-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_mediamarkt` | Search products with sort, brand, seller, campaign, refurbished, price and site filters |
+| `get_mediamarkt_category` | One category's products by id or link, with sort and page |
+| `get_mediamarkt_categories` | The storefront's category navigation |
+| `get_mediamarkt_product` | One product: price, strike price as shown, availability, specs, rating |
+| `get_mediamarkt_deals` | A campaign page and its collections, or one campaign's products with filters |
+| `get_mediamarkt_brand` | A brand's own page, or a search filtered by the brand |
+| `get_mediamarkt_stores` | The store directory of a storefront, by region |
+| `get_mediamarkt_store` | One store: address, phone, opening hours, holiday closures |
+
+Platform key `mediamarkt`. Credits: 1 per call; `country` es 2. `credits_used` in the response is what
+was charged. Allow at least 180 s.
+
+Filters work on search, deals and brand; a category takes sort and page only. No store stock and no search
+suggestions. In a December 2026 capture, "iphone 16" matched 348 products on mediamarkt.de, and the
+MediaWorld (Italy) store directory listed 157 stores in 17 regions. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
+### [Fnac](https://scavio.dev/docs/fnac-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Fnac API for Fnac (fnac.com France, fnac.be in French and Dutch, fnac.pt, fnac.es and fnac.ch, chosen with `site`; EUR, CHF on fnac.ch): product search, category and deal pages with the site's facet filters, the site plan, one product, a product's marketplace offers, customer reviews, in-store availability at the stores near a point or postcode, and the store finder. See the [Fnac API page](https://scavio.dev/fnac-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_fnac` | Search products with the storefront's sorts, facet filters and paging |
+| `get_fnac_category` | A category's products (family, listing or hub) by id or link |
+| `get_fnac_categories` | The site plan: sections, groups and deal pages |
+| `get_fnac_deals` | A deal page: products with the crossed-out price as shown by Fnac |
+| `get_fnac_product` | One product by prid or link: price, availability, specs, rating |
+| `get_fnac_offers` | A product's marketplace offers, 10 a page, by condition (used-offer seller names withheld) |
+| `get_fnac_reviews` | A product's customer reviews, 10 a page, with sort (no reviewer names) |
+| `get_fnac_store_stock` | In-store availability of a product at the stores nearest a point or postcode |
+| `get_fnac_stores` | The Fnac stores nearest a point or postcode: address, phone, hours |
+
+Platform key `fnac`. Credits: 1 per call; `get_fnac_reviews` 2. `credits_used` in the response is what
+was charged. fnac.com pages can take 20-60 s: allow at least 180 s.
+
+In a December 2026 capture, "iphone 15" matched 11,425 results on fnac.com; the Apple iPhone 15 128 GB was
+809.99 EUR, and store stock near postcode 69002 listed 25 stores. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
+### [Darty](https://scavio.dev/docs/darty-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Darty API for Darty (darty.com, the French electronics and appliance retailer; France only, EUR): product search, category and Bons Plans listings, the site plan and category pages, one product, every offer on a product, customer reviews (after purchase and long term), click and collect by postcode, one store, the store directory and the search box suggestions. See the [Darty API page](https://scavio.dev/darty-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_darty` | Search products: price, strike price as shown by Darty, seller, rating |
+| `get_darty_category` | One category's products by category link, with sort and paging |
+| `get_darty_categories` | The site plan, or one category's subcategories |
+| `get_darty_deals` | A category's Bons Plans page |
+| `get_darty_product` | One product by codic or link: price, strike price, promo badge, specs, rating |
+| `get_darty_offers` | Every offer on a product: new, refurbished and used, by seller |
+| `get_darty_reviews` | A product's reviews, after purchase or long term, 20 a page (no reviewer names) |
+| `get_darty_store_stock` | Click and collect for a product at the stores near a French postcode |
+| `get_darty_store` | One store by store code: address, phone, hours, special hours |
+| `get_darty_stores` | The store directory by region, department or city |
+| `get_darty_suggestions` | The search box suggestions: terms and products |
+
+Platform key `darty`. Credits: 1 per call; `get_darty_offers` 2. `credits_used` in the response is what
+was charged. Allow at least 180 s.
+
+In a December 2026 capture, "lave linge" matched 1,440 products; an Electrolux washing machine was 399.99
+EUR with a strike price of 479.99 EUR as shown by Darty. Click and collect near postcode 75001 listed 5
+stores. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Currys](https://scavio.dev/docs/currys-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Currys API for Currys (currys.co.uk, GBP, `country` gb, default; currys.ie, EUR, `country` ie): product search and listings with sort and filters, one product, customer reviews, stores near a point, the search box suggestions and the category menu. See the [Currys API page](https://scavio.dev/currys-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_currys` | Search products: price, was price and save text as shown by Currys, rating, filters |
+| `get_currys_category` | A category path, brand page or deals page, with the same filters as search |
+| `get_currys_product` | One product by 8-digit id or link: price, was price with its date window, specs, delivery rates |
+| `get_currys_reviews` | A product's customer reviews with sort and paging (no reviewer names) |
+| `get_currys_stores` | Stores near a latitude / longitude: address, hours, services |
+| `get_currys_suggestions` | The search box suggestions: categories and products |
+| `get_currys_categories` | The category menu |
+
+Platform key `currys`. Credits: 1 per call; `search_currys` 2. `credits_used` in the response is what was
+charged. Allow at least 180 s.
+
+Was prices and save text are returned verbatim with the date window Currys shows. Delivery options by
+postcode and store stock are not available, and stores take a latitude / longitude only. In a December 2026
+capture, a JVC 40-inch TV was 169 GBP, shown by Currys as "Was £219.99 (from 06/05/26 to 29/09/26)"
+and "Save £50.99".
+Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [PcComponentes](https://scavio.dev/docs/pccomponentes-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+PcComponentes API for PcComponentes (pccomponentes.com and its Portugal, France, Italy, Germany and Belgium storefronts, chosen with `country`; EUR): product search with price, condition, seller-type and brand filters, one product with its offers and Spain store stock, customer reviews, the category menu, category and brand listings, the weekly top offers (Spain) and one marketplace store. See the [PcComponentes API page](https://scavio.dev/pccomponentes-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_pccomponentes` | Search products, 40 a page, with sorts and filters |
+| `get_pccomponentes_product` | One product: price, offers, Spain store stock, the 30 / 60 / 90-day lows as shown by PcComponentes |
+| `get_pccomponentes_reviews` | A product's customer reviews, up to 50 a page (no reviewer names) |
+| `get_pccomponentes_categories` | The category menu |
+| `get_pccomponentes_category` | One category's products, 40 a page, sorted |
+| `get_pccomponentes_brand` | One brand's products, optionally within a category |
+| `get_pccomponentes_deals` | The weekly top offers, 20 a page (Spain only) |
+| `get_pccomponentes_seller` | One marketplace store: legal entity, rating and listing |
+
+Platform key `pccomponentes`. Credits: 1 per call. `credits_used` in the response is what was charged.
+Allow at least 180 s.
+
+Price lows are the site's own figures, returned as shown. In a December 2026 capture, "ssd 1tb" matched 289
+products on pccomponentes.com; the first listed, a Goodram CX400 1TB, was 128.99 EUR. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
+### [Albert Heijn](https://scavio.dev/docs/albertheijn-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Albert Heijn API for Albert Heijn (ah.nl, the Netherlands, `country` nl, default; ah.be, Belgium, `country` be; Dutch, EUR): product search with the shop's own filters, one product in full, this week's and next week's Bonus offers, one Bonus promotion's products, the categories, category listings, stores by city and one store. See the [Albert Heijn API page](https://scavio.dev/albertheijn-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_albertheijn` | Search products with brand, diet, allergy, Nutri-Score, price, category and Bonus filters |
+| `get_albertheijn_product` | One product: price, was price and member price as shown, nutrition, ingredients, allergens |
+| `get_albertheijn_bonus` | The weekly Bonus offers, this week or next, by Bonus category |
+| `get_albertheijn_bonus_group` | The products in one Bonus promotion |
+| `get_albertheijn_categories` | The top-level categories with product counts |
+| `get_albertheijn_category` | One category's products, with sort and paging |
+| `get_albertheijn_stores` | Every store in a city or town: format, address, opening days |
+| `get_albertheijn_store` | One store: address, phone, opening days, services |
+
+Platform key `albertheijn`. Credits: 1 per call. `credits_used` in the response is what was charged.
+Allow at least 180 s.
+
+Bonus prices and was prices are listed as shown by Albert Heijn; no saving is computed. The personal Bonus
+Box is not included; the Gall & Gall card price is returned as member_price. In a December 2026 capture,
+"kaas" matched 87 products on ah.nl and Bonus week 49 listed its promotions by category. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
+### [Jumbo Supermarkten](https://scavio.dev/docs/jumbo-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Jumbo Supermarkten API for Jumbo Supermarkten (jumbo.com, the Dutch supermarket chain; the Netherlands only, EUR): product search with category, brand, offer and attribute filters, one product in full, the current offers, one promotion's products, the category tree, category listings, stores near a town or city and one store. See the [Jumbo Supermarkten API page](https://scavio.dev/jumbo-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_jumbo` | Search products: price, promo price, unit price, with filters and sort |
+| `get_jumbo_product` | One product by sku or link: price, promotions, nutrition, ingredients, allergens |
+| `get_jumbo_offers` | The current offers as the offers page shows them, by period and section |
+| `get_jumbo_offer` | The products in one promotion, with its dates and conditions |
+| `get_jumbo_categories` | The category tree, one level at a time |
+| `get_jumbo_category` | One category's products, with filters, sort and paging |
+| `get_jumbo_stores` | Stores within 10 km of a Dutch town or city centre |
+| `get_jumbo_store` | One store: address, phone, facilities, opening hours |
+
+Platform key `jumbo`. Credits: 1 per call. `credits_used` in the response is what was charged. Allow at
+least 180 s.
+
+Promotions and old prices are listed as shown by Jumbo. In a December 2026 capture, "melk" matched 331
+products; Halfvolle Melk 1 L was 0.73 EUR, and the offers page listed 165 promotions. Failed calls and refused
+inputs are not charged; a not-found is charged.
+
+### [JB Hi-Fi](https://scavio.dev/docs/jbhifi-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+JB Hi-Fi API for JB Hi-Fi (jbhifi.com.au, AUD, `country` au, default; jbhifi.co.nz, NZD, `country` nz; the Australian and New Zealand consumer electronics retailer): product search, one product, per-store stock flags, the store finder, collection, brand and deal listings, the site menu, the current catalogues, the search box suggestions and customer reviews. See the [JB Hi-Fi API page](https://scavio.dev/jbhifi-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_jbhifi` | Search products with eight sorts, brand and the listing's facet filters |
+| `get_jbhifi_product` | One product by handle, SKU or link: price, was price when shown, cashback, availability |
+| `get_jbhifi_store_stock` | In stock and on display flags per store, by store ids or nearest a postcode (no unit counts) |
+| `get_jbhifi_stores` | Stores nearest a postcode or all, by state or type: address, phone, hours |
+| `get_jbhifi_category` | One collection's products, with sort and filters |
+| `get_jbhifi_brand` | One brand's products, inside a collection or by name |
+| `get_jbhifi_deals` | On sale, hottest or clearance deals, or any deals collection |
+| `get_jbhifi_categories` | The site menu with its collection paths |
+| `get_jbhifi_catalogues` | The current catalogues with their dates |
+| `get_jbhifi_suggestions` | The search box suggestions: queries, products, collections |
+| `get_jbhifi_reviews` | A product's customer reviews (no reviewer names) |
+
+Platform key `jbhifi`. Credits: 1 per call; `get_jbhifi_store_stock` with a postcode and `get_jbhifi_reviews`
+by SKU alone 2. `credits_used` in the response is what was charged. Allow at least 180 s.
+
+SKUs and store ids differ between Australia and New Zealand. Was prices are returned only when JB Hi-Fi
+shows one. In a December 2026 capture, "airpods" matched 205 products; Apple AirPods 5 were 219 AUD. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [El Corte Ingles](https://scavio.dev/docs/elcorteingles-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+El Corte Ingles API for El Corte Ingles (elcorteingles.es, Spain, `country` es, default; elcorteingles.pt, Portugal, `country` pt; EUR): product search, one product with every variant's availability, store-by-store availability, the pickup centres, the menu tree, category and brand listings with facet filters, category discount pages, the search box suggestions and customer reviews (Spain). See the [El Corte Ingles API page](https://scavio.dev/elcorteingles-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_elcorteingles` | Search products with sort and paging (no filters: use category or brand) |
+| `get_elcorteingles_product` | One product by id, link or EAN: price, PVPR as shown, variants and their availability |
+| `get_elcorteingles_store_stock` | In stock and pickup flags per store for a province or store list (no unit counts) |
+| `get_elcorteingles_stores` | The pickup centres by province: address, phone |
+| `get_elcorteingles_categories` | The menu tree, to a chosen depth |
+| `get_elcorteingles_category` | A category's products with facet filters, sort and paging |
+| `get_elcorteingles_brand` | A brand's products, optionally within a category |
+| `get_elcorteingles_deals` | A category's discounts page: products shown with a struck-through PVPR |
+| `get_elcorteingles_suggestions` | The search box suggestions: keywords, brands, categories, products |
+| `get_elcorteingles_reviews` | A product's customer reviews on elcorteingles.es (no reviewer names) |
+
+Platform key `elcorteingles`. Credits: 1 per call. `credits_used` in the response is what was charged.
+Allow at least 180 s.
+
+PVPR is the supplier's recommended retail price as shown by El Corte Ingles, not a was price. In a December
+2026 capture, an LG 48-inch OLED TV was 1,149 EUR with a PVPR of 1,899 EUR as shown. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
+### [Big W](https://scavio.dev/docs/bigw-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Big W API for Big W (bigw.com.au, the Australian discount department store; Australia only, AUD): product search with filters, the search suggestions, one product, prices of up to 150 products by state, category, brand and deal listings, the category tree, the stores near a postcode, suburb or point, and in / low / out of stock at up to 10 stores. See the [Big W API page](https://scavio.dev/bigw-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_bigw` | Search products: price, was price and was date as shown by Big W, with stock, category, brand, deal and seller filters |
+| `get_bigw_suggestions` | The search suggestions for the start of a search |
+| `get_bigw_product` | One product by code or link: price, was price and date, unit price, specs, delivery and pickup |
+| `get_bigw_prices` | Prices of up to 150 products in one call, national or for one state |
+| `get_bigw_category` | One category's products, 48 a page, with sort and filters |
+| `get_bigw_categories` | The category tree |
+| `get_bigw_brand` | One brand's products, 48 a page |
+| `get_bigw_deals` | Products under one deal label: clearance, price drop, big deal, lowest in 7 / 14 days, new, special |
+| `get_bigw_stores` | The stores nearest a postcode, suburb or point |
+| `get_bigw_store_stock` | In, low or out of stock at up to 10 stores, with pickup and delivery options (no unit counts) |
+
+Platform key `bigw`. Credits: 1 per call; `get_bigw_product` 2; `get_bigw_store_stock` 2, 3 with a delivery
+postcode and no suburb. `credits_used` in the response is what was charged. Allow at least 180 s.
+
+Was prices, was dates and deal labels are returned as shown by Big W; no saving is computed. In a December
+2026 capture, "air fryer" matched 3,639 products, and a Breville kettle was 69 AUD nationally. Failed calls and
+refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
