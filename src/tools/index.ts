@@ -188,6 +188,7 @@ import { registerSsenseTools } from "./ssense.js";
 import { registerVestiaireTools } from "./vestiaire.js";
 import { registerEbidTools } from "./ebid.js";
 import { registerBonanzaTools } from "./bonanza.js";
+import { registerDiscogsTools } from "./discogs.js";
 import { registerArgosTools } from "./argos.js";
 import { registerMediaExpertTools } from "./mediaexpert.js";
 import { registerActionTools } from "./action.js";
@@ -448,6 +449,7 @@ const PLATFORMS: Record<string, RegisterFn> = {
   vestiaire: registerVestiaireTools,
   ebid: registerEbidTools,
   bonanza: registerBonanzaTools,
+  discogs: registerDiscogsTools,
   argos: registerArgosTools,
   mediaexpert: registerMediaExpertTools,
   action: registerActionTools,
@@ -512,7 +514,7 @@ export const PLATFORM_KEYS = Object.keys(PLATFORMS);
  * What registers when SCAVIO_PLATFORMS is unset.
  *
  * Registering everything is not an option any more. The full surface is 408
- * tools, which serialises to 4069KB of tools/list (measured with
+ * tools, which serialises to 4090KB of tools/list (measured with
  * `npm run toolslist`, not estimated) — roughly 90k tokens pushed into the
  * context of EVERY session before the user has typed anything, and past the
  * hard tool-count ceiling some clients enforce. The default set below is 143
@@ -575,7 +577,7 @@ function warnOnce(message: string): void {
  * Turn a SCAVIO_PLATFORMS value into the canonical platform keys to register.
  *
  * Accepts a comma-separated list of platform keys, plus three keywords:
- *   all      — every platform (1838 tools)
+ *   all      — every platform (1848 tools)
  *   default  — expands to DEFAULT_PLATFORMS, so `default,sec,g2` is additive
  *   none     — no platform tools at all, leaving only get_usage
  *
