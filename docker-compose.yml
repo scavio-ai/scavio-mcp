@@ -9,5 +9,10 @@ services:
       - "127.0.0.1:3010:3000"
     env_file: .env
     restart: unless-stopped
+    # Reach the API over the VPC, not out through its public IP and back in. Same
+    # name and TLS cert; 172.31.24.96 is the API EC2's private address (fixed for
+    # the life of that instance). Remove this line to fall back to public DNS.
+    extra_hosts:
+      - "api.scavio.dev:172.31.24.96"
     # Shares the host with the worker, tools and admin.
     mem_limit: 512m
