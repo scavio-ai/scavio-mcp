@@ -56,7 +56,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
             for i in 1 2 3 4 5; do
-              if curl -sf http://localhost:3000/health > /dev/null; then
+              if curl -sf http://127.0.0.1:3010/health > /dev/null; then
                 echo "Health check passed"
                 exit 0
               fi

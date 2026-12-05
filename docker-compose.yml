@@ -1,7 +1,13 @@
+# mcp.scavio.dev on the shared back-office host (EC2 scavio-backoffice, with
+# tools, admin and the API worker). TLS is the host's shared Caddy (scavio-api
+# infra/edge/Caddyfile), which reaches this server on 127.0.0.1:3010. Stateless
+# (no MCP session store), so a restart only makes clients reconnect.
 services:
   mcp:
     build: .
     ports:
-      - "${PORT:-3000}:3000"
+      - "127.0.0.1:3010:3000"
     env_file: .env
     restart: unless-stopped
+    # Shares the host with the worker, tools and admin.
+    mem_limit: 512m
