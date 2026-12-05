@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 1880 tools across 235 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 1895 tools across 236 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 1880 tools puts ~4160KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 1895 tools puts ~4200KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 1880 tools. Loading all of them costs ~4160KB of `tools/list` —
+Scavio exposes 1895 tools. Loading all of them costs ~4200KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **1880 tools, ~4160KB** |
+| `all` | every platform — **1895 tools, ~4200KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -234,7 +234,7 @@ tells you to call to check the server works.
 
 **Platform keys:** `extract`, `company`, `google`, `chatgpt`, `gemini`, `youtube`, `tiktok`, `instagram`,
 `reddit`, `x`, `linkedin`, `threads`, `kuaishou`, `amazon`, `walmart`, `ebay`,
-`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
+`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
 `tripadvisor`, `yelp`, `zillow`, `redfin`, `realtor`, `rightmove`, `rentcom`, `trulia`, `streeteasy`, `rentcafe`, `movoto`, `hotpads`, `apartmentlist`, `compass`, `affordablehousing`, `lennar`, `extraspace`, `publicstorage`, `uhaul`, `indeed`, `glassdoor`,
 `appstore`, `googleplay`, `g2`, `capterra`, `trustpilot`, `goodreads`, `googleads`, `metaads`, `sec`, `companieshouse`
 
@@ -6570,6 +6570,44 @@ body measurements and reviewers are never returned. In a December 2026 capture, 
 listing showed a price of 35 USD and 39.50 USD with Curtsy's buyer fee, and seller vY8q0ubhYQ showed 123 sales, 95%
 positive ratings and 88 reviews, as shown by Curtsy. Failed calls and refused inputs are not charged; a not-found is
 charged.
+
+### [Reverb](https://scavio.dev/docs/reverb-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Reverb API for Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used and vintage; one global store priced for the buyer's currency and shipping region): listing search by keywords with Reverb's sorts and its condition, brand, category, price, year, seller location, deal, shipping and offer filters, plus the filter tokens its facets return; one listing with its price, condition, specs, shipping and shop; a catalog product and the listings of that product; Reverb's Price Guide (estimated value as shown by Reverb, its completed sales and its monthly history); a shop, its listings and the feedback its owner received; a product's reviews; search suggestions, the brand directory and the category tree. See the [Reverb API page](https://scavio.dev/reverb-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_reverb` | Search listings by keywords and / or filters, with Reverb's 4 sorts, facets and filter tokens; 60 per page, up to 166 pages; sold listings with their list price as shown |
+| `get_reverb_listing` | One listing: price in the buyer currency, condition, specs, description, shipping, Price Guide id, shop; a sold or ended listing answers live false |
+| `get_reverb_product` | One catalog product: brand, model, finishes, year, specs, Price Guide ids, review count and average rating |
+| `get_reverb_product_listings` | Live listings of one catalog product, by condition, in Reverb's order or by price; 30 per page |
+| `search_reverb_price_guide` | Find catalog products by name for Reverb's Price Guide, with the estimated value ranges as shown by Reverb |
+| `get_reverb_price_guide` | Reverb's estimated value for one Price Guide id: low, middle and high per used condition, now and 30 days ago, as shown by Reverb |
+| `get_reverb_price_guide_transactions` | Completed sales in Reverb's Price Guide: date, condition and price as shown by Reverb (no buyer or seller) |
+| `get_reverb_price_guide_history` | Monthly sales count and average price as Reverb's Price Guide chart shows them |
+| `get_reverb_shop` | One shop by storefront slug: country, badges, feedback count, rating, return policy, live listings; name, city and description for business shops only |
+| `get_reverb_shop_listings` | A shop's live, sold or all listings; 45 per page |
+| `get_reverb_seller_feedback` | Feedback a shop's owner received: rating, message, date, item title, role (never the author or recipient) |
+| `get_reverb_product_reviews` | Reviews of one catalog product: title, text, rating, date, helpful votes, verified purchase (never the reviewer) |
+| `get_reverb_suggestions` | The suggestions Reverb's search box shows for the start of a search |
+| `get_reverb_brands` | Reverb's brand directory, A to Z (about 995 makes), optionally filtered by name |
+| `get_reverb_categories` | Reverb's category tree with live listing counts for the shipping region |
+
+Platform key `reverb`. Credits: 1 per call, except `get_reverb_listing` (2; 1 for a sold or ended listing),
+`get_reverb_shop` (2), `get_reverb_seller_feedback` (2) and `get_reverb_product_reviews` by slug or url (2; 1 by
+`product_id`). `credits_used` in the response is what was charged. Allow at least 180 s.
+
+Prices are Reverb's own, converted by Reverb to `currency` (USD, GBP, EUR, JPY, AUD or CAD) for a buyer in
+`shipping_region` (one country; a multi-country region is refused); `language` (en, de, fr, es, it, ja) translates
+condition names and filter labels, not listings. Totals and category counts change with the shipping region. Search
+reaches up to 166 pages (about 9,960 results per search, as on Reverb); promoted rows are flagged, and sold listings
+carry their list price as shown with no sale date. Price Guide figures are Reverb's estimated value, as shown by
+Reverb, never Scavio's. Private sellers come by shop id and storefront slug only; shop name, city and description are
+returned for business shops only, and feedback authors, recipients and reviewers are never returned. In a December
+2026 capture, Reverb's Price Guide showed a Boss DS-1 Distortion in mint condition at an estimated 42 to 52 USD
+(49 to 59 USD 30 days earlier) and 10,534 completed sales across mint, excellent, very good and good, and the business shop GuitarPedalShoppe
+(Plymouth, MA) showed 11,143 feedback at 98% and 1,091 live listings, as shown by Reverb. Failed calls and refused
+inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
