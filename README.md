@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 1966 tools across 245 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 1972 tools across 246 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 1966 tools puts ~4350KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 1972 tools puts ~4360KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 1966 tools. Loading all of them costs ~4350KB of `tools/list` —
+Scavio exposes 1972 tools. Loading all of them costs ~4360KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **1966 tools, ~4350KB** |
+| `all` | every platform — **1972 tools, ~4360KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -234,7 +234,7 @@ tells you to call to check the server works.
 
 **Platform keys:** `extract`, `company`, `google`, `chatgpt`, `gemini`, `youtube`, `tiktok`, `instagram`,
 `reddit`, `x`, `linkedin`, `threads`, `kuaishou`, `amazon`, `walmart`, `ebay`,
-`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
+`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
 `tripadvisor`, `yelp`, `zillow`, `redfin`, `realtor`, `rightmove`, `rentcom`, `trulia`, `streeteasy`, `rentcafe`, `movoto`, `hotpads`, `apartmentlist`, `compass`, `affordablehousing`, `lennar`, `extraspace`, `publicstorage`, `uhaul`, `indeed`, `glassdoor`,
 `appstore`, `googleplay`, `g2`, `capterra`, `trustpilot`, `goodreads`, `googleads`, `metaads`, `sec`, `companieshouse`
 
@@ -6861,6 +6861,36 @@ none), store stock, store pickup and same-day delivery, UPCs. In a December 2026
 returned 816 items, the clearance category listed 13,889, a table lamp showed 22 units online with a Compare At price
 of $225 next to a price of $119.99, and the store directory listed 1,374 stores, 60 of them in Pennsylvania, as shown by
 T.J. Maxx. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Albertsons](https://scavio.dev/docs/albertsons-product?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Albertsons API for Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies grocery banners (Pavilions, ACME Markets, Shaw's, Star Market, Tom Thumb, Randalls, Carrs, Haggen; `banner` picks the site, Safeway by default), US only, in USD: one product with its price, regular price, unit prices, the Club Card, Member or Sale price exactly as the site labels it with its end date, UPC, aisle, units shown for delivery, pickup and in store, nutrition, allergens, ingredients, images, its rating and first page of reviews; a department's own product carousels at one store's prices and stock, with the department's aisles; the departments menu; grocery stores near a ZIP; the current weekly ad of a banner's default store; and the search box suggestions. See the [Albertsons API page](https://scavio.dev/albertsons-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `get_albertsons_product` | One product by product id or link, for the banner's default store (`store_id` returned): price, regular price, unit prices, the promotion exactly as shown (label, amount, text, end date), UPC, aisle, units for delivery, pickup and in store, nutrition, allergens, ingredients, images, rating and the first page of reviews |
+| `get_albertsons_department` | One department for one store: the department page's own product carousels (up to 14 products each, with the carousel's total) at that store's prices and stock, and the department's aisles with their ids |
+| `get_albertsons_categories` | The departments menu with each department's aisles; with a `store_id`, each department's id |
+| `get_albertsons_stores` | Grocery stores of one banner near a US ZIP, nearest first, with address, business phone, distance, coordinates, division, hours, holiday hours and services |
+| `get_albertsons_weekly_ad` | The current weekly ad of the banner's default store and its division: each item's price text as the ad prints it, its deal line and valid dates, plus the other ads the page lists |
+| `get_albertsons_suggestions` | The search box suggestions for what a shopper has typed, with the box's own department and brand hints |
+
+Platform key `albertsons`. Every tool takes `banner`: `safeway` (default), `vons`, `pavilions`, `albertsons`,
+`jewelosco`, `acmemarkets`, `shaws`, `starmarket`, `tomthumb`, `randalls`, `carrsqc` (Carrs) or `haggen`; a product
+id works on every banner, and a product or department link sets the banner itself. Credits: 1 per call.
+`credits_used` in the response is what was charged. Answers usually take 3 to 25 s; the weekly ad and suggestions
+take 15 to 60 s: allow a client timeout of 180 s.
+
+Prices are as shown by the banner's site to a visitor who is not signed in. The product page answers for the
+banner's default store only, so a product's prices are that store's (`store_id` says which); for another store's
+prices use `get_albertsons_department` with that store's id. Promotions keep the site's own label and text; Scavio
+computes no discount or saving. A product a store does not sell comes back with `available` false and every price
+null. Not offered: keyword search and the deals listings, coupons, and the weekly ad of a chosen store. Reviewer names
+and places are never returned. In a December 2026 capture, a 64 oz oat milk at Safeway showed $4.99 as its Club Card
+Price next to a regular price of $5.99 with 19 reviews, the breakfast and cereal department of one Safeway store
+showed two carousels of 813 products each, 27 Jewel-Osco stores were listed near Chicago ZIP 60657, and the Vons
+weekly ad for its SoCal division held 205 items, as shown by each banner's site. Failed calls and refused inputs are
+not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
