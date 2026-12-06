@@ -743,6 +743,8 @@ const TITLE_WORDS: Record<string, string> = {
   ssense: "SSENSE",
   vestiaire: "Vestiaire Collective",
   ebid: "eBid",
+  hottopic: "Hot Topic",
+  spencers: "Spencer's",
   partycity: "Party City",
 };
 
