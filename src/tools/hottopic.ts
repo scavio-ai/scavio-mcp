@@ -148,7 +148,7 @@ export function registerHottopicTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "get_hottopic_reviews",
-    `The newest reviews (up to 8) of one product with its review statistics on ${SITE} Returns ${ECHO}, pid, review_product_id, total_reviews, text_reviews, average_rating, rating_distribution, recommended_count, not_recommended_count, secondary_ratings_averages, question_count, answer_count, style_numbers, count, reviews [{id, rating, rating_max, title, text, submitted_at, recommended, helpful_votes, unhelpful_votes, verified_purchaser, incentivized, syndicated, secondary_ratings, photos, brand_response}], notes. No reviewer names, nicknames or locations. Slow: answers take 30 to 50 s; allow a client timeout of at least 120 s. A dead id is a charged 404. ${ONE}`,
+    `The newest reviews (up to 8) of one product with its review statistics on ${SITE} Returns ${ECHO}, pid, review_product_id, total_reviews, text_reviews, average_rating, rating_distribution, recommended_count, not_recommended_count, secondary_ratings_averages, question_count, answer_count, style_numbers, count, reviews [{id, rating, rating_max, title, text, submitted_at, recommended, helpful_votes, unhelpful_votes, verified_purchaser, incentivized, syndicated, secondary_ratings, photos, brand_response}], notes. No reviewer names, nicknames or locations. Slow: answers take 30 to 80 s; allow a client timeout of 180 s. A dead id is a charged 404. ${ONE}`,
     { pid, url: productUrl, brand },
     post("reviews"),
   );
