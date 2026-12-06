@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2023 tools across 253 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2032 tools across 254 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2023 tools puts ~4480KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2032 tools puts ~4500KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2023 tools. Loading all of them costs ~4480KB of `tools/list` —
+Scavio exposes 2032 tools. Loading all of them costs ~4500KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2023 tools, ~4480KB** |
+| `all` | every platform — **2032 tools, ~4500KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -234,7 +234,7 @@ tells you to call to check the server works.
 
 **Platform keys:** `extract`, `company`, `google`, `chatgpt`, `gemini`, `youtube`, `tiktok`, `instagram`,
 `reddit`, `x`, `linkedin`, `threads`, `kuaishou`, `amazon`, `walmart`, `ebay`,
-`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
+`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `pacsun`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
 `tripadvisor`, `yelp`, `zillow`, `redfin`, `realtor`, `rightmove`, `rentcom`, `trulia`, `streeteasy`, `rentcafe`, `movoto`, `hotpads`, `apartmentlist`, `compass`, `affordablehousing`, `lennar`, `extraspace`, `publicstorage`, `uhaul`, `indeed`, `glassdoor`,
 `appstore`, `googleplay`, `g2`, `capterra`, `trustpilot`, `goodreads`, `googleads`, `metaads`, `sec`, `companieshouse`
 
@@ -7108,6 +7108,42 @@ shoe showed $74.99 and 21 sizes, Mens 8/Womens 9.5 with 34 in-stock units, 769 w
 size near ZIP 30301 the check showed 20 stores, the nearest 10.51 miles away with 2 units; Tennessee had 24 stores; the
 box gave 4 terms and 3 products for nik; and the review rollup counted 2,617 reviews averaging 4.77, as shown by
 Journeys. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [PacSun](https://scavio.dev/docs/pacsun-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+PacSun API for PacSun (pacsun.com, the US store), US only, in USD: keyword search, category and collection pages, brand pages and the sale pages, up to 48 items a page with the total, the site's five sorts and its own refinements as filters, each item with its price, struck-through list price, the site's promotion lines and badges, and its like count; one product with every size, its variant id and the size picker's own stock flags; the site's own pickup status of one size at the stores near a US ZIP code; the store finder near a ZIP code or a point and one store's page with its hours; and the search box suggestions. See the [PacSun API page](https://scavio.dev/pacsun-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_pacsun` | Keyword search, up to 48 items a page (48 by default), with the site's five sorts (featured, newest, best sellers, price), filters as refinement ids to one value or an array of values, the total and facets; results are the site's own fuzzy matches, so a keyword with no real match can still return items |
+| `get_pacsun_category` | The items of one listing page (a category, collection or brand page as the site's menu links it) by path or link, sorted, filtered and paged like search |
+| `get_pacsun_brand` | The items of one brand page by slug, optionally its mens, womens or kids page, sorted, filtered and paged like search |
+| `get_pacsun_sale` | The items of the site's sale page (all, mens, womens or kids), sorted, filtered and paged like search |
+| `get_pacsun_product` | One product by product id, variant id or link: price, list price, price texts, promotion lines, badges, likes, breadcrumbs, features, images, colors, and every size with its variant id and the size picker's own in-stock, selectable and availability flags |
+| `get_pacsun_store_stock` | The site's own pickup status of one size (a variant id, or a product with its size) at the nearby stores its pickup check lists for a US ZIP code, nearest first, with each store's published phone and hours: a status only, never a unit count |
+| `get_pacsun_stores` | The stores the site's store finder lists near a US ZIP code or a point within 15, 30, 50, 100 or 300 miles, with address, published phone, map point and hours |
+| `get_pacsun_store` | One store's page: address, published phone, map point, the page's in-store pickup line and weekly hours |
+| `get_pacsun_suggestions` | The search box's own suggestions for what has been typed: terms and products |
+
+Platform key `pacsun`. Credits: 1 per call. `credits_used` in the response is what was charged. Category, brand,
+product and store stock can take 20 s or more: allow a client timeout of 180 s on those four.
+
+Prices are as shown by PacSun: `list_price` is the struck-through list price the site shows beside the price, `on_sale`
+only says the site shows the price as reduced, and `promotions` and `badges` are PacSun's own lines and tags returned
+verbatim (any end date in them is the site's text, not a claim by Scavio). Scavio computes no saving. `likes` is the
+site's own like count. Filters are an answer's `facets[].attribute` (such as `brand`, `size`, `color`, `gender` or
+`special-offers`) to one value or an array of values, each the plain text `facets[].options[].value` shows (such as
+`Fear of God ESSENTIALS`); at most 6 ids and 10 values each. `applied_filters` is the site's own echo of what it
+applied. Store stock gives the site's own status word for the size at each store (such as Available or Out of Stock),
+never a quantity. Reviews are not offered. In a December 2026 capture, a search for hoodie filtered to the brand Fear of
+God ESSENTIALS counted 23 items; the men's graphic tees page sorted by best sellers held 3,062 items, the first the Raid
+T-Shirt by West Coast Choppers at $32.00 with a list price of $40.00 and 8,658 likes; the adidas men's page held 111
+items; the women's sale page filtered to the site's special-offers value Now 15% Off held 215 items; the Pacsun Parallel
+Applique Striped Fleece Hoodie showed $67.96 with a list price of $84.95, three promotion lines and 5 sizes, 4 of them in
+stock; for its size MED near ZIP 60601 the pickup check listed 8 stores, the status reading Available at 1 of them and
+Out of Stock at the other 7; the store finder listed 19 stores within 50 miles of ZIP 92627, the nearest 3.36 miles
+away; and the box gave 5 terms and 4 products for jean, as shown by PacSun. Failed calls and refused inputs are not
+charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
