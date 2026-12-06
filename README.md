@@ -7032,8 +7032,8 @@ site's own percent, as shown. Scavio computes no discount or saving, and member 
 listing row and each product carries `units_available_online`, the site's own figure for the units available online,
 as given (never totalled by Scavio). Store availability is the site's own status per store: the site shows no unit
 counts per store beyond its own low-stock words. Filters are an answer's refinement ids (such as `occasion`,
-`recipient` or `Customer Rating`) to one value or an array of values, each sent exactly as the answer's
-`facets[].options[].value` gives it: a value is never decoded and never split on commas. Stores come 8 per page within
+`recipient` or `Customer Rating`) to one value or an array of values, each the text the answer's
+`facets[].options[].value` shows (such as `For Her`), sent as is: a value is never split on commas. Stores come 8 per page within
 the radius the site uses for the point; there is no radius input. Reviewer names are never returned. In a December 2026
 capture, a search for keepsake ornament went to the Keepsake Ornaments listing, which counted 585 items; the sale
 listing counted 118; the Sweet Decade 2026 Ornament (5QXR8102) showed $19.99, In Stock, 19800 units available online

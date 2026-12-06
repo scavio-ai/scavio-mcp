@@ -9,8 +9,8 @@ import { trimResponse } from "../lib/trim-response.js";
 // store_availability and reviews need pid or url (if both, the same product); stores and store_availability need zip,
 // or latitude and longitude together; filters are {refinement id: value or [values]}, ids as an answer's
 // facets[].attribute gives them (not a fixed list; spaces and capitals kept, e.g. "Customer Rating"), at most 8 ids and
-// 10 values each; a value is sent exactly as facets[].options[].value gives it (never decoded, never split on commas)
-// and may not contain "|"; min_price <= max_price. No zod `.default()`: the MCP SDK would post a defaulted field on
+// 10 values each; a value is the plain text facets[].options[].value shows (e.g. For Her, 4,5), sent as is and never
+// split on commas, and may not contain "|"; min_price <= max_price. No zod `.default()`: the MCP SDK would post a defaulted field on
 // every call.
 
 const SORTS = ["featured", "best_sellers", "newest", "top_rated", "price_asc", "price_desc", "our_picks", "trending"] as const;
@@ -52,7 +52,7 @@ const gridFields = {
   page_size: z.number().int().min(1).max(MAX_PAGE_SIZE).optional()
     .describe(`Items per page, 1-${MAX_PAGE_SIZE} (default ${MAX_PAGE_SIZE}, the site's own page).`),
   filters: z.record(z.string(), filterValue).optional()
-    .describe('The site\'s own refinements: an answer\'s facets[].attribute (e.g. occasion, recipient, characters, Customer Rating; spaces and capitals kept) to one options[].value or an array of up to 10 values, at most 8 ids, e.g. {"occasion": "Birthday", "recipient": ["For%20Her", "For%20Him"]}. Send each value exactly as options[].value gives it: some carry the site\'s own encoding (e.g. For%20Her), so never decode them, and a value with a comma (e.g. 4,5) is one value, never split. Several values of one id match any of them.'),
+    .describe('The site\'s own refinements: an answer\'s facets[].attribute (e.g. occasion, recipient, characters, Customer Rating; spaces and capitals kept) to one options[].value or an array of up to 10 values, at most 8 ids, e.g. {"occasion": "Birthday", "recipient": ["For Her", "For Him"]}. Each value is the text options[].value shows, sent as is; a value with a comma (e.g. 4,5) is one value, never split. Several values of one id match any of them.'),
   min_price: z.number().min(0).max(10000).optional().describe("Minimum price in USD (a price band's min_price)."),
   max_price: z.number().min(0).max(10000).optional().describe("Maximum price in USD (a price band's max_price)."),
 };
