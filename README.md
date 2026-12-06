@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2014 tools across 252 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2023 tools across 253 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2014 tools puts ~4450KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2023 tools puts ~4480KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2014 tools. Loading all of them costs ~4450KB of `tools/list` —
+Scavio exposes 2023 tools. Loading all of them costs ~4480KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2014 tools, ~4450KB** |
+| `all` | every platform — **2023 tools, ~4480KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -234,7 +234,7 @@ tells you to call to check the server works.
 
 **Platform keys:** `extract`, `company`, `google`, `chatgpt`, `gemini`, `youtube`, `tiktok`, `instagram`,
 `reddit`, `x`, `linkedin`, `threads`, `kuaishou`, `amazon`, `walmart`, `ebay`,
-`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
+`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
 `tripadvisor`, `yelp`, `zillow`, `redfin`, `realtor`, `rightmove`, `rentcom`, `trulia`, `streeteasy`, `rentcafe`, `movoto`, `hotpads`, `apartmentlist`, `compass`, `affordablehousing`, `lennar`, `extraspace`, `publicstorage`, `uhaul`, `indeed`, `glassdoor`,
 `appstore`, `googleplay`, `g2`, `capterra`, `trustpilot`, `goodreads`, `googleads`, `metaads`, `sec`, `companieshouse`
 
@@ -7071,6 +7071,43 @@ Wave 09 King Ghidorah (Minus Zero) Action Figure (SUP82734Z) showed $195, Estima
 free USA shipping; the Not Mint listing counted 339 items; the Drop Zone listed 21 launches, 1 of them Just Dropped; the
 themes under G numbered 50, G.I. Joe with 188 items; and the box offered 9 suggestions for godz, as shown by
 Entertainment Earth. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Journeys](https://scavio.dev/docs/journeys-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Journeys API for Journeys and Journeys Kidz (journeys.com, the shoe store), US only, in USD: keyword search, category pages and brand pages, 48 items a page with the total, the site's five sorts and its own facets as filters with counts, each item with its price, list price, sale flag and the site's own stock quantity and times bought figures; one product with every size, its SKU, UPC, price and the site's own inventory figures; the exact units of one size at the stores near a US ZIP code; the store directory by state and one store's page with its hours; the search box suggestions; and a product's review rollup with its 5 newest reviews. See the [Journeys API page](https://scavio.dev/journeys-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_journeys` | Keyword search, 48 items a page, with the site's five sorts (relevance, newest, best sellers, price), filters as facet names to one value or an array of values, the total and facets with counts; `kidz` searches the Journeys Kidz section, and a keyword the site answers with one of its pages returns that page's items and names it |
+| `get_journeys_category` | The items of one category page (products, collections, women, men, or the Kidz section's pages) by path or link, sorted, filtered and paged like search |
+| `get_journeys_brand` | The items of one brand page by slug or link, sorted, filtered and paged like search |
+| `get_journeys_product` | One product by handle or link: price, list price, rating and review count, attributes, feature bullets, images, related colors with prices, and every size with its SKU, size id, UPC, price, list price, the site's own in-stock, warehouse and on-order units, backorder date and availability |
+| `get_journeys_store_stock` | The exact units of one size (its size text or size id) at the nearby stores the site's own pickup check shows for a US ZIP code, nearest first, with pickup and ship-to-store flags, hours and the store's published phone |
+| `get_journeys_stores` | Every store the site's directory lists for a state (Journeys, Journeys Kidz, SHI by Journeys and Underground by Journeys stores) with address, published phone and map point |
+| `get_journeys_store` | One store's page: address, published phone, map point and weekly hours |
+| `get_journeys_suggestions` | The search box's own suggestions for what has been typed: terms and products |
+| `get_journeys_reviews` | A product's review rollup (average rating, counts, star histogram, recommended ratio, and fit, comfort and quality where shown) and the reviews of the widget's first page only, the 5 newest |
+
+Platform key `journeys`. Credits: 1 per call. `credits_used` in the response is what was charged. Search, category,
+brand, store stock, suggestions and reviews load the site's pages and can take 20 s or more (store stock about 15 to
+45 s, and over a minute at times): allow a client timeout of 180 s on those six.
+
+Prices are as shown by Journeys; `list_price` is the list price shown next to the price and `on_sale` the site's own
+flag. Scavio computes no discount or saving. `quantity` and `times_bought` are Journeys' own figures for the style
+exactly as its grid gives them, and the size units of a product are the site's own inventory figures: none is derived or
+totalled by Scavio. Filters are an answer's facet names (such as `brand`, `gender`, `womens-sizes`, `price` or
+`product-type`) to one value or an array of values, each the plain text `facets[].options[].value` shows (such as
+`$50 - $75`); a value may not contain a comma, so send several values as an array. `applied_filters` is the site's own
+echo of what it applied. Store stock leaves out stores in Puerto Rico, Hawaii and Alaska, as the site's own check does,
+and the site sometimes refuses that check: Scavio retries, otherwise the call fails and is not charged. Reviews give the
+first page only, and reviewer names and locations are never returned. In a December 2026 capture, a search for vans
+filtered to $50 - $75 and sorted by price from low to high counted 68 items over 2 pages; the athletic shoes and sneakers
+category filtered to $50 - $75 held 178 items; the Vans brand page filtered to Vans Old Skool held 68 items, the first
+the Vans Old Skool Skate Shoe - Black with a quantity of 15,456 and a times bought of 1,833 (Journeys' own figures); that
+shoe showed $74.99 and 21 sizes, Mens 8/Womens 9.5 with 34 in-stock units, 769 warehouse units and 1 on order; for that
+size near ZIP 30301 the check showed 20 stores, the nearest 10.51 miles away with 2 units; Tennessee had 24 stores; the
+box gave 4 terms and 3 products for nik; and the review rollup counted 2,617 reviews averaging 4.77, as shown by
+Journeys. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
