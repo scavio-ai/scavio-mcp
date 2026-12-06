@@ -35,7 +35,7 @@ const listShape = {
   sort: z.enum(SORTS).optional()
     .describe("best_match (default), price_asc, price_desc, rating (highest rated) or on_sale: Quill's sort menu. sort_shown says what Quill applied."),
   filters: z.array(z.string().min(3).max(185)).min(1).max(MAX_FILTERS).optional()
-    .describe(`Up to ${MAX_FILTERS} refinements exactly as an earlier answer gives them in facets[].values[].filter (brand, category, delivery speed, price range, rating, product attributes), e.g. Brand_Hammermill, Delivery_Next day. Several narrow together.`),
+    .describe(`Up to ${MAX_FILTERS} refinements exactly as an earlier answer gives them in facets[].values[].filter (brand, category, delivery speed, price range, rating, product attributes), e.g. Brand_Hammermill, Delivery_Next day. One token per array item, sent unchanged: a token can contain commas and spaces (e.g. Number of Reams_8,400-Ream). Several narrow together.`),
 };
 
 export function registerQuillTools(server: McpServer, getClient: () => ScavioClient) {
