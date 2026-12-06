@@ -6888,7 +6888,7 @@ computes no discount or saving. A product a store does not sell comes back with 
 null. Not offered: keyword search and the deals listings, coupons, and the weekly ad of a chosen store. Reviewer names
 and places are never returned. In a December 2026 capture, a 64 oz oat milk at Safeway showed $4.99 as its Club Card
 Price next to a regular price of $5.99 with 19 reviews, the breakfast and cereal department of one Safeway store
-showed two carousels of 813 products each, 27 Jewel-Osco stores were listed near Chicago ZIP 60657, and the Vons
+returned two carousels of 14 products each (the site counts 813 products in the department), 27 Jewel-Osco stores were listed near Chicago ZIP 60657, and the Vons
 weekly ad for its SoCal division held 205 items, as shown by each banner's site. Failed calls and refused inputs are
 not charged; a not-found is charged.
 
