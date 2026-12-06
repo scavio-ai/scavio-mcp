@@ -6740,7 +6740,7 @@ Five Below API for Five Below (fivebelow.com), US only, in USD: the site's own p
 | `search_fivebelow` | Five Below's own search, 24 per page in the site's order, with the total and facets; a keyword the site answers with a category page returns that category's products |
 | `get_fivebelow_category` | One category's products by path or link, 24 per page, sorted featured, best_seller, new_arrivals, price_asc or price_desc (the page's own menu) |
 | `get_fivebelow_categories` | The site's category map: path, name, level and parent for every category |
-| `get_fivebelow_product` | One product by slug or link: brand, department, description and every variant with price, item number (sku), UPC, color, size, clearance flag, multi-buy text and order limit |
+| `get_fivebelow_product` | One product by slug or link: brand, department, description, Five Below's own average units sold over the past 7 / 14 days as given, and every variant with price, item number (sku), UPC, color, size, clearance flag, multi-buy text and order limit |
 | `get_fivebelow_store_stock` | Exact units per SKU of one product at one store and at the online ship center, as the product page shows them; needs the store's store_id, latitude and longitude from `get_fivebelow_store` |
 | `get_fivebelow_stores` | The store directory: a state's cities with a store, or a city's stores with address, business phone and weekly hours |
 | `get_fivebelow_store` | One store by its page link or by state, city and store number: address, business phone, coordinates, weekly and holiday hours, services and the site's own flags |
@@ -6753,7 +6753,9 @@ Prices are as shown by Five Below and national (no store price); the site shows 
 `on_clearance` is its own clearance flag and `sticker` its own multi-buy text, never a saving Scavio computed. Store stock
 is two steps: `get_fivebelow_stores` (state and city) gives the store's page link, `get_fivebelow_store` gives its
 `store_id`, `latitude` and `longitude`, and `get_fivebelow_store_stock` takes those with a product slug. Coordinates for
-which the site answers another store are a charged 404 naming that store. Stores near a ZIP code are not offered. In a
+which the site answers another store are a charged 404 naming that store. Stores near a ZIP code are not offered. `avg_units_sold_past_7_days` and
+`avg_units_sold_past_14_days` are Five Below's own published average units sold over the past 7 / 14 days, as given
+by the site; Scavio derives nothing from them (search and category rows normally carry only the 7-day figure). In a
 December 2026 capture, a search for headphones returned 137 results, the category map listed 650 categories, Dallas, TX
 had 7 stores, and a pair of wireless headphones showed 9 units of one color at the Astoria, NY store and 84 at the ship
 center, as shown by Five Below. Failed calls and refused inputs are not charged; a not-found is charged.

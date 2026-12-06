@@ -20,9 +20,12 @@ const ECHO = "retailer, country (us), currency (USD)";
 const PRICES =
   "Prices are as shown by Five Below and national (one price online and for every store, no store price); the site shows no was or compare-at price: on_clearance is its own clearance flag and sticker its own multi-buy text (e.g. \"4 for $5\"), never applied by Scavio to a price.";
 const ROW =
-  "position, slug, name, url, department, class, price, price_max, currency, on_clearance, sticker, order_limit, pickup_eligible, local_delivery, in_stock_online, image, variant_count, variants [{sku, style, size, price, price_state, sticker, in_stock_online, image}]";
+  "position, slug, name, url, department, class, price, price_max, currency, on_clearance, sticker, order_limit, avg_units_sold_past_7_days, avg_units_sold_past_14_days, pickup_eligible, local_delivery, in_stock_online, image, variant_count, variants [{sku, style, size, price, price_state, sticker, in_stock_online, image}]";
 const LISTING =
   "total and the rows are Five Below's online listing (items available to ship); a store's own assortment is not part of the count. in_stock_online is a flag, not a unit count: exact units come from get_fivebelow_store_stock.";
+const UNITS =
+  "avg_units_sold_past_7_days / avg_units_sold_past_14_days: Five Below's own published average units sold over the past 7 / 14 days, as given by the site; Scavio derives nothing from them. A number, or null when the site gives none.";
+const UNITS_ROWS = `${UNITS} A listing normally carries only the 7-day figure (avg_units_sold_past_14_days is then null); product has both.`;
 const SLOW = "Answers take 10 to 40 s; allow a client timeout of 180 s.";
 
 const slug = z.string().min(1).max(200).optional()
@@ -44,7 +47,7 @@ export function registerFivebelowTools(server: McpServer, getClient: () => Scavi
 
   server.tool(
     "search_fivebelow",
-    `Five Below's own product search on ${SITE} 24 per page in the site's order (the search page has no sort menu; for sorts use get_fivebelow_category). Returns ${ECHO}, query, redirected_to_category {name, path, url} (when the site answers a keyword with a category page: that category's products, first page), page, page_size, total, total_pages, has_more, count, products [{${ROW}}], facets [{name, values [{value, count}]}], notes. The search reaches about the first 1,000 results. ${LISTING} ${PRICES} ${SLOW} ${ONE}`,
+    `Five Below's own product search on ${SITE} 24 per page in the site's order (the search page has no sort menu; for sorts use get_fivebelow_category). Returns ${ECHO}, query, redirected_to_category {name, path, url} (when the site answers a keyword with a category page: that category's products, first page), page, page_size, total, total_pages, has_more, count, products [{${ROW}}], facets [{name, values [{value, count}]}], notes. The search reaches about the first 1,000 results. ${LISTING} ${UNITS_ROWS} ${PRICES} ${SLOW} ${ONE}`,
     {
       query: z.string().min(1).max(100).describe("Keywords, as typed in Five Below's search box, e.g. headphones."),
       page,
@@ -54,7 +57,7 @@ export function registerFivebelowTools(server: McpServer, getClient: () => Scavi
 
   server.tool(
     "get_fivebelow_category",
-    `One category's products by path or link on ${SITE} 24 per page, in one of the category page's own sorts (${SORTS.join(", ")}). Returns ${ECHO}, path, url, name, sort, page, page_size, total, total_pages, has_more, count, products [{${ROW}}], facets [{name, values [{value, count}]}], notes. Clearance is a category: it lists the items the site marks on_clearance. ${LISTING} ${PRICES} An unknown path is a charged 404. ${SLOW} ${ONE}`,
+    `One category's products by path or link on ${SITE} 24 per page, in one of the category page's own sorts (${SORTS.join(", ")}). Returns ${ECHO}, path, url, name, sort, page, page_size, total, total_pages, has_more, count, products [{${ROW}}], facets [{name, values [{value, count}]}], notes. Clearance is a category: it lists the items the site marks on_clearance. ${LISTING} ${UNITS_ROWS} ${PRICES} An unknown path is a charged 404. ${SLOW} ${ONE}`,
     {
       path: z.string().min(1).max(300).optional()
         .describe("A category path: categories[].path of get_fivebelow_categories (the part of a category link after /categories/), e.g. tech/headphone-shop. Send path or url."),
@@ -76,7 +79,7 @@ export function registerFivebelowTools(server: McpServer, getClient: () => Scavi
 
   server.tool(
     "get_fivebelow_product",
-    `One product by slug or link on ${SITE} Returns ${ECHO}, requested_slug, product {slug, name, url, brand, department, sub_department, class, style_number, price_min, price_max, currency, on_clearance, description (the product's bullet points as plain text), categories [{name, level}], variant_count, variants [{sku, upc, price, currency, color, style, size, product_state, price_state, on_clearance, sticker, order_limit, release_date, pickup_eligible, local_delivery, age, flavor, images}]}, notes. sku is Five Below's item number; order_limit the most per order. ${PRICES} Not offered: reviews and questions (the site has none), a weekly ad, store prices. The slug goes to get_fivebelow_store_stock. An unknown slug is a charged 404. ${ONE}`,
+    `One product by slug or link on ${SITE} Returns ${ECHO}, requested_slug, product {slug, name, url, brand, department, sub_department, class, style_number, price_min, price_max, currency, on_clearance, avg_units_sold_past_7_days, avg_units_sold_past_14_days, description (the product's bullet points as plain text), categories [{name, level}], variant_count, variants [{sku, upc, price, currency, color, style, size, product_state, price_state, on_clearance, sticker, order_limit, release_date, pickup_eligible, local_delivery, age, flavor, images}]}, notes. sku is Five Below's item number; order_limit the most per order. ${UNITS} ${PRICES} Not offered: reviews and questions (the site has none), a weekly ad, store prices. The slug goes to get_fivebelow_store_stock. An unknown slug is a charged 404. ${ONE}`,
     { slug, url: productUrl },
     post("product"),
   );
