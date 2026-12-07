@@ -597,7 +597,7 @@ export const PLATFORM_KEYS = Object.keys(PLATFORMS);
  *
  * Registering everything is not an option any more. The full surface is 408
  * tools, which serialises to 4780KB of tools/list (measured with
- * `npm run toolslist`, not estimated) — roughly 90k tokens pushed into the
+ * `npm run toolslist`, not estimated) — over a million tokens pushed into the
  * context of EVERY session before the user has typed anything, and past the
  * hard tool-count ceiling some clients enforce. The default set below is 143
  * tools, 114KB (0.20.0: TikTok, YouTube, Reddit and X gained 19 tools; 0.21.0:
