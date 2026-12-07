@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2121 tools across 269 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2125 tools across 270 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2121 tools puts ~4750KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2125 tools puts ~4760KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2121 tools. Loading all of them costs ~4750KB of `tools/list` —
+Scavio exposes 2125 tools. Loading all of them costs ~4760KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2121 tools, ~4750KB** |
+| `all` | every platform — **2125 tools, ~4760KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7622,6 +7622,32 @@ in S, M and XL and 2 in L; its size M was held by 4 US stores, with 1 unit in Ne
 in Los Angeles; and the locator listed 95 stores, 6 of them in the US. On the Japanese storefront, the coach jacket
 Q100028 in black read ¥ 192,500, as shown by Stone Island. Failed calls and refused inputs are not charged; a not-found is
 charged.
+
+### [Louis Vuitton](https://scavio.dev/docs/louisvuitton-categories?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Louis Vuitton API for Louis Vuitton's online store (louisvuitton.com). Keyword search is not available: the path is `get_louisvuitton_categories`, then `get_louisvuitton_category`, then `get_louisvuitton_product`. It returns the product categories in the site's menu; one category, 24 items a page with prices and the site's flag for buying online now; one product with its other colors and sizes; and the US store locator. Categories, category and product are offered in the US (USD), France (EUR, French) and Japan (JPY, Japanese). See the [Louis Vuitton API page](https://scavio.dev/louisvuitton-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `get_louisvuitton_categories` | Start here: the product categories in the site's menu, each with the link to send to `get_louisvuitton_category` |
+| `get_louisvuitton_category` | One category by its link, 24 items a page with the site's total: SKU, name, price, `buy_online`, tag, material and variants |
+| `get_louisvuitton_product` | One product by its link, which ends in the SKU: price, `sold_online`, color, material, size, dimensions, details, its categories, and its other colors and sizes with their prices |
+| `get_louisvuitton_stores` | The US stores in Louis Vuitton's own locator, by state or city: address, phone, hours, departments and the pickup flag |
+
+Platform key `louisvuitton`. Credits: 2 per call on every tool and market. `credits_used` in the response is what was charged.
+Every tool usually answers in 3 to 15 s; allow a client timeout of 120 s.
+
+Send links as listed: the site answers only current links, an outdated one can give an uncharged 502, and a SKU alone does
+not work. Some categories, such as watches, are shown by the site in sections: those answer the first items of each
+section, up to 4 sections a page, with `total` null. `sold_online` is not stock and can stay true while an item is out of
+stock. The same design in other materials or models is listed with its link and a null price, and an item whose price the
+site does not show has `price_on_request` true and no price. A closed store can stay listed with "(CLOSED)" in its name.
+Search, suggestions, sorts, filters, unit counts, store stock, reviews, images, price history and checkout are not
+included. Prices are as shown by Louis Vuitton in the storefront's currency. In a December 2026 capture, the US menu listed
+231 categories; All Handbags counted 355 items on 15 pages, the first the Multipass, M27825, at $2,850.00; the Silhouette
+Ankle Boot in black, size 38, 1ALCJU, read $1,800.00, with white and 11 other sizes at the same price; and the locator
+listed 105 US stores, 13 of them in New York state. On the French storefront, the Mocassin Major in black, 1AL23Y, read
+1 000,00€, as shown by Louis Vuitton. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
