@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2112 tools across 267 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2115 tools across 268 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2112 tools puts ~4730KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2115 tools puts ~4740KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2112 tools. Loading all of them costs ~4730KB of `tools/list` —
+Scavio exposes 2115 tools. Loading all of them costs ~4740KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2112 tools, ~4730KB** |
+| `all` | every platform — **2115 tools, ~4740KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7566,6 +7566,32 @@ flexes, 3 lofts and 98 custom shaft models, 73 of them with an upcharge such as 
 the Qi4D Driver, DW-TC441, counted 604 ratings, an average of 4.89, 566 five-star ratings and 471 recommendations; and
 suggestions for putter gave 3 products and 2 searches. On the UK store, the Kalea Gold Spider S Putter, DW-TC893, read
 £249.00, as shown by TaylorMade. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Harley-Davidson](https://scavio.dev/docs/harleydavidson-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Harley-Davidson API for Harley-Davidson's online store (harley-davidson.com: parts, accessories, riding gear and clothing): keyword or part number search and category lists, 48 items a page, with the site's own sorts and filters with counts; and one product with every size, fit and color, each with its own price and, unless it is offered for dealer pickup only, the site's available quantity online. All three tools are offered in the US (USD), Canada (CAD, English or French) and Germany (EUR, German). See the [Harley-Davidson API page](https://scavio.dev/harleydavidson-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_harleydavidson` | Search by words or part number, 48 items a page, with the site's total, its sorts, its own filters with counts (size, color, price range, features, collection, badges and more) and up to 60 category codes of the results; `corrected_query` when the site searched for a corrected spelling |
+| `get_harleydavidson_category` | One category by code or link (e.g. mens-motorcycle-gloves), with the same sorts and filters; the codes are the same in every language |
+| `get_harleydavidson_product` | One product by id, variant sku or link: every size, fit and color with its own price, `online_units` (null for a variant offered for dealer pickup only), order limit, add-to-cart, backorder and preorder flags, the shipping and dealer pickup estimates as written, rating summary, materials and specs |
+
+Platform key `harleydavidson`. Credits: 1 per call on every tool and market. `credits_used` in the response is what was charged.
+Every tool usually answers in 1 to 6 s; allow a client timeout of 120 s.
+
+Sorts: relevance, price_asc, price_desc and top_rated (average rating alone). Filter ids and values differ by
+storefront, and one a storefront does not use gives a charged empty list. Motorcycles are not in the lists; factory
+service parts are, with a null `url`, and the product tool reads them by id. Dealers, dealer stock, motorcycle inventory,
+fitment, review text and images are not included. Prices are as shown by Harley-Davidson in the storefront's currency;
+Scavio computes no saving. In a December 2026 capture, a US search for leather jacket counted 19 items with 10 filter
+groups, the first the Men's H-D Passing Link III Leather Jacket at $600.00; the mens-motorcycle-gloves category filtered
+to `{"priceRange": "$50 - $100"}` and sorted price_asc counted 17 items, among them the Men's H-D Operative Mesh Riding
+Gloves at $56.00 beside $80.00 with the site's Sale badge; the Men's Swingarm 3-in-1 Leather Jacket, 98045-19VM, read
+$625.00 in regular S to XL and $680.00 in larger and tall sizes, with 6 units online in regular 4XL, 13 in tall 2XL and
+no online figure for 7 of its 13 variants, offered for dealer pickup only. On the German storefront, the American Classic
+chore gloves, 97766-26VM, read 75,00 €, as shown by Harley-Davidson. Failed calls and refused inputs are not charged; a
+not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
