@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2095 tools across 264 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2101 tools across 265 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2095 tools puts ~4680KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2101 tools puts ~4690KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2095 tools. Loading all of them costs ~4680KB of `tools/list` —
+Scavio exposes 2101 tools. Loading all of them costs ~4690KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2095 tools, ~4680KB** |
+| `all` | every platform — **2101 tools, ~4690KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7471,6 +7471,42 @@ searches, a result count of 920 and 4 top products; and the store list named 28 
 with YETI Houston listing its address, phone, weekly hours and parking note. On the Canadian store in French, the
 Rambler Bouteille D'Eau 769 ML, 70000005735, read CAD 50 in 12 colors and 9 sizes, 22 combinations, with no UPC shown,
 as shown by YETI. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [SharkNinja](https://scavio.dev/docs/sharkninja-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+SharkNinja API for SharkNinja (sharkninja.com and its country stores, where Shark and Ninja are sold on one site): keyword search and category pages, 16 items a page, with the site's own filters, a brand filter (shark or ninja) and the sorts each store offers; one product with its price, struck price, price range, badges, what is in the box, every color with its own price, the rating and the 8 reviews its page lists; one color with its price and the site's own stock flag, message and back-in-stock date; search suggestions; and the reviews a product page loads with the site's own totals, photo reviews and SharkNinja's replies. Search, category, product, variant and suggestions are offered in the US (USD), Canada (CAD, English or French), the UK (GBP), Germany (EUR), France (EUR), Poland (PLN) and Mexico (MXN), each in its own language; reviews are US only. SharkNinja shows no unit counts or UPCs, and SharkNinja's other storefronts, store stock and later pages of reviews are not offered. See the [SharkNinja API page](https://scavio.dev/sharkninja-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_sharkninja` | Keyword search, 16 items a page, with the site's total, its own filters (brand, category, product type, price band, color, collection, features and more; no count per option), a brand filter, a price range and the sorts each store offers; each item with its price, struck price, badges, promotions and colors; 7 stores |
+| `get_sharkninja_category` | One category page by path or link (e.g. /kitchen/small-kitchen-appliances), with the same filters, brand filter, price range and sorts as search; 7 stores |
+| `get_sharkninja_product` | One product by model number or link: price, struck price, price range, badges, breadcrumbs, what is in the box, every color with its own price, the rating and the 8 reviews the page lists; no stock (use the variant tool); 7 stores |
+| `get_sharkninja_variant` | One color by model number: price, struck price, the site's own stock flag and message, back-in-stock date as shown, low-stock, discontinued and coming-soon flags, the most one order may hold, promotions, warranty and details; no unit counts; 7 stores |
+| `get_sharkninja_suggestions` | What the search box suggests for the words typed so far: top products with their ids and price text, categories and popular searches; 7 stores |
+| `get_sharkninja_reviews` | The first 8 reviews a product page loads, up to 50 photo reviews and the site's own totals, rating distribution, recommendation counts, sub-ratings and question and answer counts, with the site's incentivized and verified-buyer badges and SharkNinja's own replies; never reviewer names; US only |
+
+Platform key `sharkninja`. Credits: 1 per call on every tool and market. `credits_used` in the response is what was charged.
+Reviews are slow: usually 20 to 60 s, up to about 180 s; allow a client timeout of 180 s. When the site does not answer,
+the call fails without a charge and a later try usually works. Search, category and product usually answer in 2 to
+15 s, variant and suggestions in 1 to 8 s.
+
+Sorts: best_match, price_asc and price_desc on every store; top_sellers on the Canadian, Polish and Mexican stores;
+highest_rated on the Canadian and Polish stores; most_popular on the Mexican store only. Prices are as shown by
+SharkNinja in the store's currency; Scavio computes no saving. Items sold to signed-in members only carry no price. On
+the European and Mexican stores, the reviews a product page lists can be in English, as the site shows them. In a
+December 2026 capture, a US search for air fryer filtered to `{"classificationSubSubCategory": "Air Fryers"}` counted
+153 results with 9 filter groups, the first the Ninja 6.5-QT Air Fryer Pro at $119.99 with the site's Sale badge; the
+/kitchen/small-kitchen-appliances category sorted price_desc counted 332 items, the first the Ninja Crispi™ Countertop
+Microwave and Air Fryer at $449.99; the Ninja 6.5-QT Air Fryer Pro, AF181, read $119.99 beside a $179.99 struck price,
+in 2 colors (Black at $119.99, Stone Gold at $179.99), rated 4.7 from 604 ratings; its Stone Gold variant, AF181SD, read
+$179.99 and "Out of Stock" with the back-in-stock date "Mon Dec 07 2026" and an order limit of 3; suggestions for blend
+gave 3 products, 3 categories and 3 popular searches, among them the Ninja Blast™ Max Portable Blender in Dusty Pink at
+$69.99 beside $99.99; and the reviews of the Ninja Blast™ Portable Blender in White, BC151WH, counted 2,221 ratings,
+2,205 listed reviews, an average of 4.3, 1,603 five-star ratings, 1,302 recommendations and 201 photo reviews, 7 of the
+first 8 reviews carrying the site's incentivized badge and 1 SharkNinja's own reply. On the German store, the Ninja
+Dual Zone Heißluftfritteuse 7,6 L, DZ300EU, read EUR 129.99 beside EUR 199.99, rated 4.8 from 9,381 ratings, with the
+8 page reviews in German, as shown by SharkNinja. Failed calls and refused inputs are not charged; a not-found is
+charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
