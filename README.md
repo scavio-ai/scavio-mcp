@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2115 tools across 268 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2121 tools across 269 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2115 tools puts ~4740KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2121 tools puts ~4750KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2115 tools. Loading all of them costs ~4740KB of `tools/list` —
+Scavio exposes 2121 tools. Loading all of them costs ~4750KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2115 tools, ~4740KB** |
+| `all` | every platform — **2121 tools, ~4750KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7592,6 +7592,36 @@ $625.00 in regular S to XL and $680.00 in larger and tall sizes, with 6 units on
 no online figure for 7 of its 13 variants, offered for dealer pickup only. On the German storefront, the American Classic
 chore gloves, 97766-26VM, read 75,00 €, as shown by Harley-Davidson. Failed calls and refused inputs are not charged; a
 not-found is charged.
+
+### [Stone Island](https://scavio.dev/docs/stoneisland-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Stone Island API for Stone Island's online store (stoneisland.com): keyword or article number search and category lists, 25 items a page, one per color, with the units online of each size; the shop menu's categories; one product with each size's price and the site's own quantity online; the stores of a country that hold a size, with the site's units per store; and the brand's store locator. Search, category, categories and product are offered in the US (USD), the UK (GBP), Germany (EUR, German), Japan (JPY, Japanese), South Korea (KRW, Korean), Australia (AUD), Switzerland (CHF), Sweden (SEK) and Poland (PLN), the last four in English. See the [Stone Island API page](https://scavio.dev/stoneisland-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_stoneisland` | Search by words or article number, 25 items a page, with the site's total, its price sorts and its own filters (color, category, style, size, collection, material, fit); each row carries its price, sizes with `online_units` and the other colors |
+| `get_stoneisland_category` | One category by id (e.g. main-coats-jackets) or link, with the same sorts and filters; the ids are the same in every language |
+| `get_stoneisland_categories` | The product categories in the shop menu, each with the link to send to `get_stoneisland_category` |
+| `get_stoneisland_product` | One product in one color by id or link: each size with its own price, sku and `online_units`, the other colors with their ids, composition, care, country of manufacture, fit and the site's limited availability flag; a model id without a color returns the colors only |
+| `get_stoneisland_store_availability` | The stores of one country (US, UK, Germany, Japan or South Korea) that hold one size, by product id and size or by sku, with the site's units per store, address, phone and hours; distance when a point is sent |
+| `get_stoneisland_stores` | The stores in Stone Island's own locator worldwide, by country or city: address, phone, hours and services as published, in English |
+
+Platform key `stoneisland`. Credits: 1 per call on every tool and market. `credits_used` in the response is what was charged.
+Every tool usually answers in 1 to 6 s; allow a client timeout of 120 s.
+
+Each color is its own item, and sold-out items stay in the lists. Sorts: relevance, price_asc and price_desc. Filter
+values are in the storefront's language, color has no counts, and a value a storefront does not use gives a charged empty
+list. Size UN is one size. Kids' items, on the European storefronts, carry a lowest and a highest price. Store
+availability covers the stores that take reservations on the site, not outlets, and its units can differ from the shelf:
+call the store before a trip. List or earlier prices, reviews, suggestions, images, price history, reservations and
+checkout are not included. Prices are as shown by Stone Island in the storefront's currency. In a December 2026 capture,
+a US search for jacket counted 152 items with 7 filter groups, the first a padded short parka, 4100018, in black at
+$1,900.00; the main-coats-jackets category filtered to `{"style": "Coach Jackets"}` and sorted price_desc counted 17
+items, the first at $1,300.00; the loose-fit crewneck sweater 5100031 in Biscuit Melange read $720.00 with 1 unit online
+in S, M and XL and 2 in L; its size M was held by 4 US stores, with 1 unit in New York, 3 in Miami, 2 in Costa Mesa and 1
+in Los Angeles; and the locator listed 95 stores, 6 of them in the US. On the Japanese storefront, the coach jacket
+Q100028 in black read ¥ 192,500, as shown by Stone Island. Failed calls and refused inputs are not charged; a not-found is
+charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
