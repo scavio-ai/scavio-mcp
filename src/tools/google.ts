@@ -120,6 +120,8 @@ export function registerGoogleTools(server: McpServer, getClient: () => ScavioCl
         .describe("Space-separated; each result has at least one."),
       file_type: z.string().optional()
         .describe("Extension, e.g. 'pdf'."),
+      resolve_goto: z.boolean().optional()
+        .describe("Replace google.com/goto redirects in items[].link with real page URLs. Slow: waits ~2 min, max ~4. +1 credit per link resolved. Use only when exact URLs are needed; displayLink already gives each result's site."),
     },
     async (params) => {
       const wire: Record<string, unknown> = {
@@ -138,6 +140,7 @@ export function registerGoogleTools(server: McpServer, getClient: () => ScavioCl
         excludeTerms: params.exclude_terms,
         orTerms: params.or_terms,
         fileType: params.file_type,
+        resolve_goto: params.resolve_goto,
       };
       for (const k of Object.keys(wire)) if (wire[k] === undefined) delete wire[k];
       try {
