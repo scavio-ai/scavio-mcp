@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2067 tools across 259 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2076 tools across 260 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2067 tools puts ~4600KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2076 tools puts ~4620KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2067 tools. Loading all of them costs ~4600KB of `tools/list` —
+Scavio exposes 2076 tools. Loading all of them costs ~4620KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2067 tools, ~4600KB** |
+| `all` | every platform — **2076 tools, ~4620KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -234,7 +234,7 @@ tells you to call to check the server works.
 
 **Platform keys:** `extract`, `company`, `google`, `chatgpt`, `gemini`, `youtube`, `tiktok`, `instagram`,
 `reddit`, `x`, `linkedin`, `threads`, `kuaishou`, `amazon`, `walmart`, `ebay`,
-`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `pacsun`, `rackroomshoes`, `scheels`, `farmandfleet`, `tackledirect`, `adidas`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
+`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `pacsun`, `rackroomshoes`, `scheels`, `farmandfleet`, `tackledirect`, `adidas`, `coach`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
 `tripadvisor`, `yelp`, `zillow`, `redfin`, `realtor`, `rightmove`, `rentcom`, `trulia`, `streeteasy`, `rentcafe`, `movoto`, `hotpads`, `apartmentlist`, `compass`, `affordablehousing`, `lennar`, `extraspace`, `publicstorage`, `uhaul`, `indeed`, `glassdoor`,
 `appstore`, `googleplay`, `g2`, `capterra`, `trustpilot`, `goodreads`, `googleads`, `metaads`, `sec`, `companieshouse`
 
@@ -7311,6 +7311,43 @@ stock, 14 of them at 15+ and size M 11.5 / W 12.5 with 4 units; its model had 4,
 listed 13 stores, the nearest adidas Store Glendale at 9.073 km; and at the adidas Outlet Store Commerce, Citadel
 Outlets, size M 7 / W 8 (SKU B75806_590) read LOW_ON_STOCK with 2 units, as shown by adidas. Failed calls and refused
 inputs are not charged; a not-found is charged.
+
+### [Coach](https://scavio.dev/docs/coach-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Coach API for Coach (coach.com) and, with `brand` set to `katespadeoutlet`, Kate Spade Outlet (katespadeoutlet.com, the outlet store): keyword search with the site's own sorts and filters with counts, in the US (USD) and, for Coach, Canada (CAD, English or French) and Australia (AUD); category pages up to 48 items a page and the site's own navigation tree; one product with its price as shown, every color with its price and every color and size with its UPC; the site's own exact online units per color and per size; exact units of one variant at each store near a US ZIP code, five stores a page; the store finder; a style's reviews with the site's own rating and review property tallies; and the search box suggestions. Category, categories, store stock, stores, reviews and suggestions are US only. See the [Coach API page](https://scavio.dev/coach-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_coach` | Keyword search, the site's own page size, its sorts (relevance, price high to low and low to high, top rated) and its own filters with counts, each item with its ids, price, comparable price and discount percentage as shown, the site's own flags, exact online units for the color shown and its colors; US, plus Canada and Australia for Coach |
+| `get_coach_category` | The items of one category by path (such as women/handbags/shoulder-bags-hobos or sale/view-all) or link, up to 48 a page, sorted and filtered like search; US only |
+| `get_coach_categories` | The site's own navigation, every category once with its path for `get_coach_category`; US only |
+| `get_coach_product` | One product by id or link: prices as shown, promotions as the site's own text, final-sale, clearance and member flags, rating and counts, details, every color with its price, every color and size with its UPC, and the exact online units of the color shown |
+| `get_coach_inventory` | The site's own exact online units of one color, of every color of its style and of every size of that color |
+| `get_coach_store_stock` | The site's own exact units and status (IN_STOCK, LIMITED_INVENTORY, NOT_AVAILABLE) of one variant at each store near a US ZIP code, five stores a page, with address and published phone; US only |
+| `get_coach_stores` | The site's own store finder: stores within 10 to 250 miles of a US ZIP code with address, published phone and hours; US only |
+| `get_coach_reviews` | A style's reviews by UPC, newest, highest or lowest rating first, up to 100 per call with offset paging, with the rating histogram and the site's own review property tallies (no reviewer names, no AI-written summary); US only |
+| `get_coach_suggestions` | The site's own search box suggestions: products with the price the box shows, and categories where the storefront offers them; US only |
+
+Platform key `coach`. Credits: 1 per call with `brand` coach (the default), 2 per call with `brand` katespadeoutlet, on
+every tool. `credits_used` in the response is what was charged. Calls usually answer in 2 to 9 s; product pages in 5 to 16 s.
+
+Prices are as shown by Coach or Kate Spade Outlet; Scavio computes no saving (`discount_percent` is the site's own
+percentage). A hidden comparable price leaves `list_price` and `discount_percent` null with `comparable_price_hidden`
+true. A member-only, early-access, employee or private-sale price is never returned as a price: every price field is
+null and `member_flags` carries the site's own flags. Promotions are the site's own text and are never applied to a
+price. `online_units` and `units` are the site's own figures, never derived or totalled by Scavio. Filters take an
+answer's `facets[].id` and `facets[].options[].value` exactly as returned (`{"colorVal": "Black"}`); several values of
+one facet match any of them. On search the site's facet counts count colors while `total` counts styles. In a December
+2026 capture, a Coach search for tabby counted 54 styles, 16 a page, the first the Tabby Shoulder Bag 26, CCX04-B4BAT, at
+$475 with 3,240 units online for that color; the women/handbags/shoulder-bags-hobos category counted 53 items; the
+navigation listed 297 categories; the product page for CCX04-B4BAT read $475, not on sale, with 8 colors, a 4.8 rating
+from 218 ratings and 3,239 units online; color CGT55-BRB had 1,073 units online across 12 sizes, from 29 at size 13 D to
+178 at size 9 D; at Hudson Yards, the store nearest ZIP 10001 at 0.37 miles, CCX04 B4BAT read IN_STOCK with 6 units;
+ZIP 10001 within 20 miles listed 17 stores; UPC 198685389098 had 218 reviews, 198 of them five stars; and a suggestions
+call for wallet answered 3 products. On Kate Spade Outlet, a search for crossbody counted 275 styles, the first the
+Juliette Mini Crossbody Bag, KP075-001, at $59 beside a $279 comparable price with the site's own 79% and its own
+"$25 OFF $150+" callout, as shown by Kate Spade Outlet. Failed calls and refused inputs are not charged; a not-found is
+charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
