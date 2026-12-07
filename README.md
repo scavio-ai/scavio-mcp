@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2133 tools across 272 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2137 tools across 273 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2133 tools puts ~4760KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2137 tools puts ~4780KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2133 tools. Loading all of them costs ~4760KB of `tools/list` —
+Scavio exposes 2137 tools. Loading all of them costs ~4780KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2133 tools, ~4760KB** |
+| `all` | every platform — **2137 tools, ~4780KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7701,6 +7701,32 @@ among them the JOLLY RANCHER Heat Wave gummies at $2.35 beside a $4.69 struck pr
 034000021031, read $19.99, "In Stock" and at most 100 per order; and its reviews counted 185 ratings, an average of 4.84, 52
 reviews with text and 8 questions, as shown by The Hershey's Store. Failed calls and refused inputs are not charged; a
 not-found is charged.
+
+### [ASICS](https://scavio.dev/docs/asics-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+ASICS API for ASICS' online stores in the UK and EU (asics.com): keyword search and category lists, 24 items a page, one per color; the site menu's categories; and one product with price, every size with its EAN and in-stock flag, and the site's online stock of the color over all its sizes. Every tool covers the UK (GBP, English), Germany, France, Italy, Spain and the Netherlands (EUR, each in its own language). The US storefront is not available. See the [ASICS API page](https://scavio.dev/asics-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_asics` | Keyword search, 24 items a page, with the site's total and four sorts; each row carries its price, color, in-stock flag and the style's other colors; a keyword ASICS answers with a category returns that category's list, named in `category_url` |
+| `get_asics_category` | One category by its link, with the same sorts; links are per storefront |
+| `get_asics_categories` | The product categories in the site's menu, each with the link to send to `get_asics_category` |
+| `get_asics_product` | One product in one color by id (e.g. 1011C167-001) or link: price, every size with its EAN and in-stock flag, `online_units` for the color over all sizes, the other colors, specs, features and images; no unit count per size |
+
+Platform key `asics`. Credits: 2 per call on every tool and market. `credits_used` in the response is what was charged.
+Every tool usually answers in 2 to 20 s; allow a client timeout of 120 s.
+
+`country` is gb (default), de, fr, it, es or nl; us or a US link is refused and not charged. Sorts: most_popular (the site's
+own order), newest, price_asc and price_desc. Lists show the site's filter values with counts, but filtering by them is not
+available. A few menu categories have no products. Sizes are UK sizes on gb and EU sizes elsewhere, and the EU storefronts
+share one stock. `online_units` is null when the page gives no clear figure. Products sold to members or in the app only are
+flagged and have no price. Ratings and reviews are not available. Suggestions, outlet products, stores, store stock, other
+countries, price history and checkout are not included. Prices are as shown by ASICS in the storefront's currency. In a
+December 2026 capture of the UK storefront, a search for gel-kayano sorted price_asc counted 80 items, the first a 5 panel
+cap at £34.00; the men's running shoes category counted 137 items, the first a GEL-NIMBUS 29 at £170.00; the menu listed 150
+categories; and the GEL-KAYANO 33 in Black/Black, 1011C167-001, read £170.00 with 3,107 units online over its sizes and 17 of
+18 sizes in stock. On the German storefront the same shoe read 190,00 € with 5,411 units, as shown by ASICS. Failed calls and
+refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
