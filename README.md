@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2101 tools across 265 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2107 tools across 266 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2101 tools puts ~4690KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2107 tools puts ~4710KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2101 tools. Loading all of them costs ~4690KB of `tools/list` —
+Scavio exposes 2107 tools. Loading all of them costs ~4710KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2101 tools, ~4690KB** |
+| `all` | every platform — **2107 tools, ~4710KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7507,6 +7507,37 @@ first 8 reviews carrying the site's incentivized badge and 1 SharkNinja's own re
 Dual Zone Heißluftfritteuse 7,6 L, DZ300EU, read EUR 129.99 beside EUR 199.99, rated 4.8 from 9,381 ratings, with the
 8 page reviews in German, as shown by SharkNinja. Failed calls and refused inputs are not charged; a not-found is
 charged.
+
+### [Titleist](https://scavio.dev/docs/titleist-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Titleist API for Titleist (titleist.com and the brand's own stores in Canada, the UK, Germany, Japan and Korea): keyword search, 12 items a page, and category pages, 24 items a page, with the site's own filters and counts and the sorts each store offers; one product with its price and the unit written after it (e.g. /dozen), stock status and shipping estimate as written, every color, size, hand and play number with the site's availability flags, promotion callouts and, for clubs, every build choice with the upcharge the site shows; one variant with its own price and stock status; search suggestions; and club fitting centers, fitting partners, fitting events and retail partners near a ZIP or postal code. Search, category, product, variant and suggestions are offered in the US (USD), Canada (CAD), the UK (GBP), Germany (EUR, German), Japan (JPY, Japanese) and Korea (KRW, Korean); fitters in the US, Canada and the UK only, since the other stores have no locator. Titleist shows no unit counts; reviews, store stock and images are not returned. See the [Titleist API page](https://scavio.dev/titleist-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_titleist` | Keyword search, 12 items a page, with the site's product count, its own filters with counts (ball feel, flight and spin, family, color, category, price band and more), a price band, the categories it links and, in Canada, the UK and Germany, its sorts; a search the site sends to a page without products is an empty list with that page in `redirect_url`; 6 stores |
+| `get_titleist_category` | One category page by path or link (e.g. /golf-balls/), 24 items a page, with the same filters, price band and the store's sorts; 6 stores |
+| `get_titleist_product` | One product by id or link (a club's id carries its build and is sent whole): the variant shown with its price, unit, stock status, the site's words and shipping estimate, every option and play number with availability flags, promotions, the product family and, for clubs, the build choices with each upcharge as shown, never added into a price; 6 stores |
+| `get_titleist_variant` | One variant by variant id, or by product id with options (attribute to value): its own price (a play number can cost more), stock status, the site's words such as Out of Stock Online and shipping estimate; 6 stores |
+| `get_titleist_suggestions` | What the search box suggests for the words typed so far: top products with their ids and the price text it shows (no price figure) and its term lists; 6 stores |
+| `get_titleist_fitters` | Fitting centers, fitting partners, fitting events and, when asked, retail partners near a ZIP, postal code or city: business name, address, distance (miles in the US and the UK, km in Canada), coordinates, features, website and booking page where listed, and event dates as written; contacts are never returned; US, Canada and UK only |
+
+Platform key `titleist`. Credits: 1 per call on every tool and market. `credits_used` in the response is what was charged.
+Search and category usually answer in 1 to 10 s, product in 1 to 12 s, variant, suggestions and fitters in 1 to 6 s.
+
+Sorts: featured, best_sellers, newest, price_desc and price_asc on category pages of every store except Japan, which has
+no newest; on search, sorts are offered in Canada, the UK and Germany only. Prices are as shown by Titleist in the
+store's currency, with the unit it writes after a price; Scavio computes no saving and adds no upcharge into a price.
+Items sold to signed-in Team Titleist members only carry no price figure, only the price text the site shows. In a
+December 2026 capture, a US search for pro v1 counted 20 products with 5 filter groups, the first the Pro V1x, 005PVXT,
+at $58 with the site's badges "$5 Off - #1 Gift in Golf" and "Customizable"; the /golf-balls/ category filtered to
+`{"golfBallFeel": "Very Soft"}` and sorted price_asc counted 4 items, the first the TruFeel AIM 360 at $25; the Pro V1,
+005PV1T, read $58 /dozen, in stock, "Orders are estimated to ship within 3 business days.", with the callout "#1 Gift
+in Golf - $5 Off", 2 colors and 100 play numbers, 69 of them available; its white play number 12 variant, T2029S-H12,
+read $59 /dozen and "Out of Stock Online"; the GTS2 Driver, 678C, opened on its default build 678C:CA-RH:CBD-90D at $699
+with 2 hands, 4 lofts, 10 shaft makers and 130 shaft models, 89 of them with an upcharge such as 375, shown as
+"(+$375)"; suggestions for pro v gave 4 products with their price text; and the fitter locator listed 34 places within
+50 miles of 60601, the first 3.1 miles away with 12 fitting event dates. On the Japanese store, the Pro V1, 005PV1T-J,
+read ¥7,370 /ダース, as shown by Titleist. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
