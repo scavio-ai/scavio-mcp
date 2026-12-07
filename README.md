@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2125 tools across 270 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2128 tools across 271 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2125 tools puts ~4760KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2128 tools puts ~4760KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2125 tools. Loading all of them costs ~4760KB of `tools/list` —
+Scavio exposes 2128 tools. Loading all of them costs ~4760KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2125 tools, ~4760KB** |
+| `all` | every platform — **2128 tools, ~4760KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7648,6 +7648,30 @@ included. Prices are as shown by Louis Vuitton in the storefront's currency. In 
 Ankle Boot in black, size 38, 1ALCJU, read $1,800.00, with white and 11 other sizes at the same price; and the locator
 listed 105 US stores, 13 of them in New York state. On the French storefront, the Mocassin Major in black, 1AL23Y, read
 1 000,00€, as shown by Louis Vuitton. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Supreme](https://scavio.dev/docs/supreme-catalog?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Supreme API for Supreme's online stores (supreme.com). The site has no search: the path is `get_supreme_catalog`, then `get_supreme_product`. It returns what a store lists at the moment, whole or by category, with prices and the sizes that are available; one item with every size, SKU and barcode; and Supreme's own shops worldwide. Catalog and product are offered in the US (USD), Europe (EUR, prices and availability as shown in Germany), the UK (GBP) and Japan (JPY, product names and most text in English). See the [Supreme API page](https://scavio.dev/supreme-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `get_supreme_catalog` | Start here: the store's current list, whole or one category, each color its own item with price, `is_new`, `sold_out` and sizes with availability; `keyword` filters this one list |
+| `get_supreme_product` | One item in one color by its handle or link: price, description, images, and every size with its availability, SKU and barcode |
+| `get_supreme_stores` | Supreme's own shops worldwide, or by city: address, position, phone and hours |
+
+Platform key `supreme`. Credits: 1 per call on every tool and market. `credits_used` in the response is what was charged.
+Every tool usually answers in 1 to 6 s, sometimes about 25 s; allow a client timeout of 120 s.
+
+When Supreme has closed the online store or shows a waiting page, the answer is an uncharged 503: try again later. Each
+answer is a snapshot of the page at that moment. The catalog has no pages: send `category`, `keyword` or `limit` for a
+shorter answer. `keyword` is a filter, not a site search: each word must start a word of the name, color, style code or
+category. Some categories, such as sale, shorts or t-shirts, can be empty, which is a charged empty list. Handles differ per
+market, and the colors of one design share `style`. Site search, unit counts, shop stock, reviews, price history, cart and
+checkout are not included. Prices are as shown by Supreme in the store's currency. In a December 2026 capture, the US store
+listed 189 items, 19 of them sweatshirts; the Overprint Fade Hooded Sweatshirt in charcoal, SW76, read $168 with all five
+sizes sold out; and the site listed 19 shops, 6 of them in the US. The Japanese store listed 246 items, and the Facemask
+Cordura Down Puffer Jacket in purple, J64, read 73,700 yen with all five sizes available, as shown by Supreme. Failed calls
+and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
