@@ -170,6 +170,59 @@ import { registerTescoTools } from "./tesco.js";
 import { registerSainsburysTools } from "./sainsburys.js";
 import { registerAsdaTools } from "./asda.js";
 import { registerMarktplaatsTools } from "./marktplaats.js";
+import { registerCdiscountTools } from "./cdiscount.js";
+import { registerOttoTools } from "./otto.js";
+import { registerMediamarktTools } from "./mediamarkt.js";
+import { registerFnacTools } from "./fnac.js";
+import { registerDartyTools } from "./darty.js";
+import { registerCurrysTools } from "./currys.js";
+import { registerPccomponentesTools } from "./pccomponentes.js";
+import { registerAlbertHeijnTools } from "./albertheijn.js";
+import { registerJumboTools } from "./jumbo.js";
+import { registerJbhifiTools } from "./jbhifi.js";
+import { registerElCorteInglesTools } from "./elcorteingles.js";
+import { registerBigwTools } from "./bigw.js";
+import { registerGoatTools } from "./goat.js";
+import { registerStockxTools } from "./stockx.js";
+import { registerSsenseTools } from "./ssense.js";
+import { registerVestiaireTools } from "./vestiaire.js";
+import { registerEbidTools } from "./ebid.js";
+import { registerBonanzaTools } from "./bonanza.js";
+import { registerDiscogsTools } from "./discogs.js";
+import { registerWhatnotTools } from "./whatnot.js";
+import { registerGrailedTools } from "./grailed.js";
+import { registerCurtsyTools } from "./curtsy.js";
+import { registerReverbTools } from "./reverb.js";
+import { registerShopifyTools } from "./shopify.js";
+import { registerHottopicTools } from "./hottopic.js";
+import { registerSpencersTools } from "./spencers.js";
+import { registerPartycityTools } from "./partycity.js";
+import { registerFivebelowTools } from "./fivebelow.js";
+import { registerFamilydollarTools } from "./familydollar.js";
+import { registerOfficedepotTools } from "./officedepot.js";
+import { registerQuillTools } from "./quill.js";
+import { registerTjmaxxTools } from "./tjmaxx.js";
+import { registerAlbertsonsTools } from "./albertsons.js";
+import { registerSkatewarehouseTools } from "./skatewarehouse.js";
+import { registerBooksamillionTools } from "./booksamillion.js";
+import { registerDisneystoreTools } from "./disneystore.js";
+import { registerBuildabearTools } from "./buildabear.js";
+import { registerHallmarkTools } from "./hallmark.js";
+import { registerEntertainmentearthTools } from "./entertainmentearth.js";
+import { registerJourneysTools } from "./journeys.js";
+import { registerPacsunTools } from "./pacsun.js";
+import { registerRackroomshoesTools } from "./rackroomshoes.js";
+import { registerScheelsTools } from "./scheels.js";
+import { registerFarmandfleetTools } from "./farmandfleet.js";
+import { registerTackledirectTools } from "./tackledirect.js";
+import { registerAdidasTools } from "./adidas.js";
+import { registerCoachTools } from "./coach.js";
+import { registerCrocsTools } from "./crocs.js";
+import { registerOnrunningTools } from "./onrunning.js";
+import { registerUnderarmourTools } from "./underarmour.js";
+import { registerYetiTools } from "./yeti.js";
+import { registerSharkninjaTools } from "./sharkninja.js";
+import { registerTitleistTools } from "./titleist.js";
 import { registerArgosTools } from "./argos.js";
 import { registerMediaExpertTools } from "./mediaexpert.js";
 import { registerActionTools } from "./action.js";
@@ -412,6 +465,59 @@ const PLATFORMS: Record<string, RegisterFn> = {
   sainsburys: registerSainsburysTools,
   asda: registerAsdaTools,
   marktplaats: registerMarktplaatsTools,
+  cdiscount: registerCdiscountTools,
+  otto: registerOttoTools,
+  mediamarkt: registerMediamarktTools,
+  fnac: registerFnacTools,
+  darty: registerDartyTools,
+  currys: registerCurrysTools,
+  pccomponentes: registerPccomponentesTools,
+  albertheijn: registerAlbertHeijnTools,
+  jumbo: registerJumboTools,
+  jbhifi: registerJbhifiTools,
+  elcorteingles: registerElCorteInglesTools,
+  bigw: registerBigwTools,
+  goat: registerGoatTools,
+  stockx: registerStockxTools,
+  ssense: registerSsenseTools,
+  vestiaire: registerVestiaireTools,
+  ebid: registerEbidTools,
+  bonanza: registerBonanzaTools,
+  discogs: registerDiscogsTools,
+  whatnot: registerWhatnotTools,
+  grailed: registerGrailedTools,
+  curtsy: registerCurtsyTools,
+  reverb: registerReverbTools,
+  shopify: registerShopifyTools,
+  hottopic: registerHottopicTools,
+  spencers: registerSpencersTools,
+  partycity: registerPartycityTools,
+  fivebelow: registerFivebelowTools,
+  familydollar: registerFamilydollarTools,
+  officedepot: registerOfficedepotTools,
+  quill: registerQuillTools,
+  tjmaxx: registerTjmaxxTools,
+  albertsons: registerAlbertsonsTools,
+  skatewarehouse: registerSkatewarehouseTools,
+  booksamillion: registerBooksamillionTools,
+  disneystore: registerDisneystoreTools,
+  buildabear: registerBuildabearTools,
+  hallmark: registerHallmarkTools,
+  entertainmentearth: registerEntertainmentearthTools,
+  journeys: registerJourneysTools,
+  pacsun: registerPacsunTools,
+  rackroomshoes: registerRackroomshoesTools,
+  scheels: registerScheelsTools,
+  farmandfleet: registerFarmandfleetTools,
+  tackledirect: registerTackledirectTools,
+  adidas: registerAdidasTools,
+  coach: registerCoachTools,
+  crocs: registerCrocsTools,
+  onrunning: registerOnrunningTools,
+  underarmour: registerUnderarmourTools,
+  yeti: registerYetiTools,
+  sharkninja: registerSharkninjaTools,
+  titleist: registerTitleistTools,
   argos: registerArgosTools,
   mediaexpert: registerMediaExpertTools,
   action: registerActionTools,
@@ -476,7 +582,7 @@ export const PLATFORM_KEYS = Object.keys(PLATFORMS);
  * What registers when SCAVIO_PLATFORMS is unset.
  *
  * Registering everything is not an option any more. The full surface is 408
- * tools, which serialises to 3670KB of tools/list (measured with
+ * tools, which serialises to 4710KB of tools/list (measured with
  * `npm run toolslist`, not estimated) — roughly 90k tokens pushed into the
  * context of EVERY session before the user has typed anything, and past the
  * hard tool-count ceiling some clients enforce. The default set below is 143
@@ -539,7 +645,7 @@ function warnOnce(message: string): void {
  * Turn a SCAVIO_PLATFORMS value into the canonical platform keys to register.
  *
  * Accepts a comma-separated list of platform keys, plus three keywords:
- *   all      — every platform (1683 tools)
+ *   all      — every platform (2107 tools)
  *   default  — expands to DEFAULT_PLATFORMS, so `default,sec,g2` is additive
  *   none     — no platform tools at all, leaving only get_usage
  *
@@ -676,6 +782,38 @@ const TITLE_WORDS: Record<string, string> = {
   mercato: "Mercato",
   woolworths: "Woolworths Australia",
   sainsburys: "Sainsbury's",
+  otto: "OTTO",
+  mediamarkt: "MediaMarkt",
+  pccomponentes: "PcComponentes",
+  albertheijn: "Albert Heijn",
+  jumbo: "Jumbo Supermarkten",
+  jbhifi: "JB Hi-Fi",
+  elcorteingles: "El Corte Ingles",
+  bigw: "Big W",
+  goat: "GOAT",
+  stockx: "StockX",
+  ssense: "SSENSE",
+  vestiaire: "Vestiaire Collective",
+  ebid: "eBid",
+  hottopic: "Hot Topic",
+  spencers: "Spencer's",
+  partycity: "Party City",
+  fivebelow: "Five Below",
+  familydollar: "Family Dollar",
+  officedepot: "Office Depot",
+  tjmaxx: "T.J. Maxx",
+  skatewarehouse: "Skate Warehouse",
+  booksamillion: "Books-A-Million",
+  disneystore: "Disney Store",
+  buildabear: "Build-A-Bear",
+  hallmark: "Hallmark",
+  entertainmentearth: "Entertainment Earth",
+  journeys: "Journeys",
+  pacsun: "PacSun",
+  rackroomshoes: "Rack Room Shoes",
+  farmandfleet: "Blain's Farm & Fleet",
+  tackledirect: "TackleDirect",
+  adidas: "adidas",
 };
 
 /** `get_tiktok_user_posts` -> `Get TikTok User Posts`. */
