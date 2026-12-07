@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2107 tools across 266 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2112 tools across 267 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2107 tools puts ~4710KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2112 tools puts ~4730KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2107 tools. Loading all of them costs ~4710KB of `tools/list` —
+Scavio exposes 2112 tools. Loading all of them costs ~4730KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2107 tools, ~4710KB** |
+| `all` | every platform — **2112 tools, ~4730KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7538,6 +7538,34 @@ with 2 hands, 4 lofts, 10 shaft makers and 130 shaft models, 89 of them with an 
 "(+$375)"; suggestions for pro v gave 4 products with their price text; and the fitter locator listed 34 places within
 50 miles of 60601, the first 3.1 miles away with 12 fitting event dates. On the Japanese store, the Pro V1, 005PV1T-J,
 read ¥7,370 /ダース, as shown by Titleist. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [TaylorMade](https://scavio.dev/docs/taylormade-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+TaylorMade API for TaylorMade's own online store (taylormadegolf.com and taylormadegolf.co.uk): keyword search and category pages, 24 items a page, with the site's own filters and price sorts; one product with its price and struck price, stock text, stock choices (hand, shaft, flex, loft, color, size), custom-build choices with the upcharge the site shows for each, loyalty points and rating; the first 8 reviews with the site's totals; and search suggestions. Search, category and product are offered in the US (USD) and the UK (GBP); reviews and suggestions on the US store only. See the [TaylorMade API page](https://scavio.dev/taylormade-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_taylormade` | Keyword search, 24 items a page, with the site's total, its own filters (price band, color, size and more; no count per option), a price band and the price sorts; some words (e.g. tp5) lead to one of TaylorMade's own pages, named in `landing_url` with its items; with a sort, filter, price band or later page such a search is a charged 404 naming the page to send to the category tool; US and UK |
+| `get_taylormade_category` | One category page by path or link (e.g. /drivers/), 24 items a page, with the site's filters (family, player type, hand, flex, sale and more), a price band and the price sorts; US and UK |
+| `get_taylormade_product` | One product by id or link: price, struck price, the site's stock text, stock choices with selectable flags, custom-build choices with each upcharge as shown, never added into a price (the list can be empty), badges, loyalty points and the rating line; no unit counts, stock per variant or store stock; US and UK |
+| `get_taylormade_reviews` | The first 8 reviews of a product with the site's total ratings, average, rating distribution and recommendation counts; never reviewer names; US only |
+| `get_taylormade_suggestions` | What the search box suggests for at least 3 typed characters: up to 3 products with their ids and the searches it proposes; no prices; US only |
+
+Platform key `taylormade`. Credits: 1 per call on every tool and market. `credits_used` in the response is what was charged.
+Every tool usually answers in 5 to 70 s, up to about 180 s with a retry; allow a client timeout of 180 s.
+
+Sorts: price_asc and price_desc, or the site's own order. Prices are as shown by TaylorMade in the store's currency;
+Scavio computes no saving and adds no upcharge into a price. An item whose price the store does not show on the page
+("See Price in Cart") has null prices and `price_hidden`; member prices are never returned. An item without a price can
+be a page that groups several products. In a December 2026 capture, a US search for spider filtered to
+`{"tm_comfil_size": "34\""}` and sorted price_asc counted 25 items with 3 filter groups, the first the Spider Ghost
+White at $249.99; the /irons/ category filtered to `{"tm_player_type": "Game Improvement"}` and sorted price_desc
+counted 6 items, among them the Qi Irons at $899.99 beside a $999.99 struck price with the site's SALE badge; the Qi4D
+LS Driver, DW-TC438, read $649.99, "In Stock", 1,300 loyalty points and a 4.8 rating from 120 ratings, with 2 hands, 3
+flexes, 3 lofts and 98 custom shaft models, 73 of them with an upcharge such as 420, shown as "+$420.00"; the reviews of
+the Qi4D Driver, DW-TC441, counted 604 ratings, an average of 4.89, 566 five-star ratings and 471 recommendations; and
+suggestions for putter gave 3 products and 2 searches. On the UK store, the Kalea Gold Spider S Putter, DW-TC893, read
+£249.00, as shown by TaylorMade. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
