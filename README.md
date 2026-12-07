@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2088 tools across 263 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2095 tools across 264 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2088 tools puts ~4660KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2095 tools puts ~4680KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2088 tools. Loading all of them costs ~4660KB of `tools/list` —
+Scavio exposes 2095 tools. Loading all of them costs ~4680KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2088 tools, ~4660KB** |
+| `all` | every platform — **2095 tools, ~4680KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7438,6 +7438,39 @@ listed its address, phone, weekly hours, 11 special-hours dates and in-store pic
 Fleece women's hoodie, 6013544, read EUR 65 in 4 of its 5 colors and EUR 51.97 in Red (622), with 30 SKUs, size XS in
 Brown (204) with 232 units online, as shown by Under Armour. Failed calls and refused inputs are not charged; a
 not-found is charged.
+
+### [YETI](https://scavio.dev/docs/yeti-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+YETI API for YETI (yeti.com and yeti.ca, the brand's own store): keyword search and category pages, 32 items a page, with the site's own filters and counts and five sorts; one product with its price, list price, UPC and every color and size with the site's selectable flag; one color and size with its price, UPC and the site's own stock status and message; search suggestions; the newest 8 reviews with the site's own totals; and YETI's own retail stores with each store's address, published phone and hours. Search, category, product, variant and suggestions are offered in the US (English or Spanish, USD) and Canada (English or French, CAD); reviews and stores are US only. YETI shows no unit counts, and YETI's other storefronts, store stock, dealer stock and older reviews are not offered. See the [YETI API page](https://scavio.dev/yeti-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_yeti` | Keyword search, 32 items a page, with the site's total, its own filters with counts (product type, product family, price band, size, color, features, collections and more), a price range and 5 sorts; each item with its price, list price, badges, promotions and colors; US and Canada |
+| `get_yeti_category` | One category page by path or link (e.g. /bags/backpacks), with the same filters, price range and sorts as search; US and Canada |
+| `get_yeti_product` | One product by pid or link: the variant shown with its price, list price and UPC (US), badges, promotions, breadcrumbs, features, and every color and size with the site's selectable flag and out-of-stock note; US and Canada |
+| `get_yeti_variant` | One color and size by variant number, or master id with color and / or size: price, list price, UPC, the site's own stock status and message, notify-me flag and order quantity limits; no unit counts; US and Canada |
+| `get_yeti_suggestions` | What the search box suggests for the words typed so far: related searches, the site's result count and its top products with their ids (no prices); US and Canada |
+| `get_yeti_reviews` | The newest 8 reviews of a product with the site's total ratings, listed reviews, average, rating distribution and recommendation counts; each review names the item it was written for; never reviewer names or locations; US only |
+| `get_yeti_stores` | YETI's own retail stores as the site lists them, or one store by id or link: address, published phone, weekly hours as written, parking note and coordinates; US only |
+
+Platform key `yeti`. Credits: 1 per call on every tool and market. `credits_used` in the response is what was charged.
+Reviews are slow: usually 20 to 75 s, up to about 180 s; search and category usually answer in 2 to 25 s, up to about
+95 s; allow a client timeout of 180 s for all three. When the site does not answer, the call fails without a charge and a
+later try usually works. Product, variant, suggestions and stores usually answer in 1 to 20 s.
+
+Prices are as shown by YETI in the store's currency; Scavio computes no saving. Items sold to signed-in members only
+carry no price, and suggested products carry no price on YETI. In a December 2026 capture, a US search for tumbler
+filtered to `{"productType": "Gift Sets"}` and sorted price_asc returned 2 items with 9 filter groups, the first the
+Rambler 2-Pack 16 oz Stackable Cups at $65; the /bags/backpacks category listed 23 items with 10 filter groups, the first
+the Crossroads 27L Carry On Backpack at $184 beside a $230 list price, under the site's "20% off Crossroads®" callout; the
+Rambler 30 oz Tumbler, 21071503813, read $30 beside a $40 list price (UPC 888830371053), in 14 colors and 3 sizes, 29
+combinations, 2 colors carrying the site's out-of-stock note; its Black 30 oz variant, 21071503808 (UPC 888830371008),
+read $30 and "Out of Stock" with notify-me on and an order limit of 99; its reviews counted 15,781 ratings, 8,597 listed
+reviews, an average of 4.73, 13,729 five-star ratings and 7,696 recommendations; suggestions for rambler gave 2 related
+searches, a result count of 920 and 4 top products; and the store list named 28 stores, 27 in the US and 1 in Calgary,
+with YETI Houston listing its address, phone, weekly hours and parking note. On the Canadian store in French, the
+Rambler Bouteille D'Eau 769 ML, 70000005735, read CAD 50 in 12 colors and 9 sizes, 22 combinations, with no UPC shown,
+as shown by YETI. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
