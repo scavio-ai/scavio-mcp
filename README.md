@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2040 tools across 255 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2048 tools across 256 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2040 tools puts ~4530KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2048 tools puts ~4550KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2040 tools. Loading all of them costs ~4530KB of `tools/list` —
+Scavio exposes 2048 tools. Loading all of them costs ~4550KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2040 tools, ~4530KB** |
+| `all` | every platform — **2048 tools, ~4550KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -234,7 +234,7 @@ tells you to call to check the server works.
 
 **Platform keys:** `extract`, `company`, `google`, `chatgpt`, `gemini`, `youtube`, `tiktok`, `instagram`,
 `reddit`, `x`, `linkedin`, `threads`, `kuaishou`, `amazon`, `walmart`, `ebay`,
-`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `pacsun`, `rackroomshoes`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
+`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `pacsun`, `rackroomshoes`, `scheels`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`,
 `tripadvisor`, `yelp`, `zillow`, `redfin`, `realtor`, `rightmove`, `rentcom`, `trulia`, `streeteasy`, `rentcafe`, `movoto`, `hotpads`, `apartmentlist`, `compass`, `affordablehousing`, `lennar`, `extraspace`, `publicstorage`, `uhaul`, `indeed`, `glassdoor`,
 `appstore`, `googleplay`, `g2`, `capterra`, `trustpilot`, `goodreads`, `googleads`, `metaads`, `sec`, `companieshouse`
 
@@ -7183,6 +7183,42 @@ Crocs brand page held 479 items; the Nike Womens Court Vision Low Sneaker showed
 them and 0 at the other 2; the store finder counted 18 stores near ZIP 27601, the nearest 5.3 miles away; and the review
 rollup counted 200 reviews averaging 4.77, as shown by Rack Room Shoes. Failed calls and refused inputs are not charged;
 a not-found is charged.
+
+### [Scheels](https://scavio.dev/docs/scheels-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Scheels API for Scheels (scheels.com, one US store), US only, in USD: keyword search, category pages and brand pages, the first 24 items of each grid in the site's four sorts or its On Sale refinement, each item with its price range, regular price and the site's own flags; one product with every variant's SKU, UPC, price and the site's own exact count of units online; the site's own exact units of each variant at each Scheels store, filtered by SKU, store, state or the stores nearest a ZIP code; the store list with published phones and hours; a product's review rollup with up to 63 reviews; and the site's search box suggestions. See the [Scheels API page](https://scavio.dev/scheels-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_scheels` | Keyword search, the first 24 items of the grid, with the site's four sorts (most popular, newest, price low to high and high to low) and its On Sale refinement, the total and has_more |
+| `get_scheels_category` | The first 24 items of one category page by slug or link, optionally one brand within it, sorted and refined like search |
+| `get_scheels_brand` | The first 24 items of one brand's page, across the store or within one category, sorted and refined like search |
+| `get_scheels_product` | One product by product id, SKU or link: price range, sale flag, specifications, features, restricted states, ships-from-vendor flag, the site's own labels, and every variant with its SKU, UPC, color, size, price, list price, online in-stock flag and exact online units |
+| `get_scheels_store_stock` | The site's own exact units of each variant at each Scheels store, with in-stock and low-stock flags, filtered by SKU, store number, state or the 1 to 50 nearest stores to a US ZIP code; other stock channels are flagged and never counted as stores |
+| `get_scheels_stores` | Every Scheels store, by state or nearest first from a US ZIP code, with address, published phone, curbside phone, time zone, weekly hours and the site's pickup, ship to store and same day flags |
+| `get_scheels_reviews` | A product's review rollup (rating, breakdown, dimension averages, counts) and up to 63 reviews and the buyer comments as one visit to the page shows them (no further pages); no reviewer names |
+| `get_scheels_suggestions` | The searches and products the site's search box suggests for a few letters |
+
+Platform key `scheels`. Credits: 1 per call. `credits_used` in the response is what was charged. Search, category,
+brand, reviews and suggestions can take 20 to 60 s; some calls fail at the
+source after a retry and are not charged. Allow a client timeout of 180 s on search, category, brand, reviews
+and suggestions.
+
+Search, category and brand offer only the first 24 items of a grid: the site loads further items as the shopper scrolls,
+and that is not offered, so page is always 1. The only refinements are the four sorts and on_sale; the site's other
+filters are not offered (a brand within a category: `get_scheels_category` with `brand`, or `get_scheels_brand` with
+`category`). A category the site has moved answers a not-found naming its new address. Prices are as shown by Scheels;
+Scavio computes no saving. `online_units` and the per-store `units` are Scheels' own exact figures, never derived or
+totalled by Scavio; `other_channels` (such as a banquet table, Scheels Hardware or Canada availability) are never stores.
+Wichita's stock record reads state WI and is returned as shown. Reviewer and commenter names are never returned, nor the
+review widget's AI-written summary. In a December 2026 capture, a search for yeti cooler sorted by price low to high
+counted 159 items, the first a YETI Replacement MagSlider at $3; the fishing-reels category on sale, sorted the same way,
+counted 27 items, the first an Abu Garcia Vengeance Tactical Spinning Reel at $19.99 with a regular price of $39.99; the
+YETI brand page within drinkware counted 232 items; the Men's Carhartt Washed Duck Insulated Active Jacket ran $129.99 to
+$139.99 across 24 variants, its 2XLarge in Carhartt Brown showing 3,934 units online; among the 3 stores nearest ZIP 58103
+that variant showed 12 units at Fargo and 3 at Grand Forks; the store list held 4 stores in North Dakota; the review
+rollup counted 1,530 reviews averaging 4.6, with 63 reviews returned; and the search box gave 5 searches and 4 products
+for yet, as shown by Scheels. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
