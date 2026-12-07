@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2128 tools across 271 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2133 tools across 272 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2128 tools puts ~4760KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2133 tools puts ~4760KB of tool definitions — roughly 90k tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2128 tools. Loading all of them costs ~4760KB of `tools/list` —
+Scavio exposes 2133 tools. Loading all of them costs ~4760KB of `tools/list` —
 roughly 90k tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2128 tools, ~4760KB** |
+| `all` | every platform — **2133 tools, ~4760KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7672,6 +7672,35 @@ listed 189 items, 19 of them sweatshirts; the Overprint Fade Hooded Sweatshirt i
 sizes sold out; and the site listed 19 shops, 6 of them in the US. The Japanese store listed 246 items, and the Facemask
 Cordura Down Puffer Jacket in purple, J64, read 73,700 yen with all five sizes available, as shown by Supreme. Failed calls
 and refused inputs are not charged; a not-found is charged.
+
+### [Hershey's Store](https://scavio.dev/docs/hersheys-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Hershey's Store API for The Hershey's Store (shop.hersheys.com, US, prices in USD): keyword search and category pages, 36 items a page, with the store's total, its own filters and five sorts; one product by its UPC with price, struck price, stock line and offers; ratings with the first 8 reviews and the first 10 questions with their answers; and search suggestions. See the [Hershey's Store API page](https://scavio.dev/hersheys-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_hersheys` | Keyword search, 36 items a page, with the store's total, its own filters (no count per option), a price band and five sorts; some words (e.g. sale) open a category page, named in `opened_url` with its items |
+| `get_hersheys_category` | One category by path or link (e.g. /our-brands/kisses): a brand, a candy type, a season, gifts or the sale items, with the same filters, price band and sorts |
+| `get_hersheys_product` | One product by its UPC or link: price, struck price, the store's stock line, `max_order_quantity`, offers as written, `cool_ship`, the page's bullet points and, for clothing, each size; no unit counts, nutrition facts or ingredients |
+| `get_hersheys_reviews` | The rating totals, the first 8 reviews and the first 10 questions with their answers; never the names of the people who wrote them |
+| `get_hersheys_suggestions` | What the search box shows for the letters typed so far: the words it proposes, brands, popular searches and products with their pids; no prices |
+
+Platform key `hersheys`. Credits: 1 per call on every tool. `credits_used` in the response is what was charged.
+Search, category, product and suggestions usually answer in 1 to 10 s; allow a client timeout of 120 s. Reviews usually
+answer in 15 to 30 s; allow 180 s.
+
+Sorts: customer_favorites (the store's own order), best_selling, newest, price_asc and price_desc. `pid` is the product's
+12-digit UPC; clothing has a 13-digit store number and no UPC. A filter value the store does not know gives a charged empty
+list, and a filter it ignores a charged 404. Past the last page the list is empty and `total` is null. Some category paths
+are seasonal. `total_reviews` also counts ratings without text, so a product can have a rating and no listed review. Prices
+are as shown by The Hershey's Store; an offer such as 5 for $25 is returned as text and is not part of `price`, and Scavio
+computes no saving. Images, nutrition facts, later reviews, stores, store stock, price history and checkout are not included.
+In a December 2026 capture, a search for kisses filtered to `{"by-chocolate-type": "Milk Chocolate"}` and sorted price_asc
+counted 25 items, the first a 1.45 oz KISSES Grinch gift box at $2.99; the /sales-offers/sale-items category counted 8 items,
+among them the JOLLY RANCHER Heat Wave gummies at $2.35 beside a $4.69 struck price; the GOLDEN ALMOND box of five bars,
+034000021031, read $19.99, "In Stock" and at most 100 per order; and its reviews counted 185 ratings, an average of 4.84, 52
+reviews with text and 8 questions, as shown by The Hershey's Store. Failed calls and refused inputs are not charged; a
+not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
