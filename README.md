@@ -7391,7 +7391,7 @@ On API for On (on.com, the On running shoes and apparel brand's own store): one 
 | `get_onrunning_stores` | On's own stores worldwide (On-owned stores only, not other retailers) with region, city, name, store page, address, opening hours and map link, narrowed by region, city or words; no phone numbers are listed |
 
 Platform key `onrunning`. Credits: 1 per call on every tool and market. `credits_used` in the response is what was charged.
-Search and category are slow: measured 16 to 66 s, occasionally more, so allow a client timeout of 180 s. Product and stores
+Search and category are slow: usually 15 to 80 s, so allow a client timeout of 180 s. Product and stores
 usually answer in a few seconds.
 
 Prices are as shown by On in the store's currency; Scavio computes no saving (`discount_percent` is the site's own

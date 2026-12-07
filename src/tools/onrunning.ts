@@ -9,7 +9,7 @@ import { trimResponse } from "../lib/trim-response.js";
 // stores are US only. Rules the backend enforces and zod here does not: product needs exactly one of path or url;
 // category takes path or url, not both; a link must be on an offered store and match country; language must be the
 // market's own; filters take at most 6 facet ids, ONE value each (facets[].id -> facets[].options[].value as returned).
-// Search and category can take 16 to 66 s (allow 180 s); product and stores answer in a few seconds. No zod
+// Search and category can take 15 to 80 s (allow 180 s); product and stores answer in a few seconds. No zod
 // `.default()`: the MCP SDK would post a defaulted field on every call.
 
 const SORTS = ["featured", "price_asc", "price_desc", "newest"] as const;
@@ -22,7 +22,7 @@ const PRICES =
   "Prices are as shown by On in the store's currency: price is the price it sells at today, was_price the site's own base price where it shows a discount, discount_percent the site's own percentage (null when it shows none); Scavio computes no saving. members_only, early_access and app_only are the site's own flags: a members-only item keeps only the price the site shows for members, and an early-access or app-only item returns no price.";
 const ITEM =
   "product_id, style_id, name, color, short_description, gender, product_type, product_subtype, label, tags, members_only, url, product_path, image, currency, price, was_price, discount_percent, can_be_purchased, color_count, colors [{product_id, color, purchasable, product_path, url, image}]";
-const SLOW = "Slow: measured 16 to 66 s, occasionally more; allow up to 180 s. Scavio retries a failed attempt once, then answers an unbilled 502.";
+const SLOW = "Slow: usually 15 to 80 s; allow up to 180 s. Scavio retries a failed attempt once, then answers an unbilled 502.";
 const US_ONLY = { country: z.enum(["us"]).optional().describe("us (default): the US store, the only one offered here.") };
 
 export function registerOnrunningTools(server: McpServer, getClient: () => ScavioClient) {
