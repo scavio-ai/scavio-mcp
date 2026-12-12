@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2158 tools across 278 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2160 tools across 279 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2158 tools puts ~4840KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2160 tools puts ~4850KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2158 tools. Loading all of them costs ~4840KB of `tools/list` —
+Scavio exposes 2160 tools. Loading all of them costs ~4850KB of `tools/list` —
 over a million tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2158 tools, ~4840KB** |
+| `all` | every platform — **2160 tools, ~4850KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7861,6 +7861,30 @@ dates, reviews (the store shows none) and the other Microsoft storefronts. In a 
 search for xbox controller sorted by price, low to high, counted 37 items; the Xbox Series X came in 3 versions priced 749.99
 to 799.99 USD; and the search box suggested 5 products and 5 terms for surface key. Scavio is not affiliated with Microsoft.
 Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [PlayStation Direct](https://scavio.dev/docs/playstationdirect-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+PlayStation Direct API for PlayStation Direct (direct.playstation.com, Sony's own US store for PS5 consoles, controllers, headsets, accessories, games and merchandise): keyword search, or the whole store without a keyword, up to 100 items a page with the store's total, the price as shown, the regular price and the promotion's dates during a promotion, stock status with the store's low-stock flag, pre-order and release date, the store's badge, its filters with counts and its five sorts; and up to 100 products in one call by product code, or one by its link, with the store's per-order limit, purchasable flag, category path and compatibility notices. US store only, prices in USD. See the [PlayStation Direct API page](https://scavio.dev/playstationdirect-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_playstationdirect` | What the store finds for the words typed, or the whole store: up to 100 items a page (default 24) with the store's total, price, regular price and promotion dates, stock status, low-stock, pre-order, release date, sign-in-to-buy and PlayStation Plus flags and the store's badge; filters for playable device, featured games, genre and age rating (several values each), category and badge; sorts newest, name_asc, name_desc, price_asc and price_desc |
+| `get_playstationdirect_product` | Up to 100 products by product code in one call, or one by its link: price, regular price and promotion dates, stock status, purchasable, pre-order, release date, per-order limit, sign-in-to-buy and PlayStation Plus flags, badge, category path and compatibility notices; unknown codes listed in `not_found` |
+
+Platform key `playstationdirect`. Credits: 1 per call, also for 100 product codes in one call. `credits_used` in the response
+is what was charged. Every tool usually answers in 2 to 15 s; allow 60 s.
+
+Prices are in USD as shown by PlayStation Direct; savings are never computed. Stock status is the store's own (in stock, out
+of stock, coming soon) with its low-stock flag; the store shows no unit counts. The badge is the store's own: badge DEAL lists
+the items the store marks as deals, and a DEAL badge does not always come with a lower price. Filter values the store did not
+apply come back in `unmatched_filters`. `max_order_quantity` is null when the store sets no number. Codes the store does not
+know are listed in `not_found`; when none is known the answer is a charged 404. On busy release days the store can hold
+visitors in its waiting room: the answer is then an uncharged 503 with Retry-After 300, so try again later. Not offered:
+reviews, search suggestions, stores (there are none), other countries and color variants. In a December 2026 capture of the
+US store, a search for controller with badge DEAL sorted price_asc counted 38 items, the first a PlayStation VR2 Sense
+Controller Charging Station at 19.99 USD with a regular price of 49.99; and the DualSense Edge wireless controller read 169
+USD with a regular price of 199, in stock, with a per-order limit of 5. Scavio is not affiliated with Sony Interactive Entertainment. Failed calls and
+refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
