@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2176 tools across 284 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2181 tools across 285 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2176 tools puts ~4900KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2181 tools puts ~4900KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2176 tools. Loading all of them costs ~4900KB of `tools/list` —
+Scavio exposes 2181 tools. Loading all of them costs ~4900KB of `tools/list` —
 over a million tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2176 tools, ~4900KB** |
+| `all` | every platform — **2181 tools, ~4900KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -8009,6 +8009,32 @@ desktop among the first rows at 2,999.00 USD with 3,499.00 struck through, a Lim
 discount of 500; the Stealth GS gaming laptop listing held 13 products; and the MAG 271QPX QD-OLED monitor (2134) showed
 579.99 USD, In Stock, a 3-year limited warranty, 9 bundle choices and 38 specification rows, with 18 reviews averaging 5
 stars. Scavio is not affiliated with MSI. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Overclockers UK](https://scavio.dev/docs/overclockers-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Overclockers UK API for Overclockers UK (overclockers.co.uk: PC components, graphics cards, gaming PCs and laptops, monitors, peripherals, cooling and networking): search with 40 rows a page and the store's total, the price as shown with the struck-through price, the stock line, the star average and review count, brand, category path and the store's badges, its refinements, a price range, promotions and its eight sorts; one listing by its path or link (a category, a deals listing such as flash deals or bundle deals, promotions, clearance or a refurbished section) with the same options and its sub-categories; one product by its code or link with where the store sells it, its delivery date and standard delivery price and days, EAN and part number, the category breadcrumb, the full specification table and, for a bundle, the part selected by default in each section; what the search box suggests; and the store's menu with every listing path. The UK store only, in GBP including VAT. See the [Overclockers UK API page](https://scavio.dev/overclockers-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_overclockers` | What the store's search finds for the words typed: 40 rows a page with the store's total, price, struck-through price, stock line, star average and review count, brand, category path, key specification line and badges; the store's refinements as `filters` (facet id to one value or a list), `price_min` / `price_max`, `promotion` and eight sorts (relevance, best rated, name A to Z or Z to A, price low to high or high to low, newest, best selling) |
+| `get_overclockers_category` | One listing by its store path (from `get_overclockers_categories`, e.g. pc-components/graphics-cards or deals/flash-deals) or link, including deals, bundle deals, promotions, clearance and refurbished sections: the same rows and options, the refinements for the listing with the applied ones marked (values it did not apply come back in `unmatched_filters`), its sub-categories with their counts, and optional words to narrow it. A path the store does not have is a charged not-found |
+| `get_overclockers_product` | One product by the store's product code (e.g. GRA-MSI-04633) or link: price, struck-through price, badges, stock line, the store's own line on where it sells the item, the delivery date it shows, standard delivery price and transit days, EAN, manufacturer part number, brand, category breadcrumb with paths, star average and review count, the full specification table, images and, for a configurable bundle, the part selected by default in each section |
+| `get_overclockers_suggestions` | What the search box suggests for the words typed: suggested searches, products with their codes and links, categories with their paths, and the store's popular searches |
+| `get_overclockers_categories` | The store's menu: about 1,100 entries in 15 departments, each with the path to send to `get_overclockers_category` |
+
+Platform key `overclockers`. Credits: 1 per call on every tool. `credits_used` in the response is what was charged.
+Every tool usually answers in 2 to 8 s; allow 60 s.
+
+Prices are in GBP including VAT as shown by Overclockers UK: the price it asks now, the price it shows struck through next
+to it and its own badges (e.g. Save 2%, Offer, B Grade); savings are never computed. The stock line is the store's own
+(In Stock, Pre Order, Built To Order, Out of Stock); the store shows no unit counts. Ratings are the star average and
+review count the store shows. Not offered: review texts, the other choices and prices of a configurable bundle, and other
+countries (the UK store only; it also ships to Ireland, in GBP). In a December 2026 capture of the UK store, a search for
+rtx 5070 sorted by price low to high counted 147 products, with the Inno3D GeForce RTX 5070 Twin X2 OC the first graphics
+card at 749.99 GBP; the graphics cards listing held 506 products with 38 refinements; and the MSI GeForce RTX 5070 Ventus
+2X OC (GRA-MSI-04633) showed 859.99 GBP, In Stock, an Offer badge, standard delivery at 3.99 GBP in 5 to 8 days and 34
+specification rows, with 5 reviews averaging 5 stars. Scavio is not affiliated with Overclockers UK. Failed calls and
+refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
