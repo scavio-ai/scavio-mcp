@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2160 tools across 279 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2162 tools across 280 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2160 tools puts ~4850KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2162 tools puts ~4850KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2160 tools. Loading all of them costs ~4850KB of `tools/list` —
+Scavio exposes 2162 tools. Loading all of them costs ~4850KB of `tools/list` —
 over a million tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2160 tools, ~4850KB** |
+| `all` | every platform — **2162 tools, ~4850KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7885,6 +7885,30 @@ US store, a search for controller with badge DEAL sorted price_asc counted 38 it
 Controller Charging Station at 19.99 USD with a regular price of 49.99; and the DualSense Edge wireless controller read 169
 USD with a regular price of 199, in stock, with a per-order limit of 5. Scavio is not affiliated with Sony Interactive Entertainment. Failed calls and
 refused inputs are not charged; a not-found is charged.
+
+### [B&H Photo](https://scavio.dev/docs/bhphoto-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+B&H Photo API for B&H Photo (bhphotovideo.com: cameras, lenses, audio, lighting, computers and pro video gear): keyword search, 28 items a page with the site's total, nine sorts and the site's filters with counts, the price as shown with the struck-through regular price and the site's savings labels, stock status, rating and review count and the lowest used, open-box and refurbished offer; and one product by its B&H number or link with every configuration and kit, full specifications, what is in the box, protection plans with their prices, the per-order limit, the site's delivery estimate and pickup at its New York City SuperStore. US store only, prices in USD. See the [B&H Photo API page](https://scavio.dev/bhphoto-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_bhphoto` | What the site finds for the words typed: 28 items a page with the site's total, price, regular price and savings labels, stock status, the site's stock message and the text its results page prints (returned apart), rating and review count, the lowest used, open-box and refurbished offer, rebates and key features; facets with counts (category, brand, savings and stock incl. in stock only, rating, category specs), ONE filter per search (one facet id, one value); sorts relevance, best_sellers, price_asc, price_desc, top_rated, most_rated, brand_asc, brand_desc and newest |
+| `get_bhphoto_product` | One product by B&H number or link: price, regular price and savings labels, stock status and message, configurations and kits each with price and stock, specifications with UPC, what is in the box, protection plans with prices, per-order limit, delivery estimate with the place it assumed, NYC SuperStore pickup status, used / open-box / refurbished offers, rebates, rating and review count |
+
+Platform key `bhphoto`. Credits: 2 per call on both tools. `credits_used` in the response is what was charged. Every
+tool usually answers in 4 to 12 s; allow 90 s.
+
+Prices are in USD as shown by B&H Photo: the price it shows now, the higher price it shows struck through beside it and its
+own savings labels with the amounts it prints; savings are never computed, and an item whose price the site does not show
+comes back with price null. Stock is the site's own status code and message, both returned, plus on search the text the
+results page prints beside the item; the site shows no unit counts. One filter applies per search, one facet id with one value: a second
+pair is refused (not charged), and a filter the site did not apply comes back in `unmatched_filters`. The delivery estimate is the
+site's own, for the place it assumed, and that place can change between requests. Not offered: review text (count and
+rating only), category pages, used and open-box item pages, a price filter, more than one filter per search, other countries. In
+a December 2026 capture of the US store, a search for sony a7 iv sorted price_asc counted 21 items, the first the Sony a7 IV
+Mirrorless Camera at 1998 USD with a regular price of 2498 and the site's Holiday Savings label of 500, a used one from
+1637.95; its product page listed a per-order limit of 50 and a 2-Year Protect Plus plan at 132.99. Scavio is not affiliated
+with B&H Photo. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
