@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2165 tools across 281 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2167 tools across 282 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2165 tools puts ~4850KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2167 tools puts ~4850KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2165 tools. Loading all of them costs ~4850KB of `tools/list` —
+Scavio exposes 2167 tools. Loading all of them costs ~4850KB of `tools/list` —
 over a million tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2165 tools, ~4850KB** |
+| `all` | every platform — **2167 tools, ~4850KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7933,6 +7933,29 @@ condition filter (items carry a refurbished flag), other countries. In a Decembe
 for sony a7 iv counted 94 items, 73 new and 21 used; the Sony Alpha a7 IV product page showed 1998 USD with a list price of
 2498, a sale end date of 2026-12-28 (UTC), 850 in mail-in rebates, 4.8 stars from 296 reviews and its own line "See all Used
 options (28) from $1,638". Scavio is not affiliated with Adorama. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Dyson](https://scavio.dev/docs/dyson-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Dyson API for Dyson's own shops (dyson.com and its country shops: vacuums, hair care, air purifiers, fans, heaters, lighting, accessories and spare parts): search by words or by filters alone (a whole category), up to 48 rows a page with the site's total, the price as shown with the struck-through price and savings text, stock status, new and discontinued flags, highlights, warranty, the site's offer text and the star rating with its counts, the site's filters with counts and its eight sorts; and one product by its code or link with what is in the box, its other versions and the accessories and spare parts Dyson lists for it. `country` us (default, USD), gb (GBP), ca (CAD, English or French), ie, de, fr, it, es, nl, at, fi, pt (EUR), be (EUR, French or Dutch), ch (CHF, German, French or Italian), dk (DKK), se (SEK) or no (NOK), each in its own language and currency. See the [Dyson API page](https://scavio.dev/dyson-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_dyson` | What Dyson's shop finds for the words typed, or a whole category when only filters are sent: up to 48 rows a page (20 by default) with the site's total, price, struck-through price and savings text, stock status and the site's stock code, new and discontinued flags, category, highlights, warranty, offer text and star rating with its counts; filters with counts (type: machines, accessories, spare parts or content; category; color; compatibility; several values each) and eight sorts (relevance, biggest discount, name A to Z or Z to A, machines, accessories, spare parts or content first), pages up to 100 |
+| `get_dyson_product` | One product by Dyson's code (e.g. 626417-01) or link: the same fields plus the main claim, what is in the box, the other versions Dyson links to it and the accessories and spare parts it lists for it (id and name only) |
+
+Platform key `dyson`. Credits: 1 per call on every tool (a product by link too). `credits_used` in the response is what
+was charged. Every tool usually answers in 2 to 8 s; allow 60 s.
+
+Prices are as shown by Dyson in the shop's currency: the price it asks now, the price it shows struck through next to it and
+its own savings text; where Dyson hides its was / now pricing for an item, only the price it asks is returned, and savings
+are never computed. Stock is Dyson's own status with its stock code; it shows no unit counts. The rating is the average, the
+number of ratings and the count per star as Dyson shows them (a product family can share one rating). Linked items carry an
+id and a name only: send an id to `get_dyson_product` for its own price and stock. Not offered: search suggestions, review
+texts, store stock, the prices and stock of linked items within one answer, and countries outside the 17 shops above. In a
+December 2026 capture of the US shop, a search for cordless vacuum filtered to machines and sorted by biggest discount
+counted 160 items; the Dyson V15 Detect (626417-01) showed 599.99 USD with 849.99 struck through, in stock, 4.5 stars from
+29,688 ratings and listed 6 items in the box. Scavio is not affiliated with Dyson. Failed calls and refused inputs are not charged;
+a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
