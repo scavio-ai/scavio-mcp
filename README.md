@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2137 tools across 273 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2141 tools across 274 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2137 tools puts ~4780KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2141 tools puts ~4800KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2137 tools. Loading all of them costs ~4780KB of `tools/list` —
+Scavio exposes 2141 tools. Loading all of them costs ~4800KB of `tools/list` —
 over a million tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2137 tools, ~4780KB** |
+| `all` | every platform — **2141 tools, ~4800KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7727,6 +7727,35 @@ cap at £34.00; the men's running shoes category counted 137 items, the first a 
 categories; and the GEL-KAYANO 33 in Black/Black, 1011C167-001, read £170.00 with 3,107 units online over its sizes and 17 of
 18 sizes in stock. On the German storefront the same shoe read 190,00 € with 5,411 units, as shown by ASICS. Failed calls and
 refused inputs are not charged; a not-found is charged.
+
+### [Pokémon Center](https://scavio.dev/docs/pokemoncenter-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Pokémon Center API for Pokémon Center (pokemoncenter.com), the official Pokémon store for trading cards, plush, figures, clothing and more: keyword search and category lists, 32 items a page with the store's total, its in-stock count, its own filters and five sorts; the store's main menu with every category; and one product with the current price and availability as shown by Pokémon Center, release date and pre-order status, the quantity limit per order and each size or color with its own price. Every tool covers the US (USD), Canada (CAD), the UK (GBP), Australia (AUD), New Zealand (NZD) and Germany (EUR, German or English). See the [Pokémon Center API page](https://scavio.dev/pokemoncenter-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_pokemoncenter` | Keyword search, 32 items a page, with the store's total and in-stock count, its filters (category, Pokémon, type, region, gender, size, legendary, mythical, starter, fossil, in stock), a price band and five sorts; `did_you_mean` as the store gives it |
+| `get_pokemoncenter_category` | One category by slug or link (e.g. trading-card-game, plush, new-releases, back-in-stock) with the same paging, filters and sorts |
+| `get_pokemoncenter_categories` | The store's main menu: sections, groups and every category link with the slug to send to `get_pokemoncenter_category` |
+| `get_pokemoncenter_product` | One product by id (e.g. 72-10815-101) or link: price and list price as shown, the store's availability word, quantity limit, release date, pre-order, the store's own flags, made-on-demand blanks and each variant with its own price and availability |
+
+Platform key `pokemoncenter`. Credits: 1 per call; a category on the us store is 2. `credits_used` in the response is what was
+charged. Every tool usually answers in 5 to 20 s; allow a client timeout of 120 s.
+
+`country` is us (default), ca, gb, au, nz or de; `language` de (default) or en applies to de only. Japan is a separate site and
+is not offered. Sorts: relevance, price_asc, price_desc, newest and best_selling; omit for the store's own order. Filters take
+one value each, from `facets` of an earlier answer. Availability is the store's own word (AVAILABLE, OUT_OF_STOCK or
+NOT_AVAILABLE), never a unit count. `requires_invitation` and `requires_recaptcha` are the site's own flags: the site marks the
+item as invitation-only or as protected checkout, and Scavio only reports them. When the store holds visitors in a queue, the
+answer is an uncharged 503: try again later. Reviews, search suggestions, stores and store stock are not included (the store
+is online only). Prices are as shown by Pokémon Center in the store's currency. In a December 2026 capture of the US store, a
+search for pikachu with the Mr. Mime filter sorted price_asc counted 4 items, 2 in stock, the first Mr. Mime Dance Time
+Pokémon Pins (4-Pack) at $24.99; the trading card game category sorted newest counted 1,013 items, 163 in stock; the menu
+listed 153 entries; and the Pikachu 30th Celebration Plush Key Chain, 72-10815-101, read $16.99, AVAILABLE, with a purchase
+limit of 3. On the German store the same key chain read 19,99 €, and a UK search for eevee with in_stock counted 242 items,
+the first at £29.99, as shown by Pokémon Center. Pokémon, Pokémon Center and Poké Ball are trademarks of Nintendo, Creatures,
+GAME FREAK and The Pokémon Company; Scavio is not affiliated with them. Failed calls and refused inputs are not charged; a
+not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
