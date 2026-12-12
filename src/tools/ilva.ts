@@ -7,10 +7,10 @@ import { trimResponse } from "../lib/trim-response.js";
 // Shapes mirror backend/src/routes/ilva.ts: ILVA, the Danish furniture retailer (ilva.dk in DKK, ilva.se in SEK). One
 // tool, product, 1 credit. Rules the backend enforces and zod here does not: send exactly one of url or article_number;
 // a url must be an ilva.dk / ilva.se /products/<handle> link (ilva.is is not supported) and, with country, the same store.
-// Not-founds, failed calls and refused inputs are not charged. Answers take 2 to 10 s, article-number lookups up to
+// Failed calls and refused inputs are not charged; a not-found is charged. Answers take 2 to 10 s, article-number lookups up to
 // about 18 s; allow 180 s. No zod `.default()`: the MCP SDK would post a defaulted field on every call.
 
-const ONE = "1 credit. Not-founds, failed calls and refused inputs are not charged.";
+const ONE = "1 credit. Failed calls and refused inputs are not charged; a not-found is charged.";
 const SITE = "ILVA, the Danish furniture and interior retailer (ilva.dk in Denmark, DKK; ilva.se in Sweden, SEK)";
 const BOX =
   "{label (A, B, C ...), box_number, boxes_per_unit, dimensions {width, height, length, diameter}, weight, quantity}";

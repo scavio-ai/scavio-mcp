@@ -7747,7 +7747,7 @@ items). `previous_price` is ILVA's own struck-through price, else null. Availabi
 stock, delivery dates, search and ilva.is (Iceland) are not included. Data comes in the store's language. In a December 2026
 capture the Eiklund Vitrineskab on ilva.dk, article number 1080583-5642948877, read 7799 DKK in 2 variants and shipped in 3
 boxes, the longest 179 cm and 17.4 kg, the heaviest 24.5 kg; on ilva.se the Eiklund Vitrinskap read 9999 SEK and shipped in 2
-boxes, as shown by ILVA. Not-founds, failed calls and refused inputs are not charged.
+boxes, as shown by ILVA. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
