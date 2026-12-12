@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2145 tools across 275 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2150 tools across 276 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2145 tools puts ~4810KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2150 tools puts ~4820KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2145 tools. Loading all of them costs ~4810KB of `tools/list` —
+Scavio exposes 2150 tools. Loading all of them costs ~4820KB of `tools/list` —
 over a million tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2145 tools, ~4810KB** |
+| `all` | every platform — **2150 tools, ~4820KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7783,6 +7783,36 @@ capture, a search for golf in the auto category, region lombardia, province mila
 pages, the first a Volkswagen Golf 1.6 5p. United BiFuel G at 900 €; a three-room flat for rent in Milan read 1950 € with 12
 attributes and 30 photos; the menu listed 43 categories in 6 groups; and the shop of the Milan agency that listed the flat
 showed 46 ads in 3 categories. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Wallapop](https://scavio.dev/docs/wallapop-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Wallapop API for Wallapop, the second-hand marketplace of Spain, Italy and Portugal: listing search by keyword and category around a main city or a point, with a distance, Wallapop's sorts (its own order, newest, closest, price low or high), a price band, condition, shippable-only and date filters; one listing in full with its attributes (cars too), the reserved and sold flags, views and favourites as shown and Wallapop's own delivery options and costs; Wallapop's category tree; and a seller's listings and reviews by user id. `country` es (default), it or pt; prices in EUR, text in the language of each Wallapop site as Wallapop gives it. See the [Wallapop API page](https://scavio.dev/wallapop-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_wallapop` | Listings for the words typed and a category or subcategory, around a main city or a latitude and longitude with a distance in km; 40 a page with a `next_page` value for the next 40 (no total count); sorts relevance, newest, closest, price low or high; price band, condition, shippable-only and posted today / last 7 days / last 30 days |
+| `get_wallapop_item` | One listing by slug, id or link: price as shown (and the instalment price where shown), condition, brand, model, attributes, categories, photos, reserved / sold / expired flags, views and favourites as shown, delivery options with cost and delivery days, city and postal code |
+| `get_wallapop_categories` | Wallapop's category tree in the language of the site, with the `category_id` and `subcategory_id` to send to `search_wallapop` |
+| `get_wallapop_seller_items` | A seller's listings by user id, 40 a page with a `next_page` value |
+| `get_wallapop_seller_reviews` | A seller's reviews by user id, newest first, 40 a page: rating, Wallapop's score, the comment, the date, buy or sell, the shipped flag and the item where Wallapop names it |
+
+Platform key `wallapop`. Credits: 1 per call. `credits_used` in the response is what was charged. Every tool usually answers in 1
+to 8 s; allow 60 s.
+
+Privacy: a seller comes back as a Wallapop user id with the site's own top-profile and professional flags only; a professional
+seller keeps the shop name Wallapop shows. A private seller's name, picture, profile link, join date and location are never
+returned, nor the map point of a listing or seller (a listing gives its city and postal code), and reviewers are never
+returned. Phone numbers and email addresses written into titles, descriptions and reviews are replaced with `[phone removed]` /
+`[email removed]`. Without a place a search centres on the market's main city (Madrid, Roma, Lisboa), as the site does; `city`
+takes the main cities of the market (other places: send `latitude` and `longitude`). Without `distance_km` Wallapop mixes in
+listings from its other markets (`location.country_code` tells, and the answer's notes say so). `next_page` carries the whole
+search, goes with `country` only and is valid for about a day; `posted_within` goes by a listing's last update. A removed
+listing or an unknown user id is a charged 404. Not offered: seller profiles, saved searches, chat and a place lookup beyond the
+main cities. Prices are the asking prices as shown by Wallapop. In a December 2026 capture of the Spanish site, a search for
+iphone 13 within 30 km of Sevilla, newest first, returned 17 listings on its first page, the first an iPhone 13 Pro Max 512GB at
+350 EUR; one iPhone 13 listing read 350 EUR with 6 attributes, 10 photos and two Correos delivery options at 2.59 and 3.75 EUR in
+3 to 7 days; the tree held 17 top categories and 333 nodes; a car seller's first page held 40 listings; and a
+seller's review page held 4 reviews. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
