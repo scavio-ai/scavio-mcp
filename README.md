@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2170 tools across 283 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2176 tools across 284 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2170 tools puts ~4850KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2176 tools puts ~4900KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2170 tools. Loading all of them costs ~4850KB of `tools/list` —
+Scavio exposes 2176 tools. Loading all of them costs ~4900KB of `tools/list` —
 over a million tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2170 tools, ~4850KB** |
+| `all` | every platform — **2176 tools, ~4900KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7981,6 +7981,34 @@ ThinkPad X1 Carbon Gen 13 Aura Edition, showed 1,248.99 USD against a list price
 1,850.01 (59%), and the IdeaPad 5 2-in-1 (83KT001TUS) product answer carried 1,299.99 USD, Available, 4.4 stars from 157
 reviews and 5 spec tables. Scavio is not affiliated with Lenovo. Failed calls and refused inputs are not charged; a
 not-found is charged.
+
+### [MSI Store](https://scavio.dev/docs/msi-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+MSI Store API for MSI's own US store (us-store.msi.com: laptops, desktops, monitors, graphics cards, motherboards, components and gaming gear): search with up to 100 rows a page and the store's total, the price as shown with the struck-through price, the store's offer text and its own discount figure, whether the store offers the item for purchase now, its category path and key points, and the store's nine sorts; one listing by its path or link (a product line or series, or a deals, last chance clearance or certified refurbished listing) with the store's filters; one product by its id or link with its stock line, model, condition, warranty, the options the store offers with it and its full specification table; the store's review panel for a product; what the search box suggests; and the store's menu with every listing path. The US store only, in USD. See the [MSI Store API page](https://scavio.dev/msi-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_msi` | What the store's search box finds for the words typed: up to 100 rows a page (12 by default) with the store's total, price, struck-through price and offer text, the store's own discount figure, whether the store offers the item for purchase now, category path and key points; nine sorts (relevance, name, price, rating, model, each way). The search matches words in product names, so for a product line use `get_msi_category` |
+| `get_msi_category` | One listing by its store path (from `get_msi_categories`, e.g. Laptops/Gaming-Series/Stealth-GS-Series) or link, including the deals, last chance clearance and certified refurbished listings under Sale: the same rows, the store's filters for the listing as ids with the applied ones marked (ids it did not apply come back in `unmatched_filters`), sorts and up to 60 rows a page. A menu landing page that is not a listing is a charged not-found |
+| `get_msi_product` | One product by the store's id (e.g. 2134, or its SKU_ form) or link: price, struck-through price, offer text, the store's own discount, whether the store offers it for purchase now and its stock line, category path, model and condition (new or certified refurbished), warranty badge text, key points, the options it offers (required bundles with the add-on price of each choice, included offers), the full specification table and images |
+| `get_msi_reviews` | The store's own review panel for one product, 3 a page, newest first: star average, review count, count per star, the average per aspect (Performance, Feature, Value, Reliability), and each review's stars, title, text, date, use answers and aspect stars. Reviewer names are never returned |
+| `get_msi_suggestions` | The products the store's search box suggests for the words typed (up to 5), each with its id, name and link; id is null for a suggestion that links to a listing |
+| `get_msi_categories` | The store's menu: groups, product lines and series, each with the path to send to `get_msi_category` |
+
+Platform key `msi`. Credits: 1 per call on every tool. `credits_used` in the response is what was charged.
+Every tool usually answers in 1 to 5 s (up to about 15 s for 100 rows a page); allow 60 s.
+
+Prices are in USD as shown by the MSI store: the price it asks now, the price it shows struck through next to it, its offer
+text and its own discount figure; savings are never computed. `available` is true when the store shows its buy button for
+the item and false when it shows Notify Me in its place; the product answer adds the store's stock line as shown. The store
+answers a product id it does not have with the same empty review panel as a product without reviews, so check the id with
+`get_msi_product` when it matters. Not offered: other countries (the US store only), a configured
+price for a product's options, product comparison, reviews by star, the PC configurator and rebates. In a December 2026
+capture of the US store, a search for rtx 5070 sorted by price high to low counted 41 products, a PRO DP400 AI workstation
+desktop among the first rows at 2,999.00 USD with 3,499.00 struck through, a Limited Time Offer label and the store's own
+discount of 500; the Stealth GS gaming laptop listing held 13 products; and the MAG 271QPX QD-OLED monitor (2134) showed
+579.99 USD, In Stock, a 3-year limited warranty, 9 bundle choices and 38 specification rows, with 18 reviews averaging 5
+stars. Scavio is not affiliated with MSI. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
