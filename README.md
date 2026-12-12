@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2155 tools across 277 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2158 tools across 278 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2155 tools puts ~4830KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2158 tools puts ~4840KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2155 tools. Loading all of them costs ~4830KB of `tools/list` —
+Scavio exposes 2158 tools. Loading all of them costs ~4840KB of `tools/list` —
 over a million tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2155 tools, ~4830KB** |
+| `all` | every platform — **2158 tools, ~4840KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7838,6 +7838,29 @@ menus for ca and de. In a December 2026 capture of the US store, a PINK search f
 168 items and returned the first 100, the first at 11.97 USD with an original price of 19.95; one bra came in 9 styles, the first
 in 18 colors, priced 24.99 to 43.99 USD; the PINK menu listed 203 listings in 11 sections; and the stores nearest
 ZIP 10001 numbered 15, the first 0.5 miles away. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Microsoft Store](https://scavio.dev/docs/microsoftstore-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Microsoft Store API for the hardware side of the Microsoft Store (microsoft.com: Surface, Xbox consoles, controllers and accessories): keyword search of its Hardware and Accessories department with the site's total, the price as shown, the struck-through original price, the savings badge, in-stock and pre-order flags, its filters with counts and its four sorts; one product with every version the site sells, its price and the site's availability, and for Surface and Xbox consoles the choices, pre-order and release date of each version; and what the store's search box suggests. `country` us (default, USD), ca (CAD, English or French), gb (GBP), ie, de, fr, it, es, nl (EUR), au (AUD), nz (NZD) or jp (JPY), each in its own language and currency. See the [Microsoft Store API page](https://scavio.dev/microsoftstore-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_microsoftstore` | What the store finds in Hardware and Accessories for the words typed: about 90 items a page with the site's total, price, original price, savings badge, in-stock and pre-order flags, its filters with counts (category, price band, manufacturer, hard drive size, processor, features, accessory type, color) and its sorts (relevance, newest, price low or high), with `page` for the next page |
+| `get_microsoftstore_product` | One hardware product by id or link: every version with its price, original price, savings badge and the site's availability; for Surface and Xbox consoles the choices (processor, color, memory, storage), stock flag, pre-order flag with release date and the site's stock code of each version |
+| `get_microsoftstore_suggestions` | What the store's search box suggests for the words typed so far: up to 5 products with their id and product type, and up to 5 search terms |
+
+Platform key `microsoftstore`. Credits: 1 per call. `credits_used` in the response is what was charged. Every tool usually
+answers in 2 to 10 s; allow 60 s.
+
+Prices are as shown by the Microsoft Store in the storefront's currency, with the site's own tax wording where it shows one;
+savings are never computed, and badges are the site's own text. A keyword is required (there is no keyword-less browse), and
+the site's pages can repeat a few items of the page before, so keep the first of each id. Apps, games and subscriptions are
+not hardware: get_microsoftstore_product answers them with a charged 404, as it does a product the site does not have. Not
+offered: sale, category and refurbished listing pages (refurbished items come through search), trade-in values, delivery
+dates, reviews (the store shows none) and the other Microsoft storefronts. In a December 2026 capture of the US store, a
+search for xbox controller sorted by price, low to high, counted 37 items; the Xbox Series X came in 3 versions priced 749.99
+to 799.99 USD; and the search box suggested 5 products and 5 terms for surface key. Scavio is not affiliated with Microsoft.
+Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
