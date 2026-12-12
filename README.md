@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2167 tools across 282 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2170 tools across 283 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2167 tools puts ~4850KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2170 tools puts ~4850KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2167 tools. Loading all of them costs ~4850KB of `tools/list` —
+Scavio exposes 2170 tools. Loading all of them costs ~4850KB of `tools/list` —
 over a million tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2167 tools, ~4850KB** |
+| `all` | every platform — **2170 tools, ~4850KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7956,6 +7956,31 @@ December 2026 capture of the US shop, a search for cordless vacuum filtered to m
 counted 160 items; the Dyson V15 Detect (626417-01) showed 599.99 USD with 849.99 struck through, in stock, 4.5 stars from
 29,688 ratings and listed 6 items in the box. Scavio is not affiliated with Dyson. Failed calls and refused inputs are not charged;
 a not-found is charged.
+
+### [Lenovo](https://scavio.dev/docs/lenovo-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Lenovo API for Lenovo's own shops (lenovo.com and its country shops: laptops, desktops, workstations, tablets, displays and accessories) and Lenovo's US outlet: search with up to 60 rows a page and the site's total, the price as shown with the list price and Lenovo's own savings and eCoupon figures, the status and delivery text it shows, key specs, flags and the star rating with its review count, the site's filters with counts and its five sorts; one product by its code or link with the spec tables of its product page, breadcrumbs and series name; and what the search box suggests. `country` us (default, USD), ca (CAD, English or French), gb (GBP), ie, de, at, fr, it, es, pt, nl, fi (EUR), be (EUR, French or Dutch), ch (CHF, German, French or English), dk, se, no, au, nz, in, sg, my, ph, th (Thai or English), hk (Chinese or English), tw, jp, kr, br, mx, ar, cl, co or pe, each in its own language and currency; `shop` outlet is the US outlet. See the [Lenovo API page](https://scavio.dev/lenovo-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_lenovo` | What Lenovo's shop finds for the words typed: up to 60 rows a page (20 by default) with the site's total, price, list price, Lenovo's own savings, instant savings and eCoupon figures, status and stock code, delivery text, key specs, flags, type (ready-made model, configurable model, accessory and more) and star rating with its review count; the site's filters with counts (memory, screen size, processor, storage, price, brand, graphics, product type, availability and more; several values each, facet ids differ by shop) and five sorts (recommended, price low to high or high to low, best-selling, newest), pages up to 100; `shop` outlet lists the US outlet, one row per unit with its condition |
+| `get_lenovo_product` | One product by Lenovo's code (e.g. 83KT001TUS) or link: every field of a search row plus the spec tables of its product page, breadcrumbs, series name and the offer the page declares; outlet items with serial number and condition. Some configurable models answer by link only |
+| `get_lenovo_suggestions` | What Lenovo's search box suggests for the words typed so far: the search words it completes and the products it suggests with code, link, the price text it shows (flagged when it is a starting price) and star rating. Main shop only |
+
+Platform key `lenovo`. Credits: 1 per call on every tool. `credits_used` in the response is what was charged.
+`search_lenovo` and `get_lenovo_suggestions` usually answer in 2 to 6 s, `get_lenovo_product` in 5 to 12 s; allow 60 s.
+
+Prices are as shown by Lenovo in the shop's currency: the price it shows now, its list price, its own savings figures and
+the eCoupon it names (the price already includes it); savings are never computed, and member, education and other sign-in
+prices are never returned. Status is the one Lenovo shows, with its own stock code and its delivery text as shown without a
+ZIP code; there are no unit counts. Some configurable models are not listed by Lenovo's search: send their link (by id they
+are a charged not-found). Not offered: model and configuration lists, configurator prices, review texts, delivery by ZIP
+code, an outlet outside the US, member prices, and China (a separate site). In a December 2026 capture of the US shop, a
+search for thinkpad filtered to 32 GB of memory and sorted by price low to high counted 102 products; the first row, a
+ThinkPad X1 Carbon Gen 13 Aura Edition, showed 1,248.99 USD against a list price of 3,099 with Lenovo's own savings of
+1,850.01 (59%), and the IdeaPad 5 2-in-1 (83KT001TUS) product answer carried 1,299.99 USD, Available, 4.4 stars from 157
+reviews and 5 spec tables. Scavio is not affiliated with Lenovo. Failed calls and refused inputs are not charged; a
+not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 

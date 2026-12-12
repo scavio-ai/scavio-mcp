@@ -239,6 +239,7 @@ import { registerPlaystationDirectTools } from "./playstationdirect.js";
 import { registerBhphotoTools } from "./bhphoto.js";
 import { registerAdoramaTools } from "./adorama.js";
 import { registerDysonTools } from "./dyson.js";
+import { registerLenovoTools } from "./lenovo.js";
 import { registerArgosTools } from "./argos.js";
 import { registerMediaExpertTools } from "./mediaexpert.js";
 import { registerActionTools } from "./action.js";
@@ -550,6 +551,7 @@ const PLATFORMS: Record<string, RegisterFn> = {
   bhphoto: registerBhphotoTools,
   adorama: registerAdoramaTools,
   dyson: registerDysonTools,
+  lenovo: registerLenovoTools,
   argos: registerArgosTools,
   mediaexpert: registerMediaExpertTools,
   action: registerActionTools,
@@ -677,7 +679,7 @@ function warnOnce(message: string): void {
  * Turn a SCAVIO_PLATFORMS value into the canonical platform keys to register.
  *
  * Accepts a comma-separated list of platform keys, plus three keywords:
- *   all      — every platform (2167 tools)
+ *   all      — every platform (2170 tools)
  *   default  — expands to DEFAULT_PLATFORMS, so `default,sec,g2` is additive
  *   none     — no platform tools at all, leaving only get_usage
  *
