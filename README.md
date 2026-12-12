@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2150 tools across 276 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2155 tools across 277 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2150 tools puts ~4820KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2155 tools puts ~4830KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2150 tools. Loading all of them costs ~4820KB of `tools/list` —
+Scavio exposes 2155 tools. Loading all of them costs ~4830KB of `tools/list` —
 over a million tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2150 tools, ~4820KB** |
+| `all` | every platform — **2155 tools, ~4830KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7813,6 +7813,31 @@ iphone 13 within 30 km of Sevilla, newest first, returned 17 listings on its fir
 350 EUR; one iPhone 13 listing read 350 EUR with 6 attributes, 10 photos and two Correos delivery options at 2.59 and 3.75 EUR in
 3 to 7 days; the tree held 17 top categories and 333 nodes; a car seller's first page held 40 listings; and a
 seller's review page held 4 reviews. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Victoria's Secret](https://scavio.dev/docs/victoriassecret-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Victoria's Secret API for Victoria's Secret and PINK (victoriassecret.com; `brand` vs, the default, or pink): keyword search with the site's total, rating and review count, its filters with counts and its five sorts; one product with every style, color and size, the price asked now and the original price during a sale, the site's status, availability and online stock figure per size and its own callouts; listings such as push-up bras, new arrivals or sale, section by section with seven sorts; the US main menu with the listing ids; and the stores near a US ZIP code, place or point. `country` us (default, USD), ca (CAD) or de (EUR). See the [Victoria's Secret API page](https://scavio.dev/victoriassecret-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_victoriassecret` | What the site finds for the words typed, for Victoria's Secret or PINK: up to 100 items a page with the site's total, rating and review count, its filters with counts and its sorts (relevance, price high or low, rating, newest), with a `next_page_token` for the next page |
+| `get_victoriassecret_product` | One product by id or link: every style, color and size with the price asked now and the original price during a sale, the site's status and availability per size, the size's online stock figure as the site's data carries it, the site's own callouts, band and cup sizes, description, fabric and images |
+| `get_victoriassecret_category` | One listing by id or link: its sections with their totals and up to 100 items each, the site's filters and its seven sorts; more of one section with `section_id` and `offset` |
+| `get_victoriassecret_categories` | The brand's main menu on the US store, with the listing id to send to `get_victoriassecret_category` (the same ids work in ca and de) |
+| `get_victoriassecret_stores` | The 15 nearest Victoria's Secret and PINK stores to a US ZIP code, a place or a point: name, banner, address, published store phone, distance in miles, weekly hours, what the store carries and its services |
+
+Platform key `victoriassecret`. Credits: 1 per call. `credits_used` in the response is what was charged. Every tool usually
+answers in 2 to 10 s; allow 60 s.
+
+Prices are as shown by Victoria's Secret in the market's currency; savings are never computed, and badges and callouts are the
+site's own text. Rating and review count come with search and category, not with the product. In ca and de a price sort follows
+the site's US prices, so local prices can be a little out of order (the answer's notes say so). The menu is the US store's; its
+listing ids work in ca and de where the site carries the listing. Models' names and measurements are never returned. A product
+or listing the site does not have is a charged 404. Not offered: review texts, the UK store, store stock, delivery dates and
+menus for ca and de. In a December 2026 capture of the US store, a PINK search for hoodie sorted by price, low to high, counted
+168 items and returned the first 100, the first at 11.97 USD with an original price of 19.95; one bra came in 9 styles, the first
+in 18 colors, priced 24.99 to 43.99 USD; the PINK menu listed 203 listings in 11 sections; and the stores nearest
+ZIP 10001 numbered 15, the first 0.5 miles away. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
