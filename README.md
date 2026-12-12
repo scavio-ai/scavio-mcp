@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2162 tools across 280 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2165 tools across 281 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2162 tools puts ~4850KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2165 tools puts ~4850KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2162 tools. Loading all of them costs ~4850KB of `tools/list` —
+Scavio exposes 2165 tools. Loading all of them costs ~4850KB of `tools/list` —
 over a million tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2162 tools, ~4850KB** |
+| `all` | every platform — **2165 tools, ~4850KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7909,6 +7909,30 @@ a December 2026 capture of the US store, a search for sony a7 iv sorted price_as
 Mirrorless Camera at 1998 USD with a regular price of 2498 and the site's Holiday Savings label of 500, a used one from
 1637.95; its product page listed a per-order limit of 50 and a 2-Year Protect Plus plan at 132.99. Scavio is not affiliated
 with B&H Photo. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Adorama](https://scavio.dev/docs/adorama-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Adorama API for Adorama (adorama.com, the New York photo, video, audio and electronics store): keyword search, 24 items a page with Adorama's total and its new / used split, the price as shown with the list price, used items with their grade range and unit count, stock status, rating and review count, its own filters with counts and six sorts; one category by its path or link, new or used items, with its subcategories and parent; and one product by SKU or link with every variant or used unit, rebates, the review summary with its star breakdown and up to the 30 newest review texts. US store only, prices in USD. See the [Adorama API page](https://scavio.dev/adorama-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_adorama` | What Adorama finds for the words typed: 24 items a page with its total and new / used split, price, list price, used grade range and unit count, stock status, pre-order and refurbished flags, rating and review count, rebate total and badge; condition (all, new, used), category, Adorama's own filters with counts (brand, price range, rating, discount, NYC store pickup, category specs such as lens mount), price_min / price_max; sorts relevance, price_asc, price_desc, savings, newest and rating. Words that are exactly an Adorama SKU open that product |
+| `get_adorama_category` | One category by path or link (e.g. Audio/Microphones): the same fields, filters, sorts and price range as search, new items by default or used items, subcategories and parent. An unknown path is a charged not-found |
+| `get_adorama_product` | One product by SKU or link: price, list price, sale end date, rebate total, stock status and expected date, UPC and maker part, gray-market / refurbished / discontinued / no-returns flags, what is in the box, highlights, every variant or used unit with its own price and stock, NYC store pickup flags, review summary with star breakdown, Q&A counts and up to the 30 newest review texts (title, text, date only) |
+
+Platform key `adorama`. Credits: 1 per call on every tool. `credits_used` in the response is what was charged.
+`search_adorama` usually answers in 3 to 20 s, at times about a minute; allow 180 s. `get_adorama_category` and
+`get_adorama_product` usually answer in 2 to 10 s, at times about 25 s; allow 120 s.
+
+Prices are in USD as shown by Adorama: the price it shows now, the higher list price beside it when it shows one, the end
+of its own sale price and the total of the mail-in rebates it lists; savings are never computed. Stock is Adorama's own
+status and wording with its flags for pickup at its New York City store; it shows no unit counts. Filter values are matched
+case-insensitively, and a value Adorama did not apply comes back in `unmatched_filters`. Review texts carry a title, the
+text and a date, never a reviewer's name. Not offered: search suggestions, full specification tables, a refurbished
+condition filter (items carry a refurbished flag), other countries. In a December 2026 capture of the US store, a search
+for sony a7 iv counted 94 items, 73 new and 21 used; the Sony Alpha a7 IV product page showed 1998 USD with a list price of
+2498, a sale end date of 2026-12-28 (UTC), 850 in mail-in rebates, 4.8 stars from 296 reviews and its own line "See all Used
+options (28) from $1,638". Scavio is not affiliated with Adorama. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
