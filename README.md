@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2184 tools across 286 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2190 tools across 287 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2184 tools puts ~4900KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2190 tools puts ~4900KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2184 tools. Loading all of them costs ~4900KB of `tools/list` —
+Scavio exposes 2190 tools. Loading all of them costs ~4900KB of `tools/list` —
 over a million tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2184 tools, ~4900KB** |
+| `all` | every platform — **2190 tools, ~4900KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -234,7 +234,7 @@ tells you to call to check the server works.
 
 **Platform keys:** `extract`, `company`, `google`, `chatgpt`, `gemini`, `youtube`, `tiktok`, `instagram`,
 `reddit`, `x`, `linkedin`, `threads`, `kuaishou`, `amazon`, `walmart`, `ebay`,
-`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `pacsun`, `rackroomshoes`, `scheels`, `farmandfleet`, `tackledirect`, `adidas`, `coach`, `crocs`, `onrunning`, `underarmour`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`, `harleydavidson`, `yeti`, `sharkninja`, `titleist`, `taylormade`, `stoneisland`, `louisvuitton`, `supreme`, `hersheys`, `asics`, `pokemoncenter`, `subito`, `wallapop`, `victoriassecret`, `microsoftstore`, `playstationdirect`, `bhphoto`, `adorama`, `dyson`, `lenovo`, `msi`, `overclockers`, `michaelkors`,
+`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `pacsun`, `rackroomshoes`, `scheels`, `farmandfleet`, `tackledirect`, `adidas`, `coach`, `crocs`, `onrunning`, `underarmour`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`, `harleydavidson`, `yeti`, `sharkninja`, `titleist`, `taylormade`, `stoneisland`, `louisvuitton`, `supreme`, `hersheys`, `asics`, `pokemoncenter`, `subito`, `wallapop`, `victoriassecret`, `microsoftstore`, `playstationdirect`, `bhphoto`, `adorama`, `dyson`, `lenovo`, `msi`, `overclockers`, `michaelkors`, `jellycat`,
 `tripadvisor`, `yelp`, `zillow`, `redfin`, `realtor`, `rightmove`, `rentcom`, `trulia`, `streeteasy`, `rentcafe`, `movoto`, `hotpads`, `apartmentlist`, `compass`, `affordablehousing`, `lennar`, `extraspace`, `publicstorage`, `uhaul`, `indeed`, `glassdoor`,
 `appstore`, `googleplay`, `g2`, `capterra`, `trustpilot`, `goodreads`, `googleads`, `metaads`, `sec`, `companieshouse`
 
@@ -8059,6 +8059,33 @@ sorted by price low to high counted 255 products, the first the Jet Set Small Si
 3 filters; and the Voyager Large Color-Block Signature Logo Tote Bag (35S5SV6T7B_1596) showed 95.20 USD against 398.00
 struck through, a 76% discount figure, 4 colors, two offer callouts and a UPC, with 937 reviews averaging 4.8 stars.
 Scavio is not affiliated with Michael Kors. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Jellycat](https://scavio.dev/docs/jellycat-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Jellycat API for Jellycat's own stores (soft toys and plush: Bashful bunnies, bears, dragons, Amuseables, baby toys, bags, books and gifts): search with 16 cards a page and the store's result count, one listing by its path or link with 24 cards a page, the store's menu with the paths to send, one product with every size and the store's own details, the price and stock flag of one size, and the product's reviews 5 a page. Each card has the price or price range across sizes as shown, the store's struck-through and recommended prices when it shows them, and the state of its button (available, out of stock or retired, the store's own label). Six stores, each with its own catalog and product ids: the United States (USD, also serving Canada), the United Kingdom (GBP), the EU store (EUR, English), Germany and France (EUR, in German and French) and Korea (KRW, in Korean). See the [Jellycat API page](https://scavio.dev/jellycat-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_jellycat` | What the store's search finds for the words typed: 16 cards a page with the store's total, each with id, name, link, image, price or price range as shown, struck-through and recommended price, and the button's state and label; sorts `default` (the store's own order), `price_asc`, `price_desc`, `name_asc`, `name_desc`; `page`. `country` us (default), gb, eu, de, fr or kr |
+| `get_jellycat_category` | One listing by its `path` (from `get_jellycat_categories`, e.g. animals/bears or collections/best-sellers) or link: 24 cards a page with the same fields and sorts, the listing's title and `has_more` (the store shows no total on its listings). A path the store does not have is a charged not-found |
+| `get_jellycat_categories` | The store's own menu in its language: groups (animals, Amuseables, accessories, baby, books, personalised, gifts, collections) and their listings, each with the path for `get_jellycat_category` |
+| `get_jellycat_product` | One product by its id or link: SKU, GTIN, price, stock flags and message of the size the page shows first, the page's button and offer status (in stock, out of stock, discontinued), every size with its code, size options, the store's status (e.g. Live, Retired), dimensions, sitting height and release date, the store's product facts (materials, filling, age, care, safety), categories, breadcrumbs, images, and the rating with the page's first 5 reviews |
+| `get_jellycat_variant` | One size of a product (its `options` from `get_jellycat_product`): SKU, GTIN, price, the store's in-stock and purchasable flags and its message. Nothing is added to a bag. A size choice the store does not offer is a charged not-found |
+| `get_jellycat_reviews` | A product's reviews, 5 a page, newest first: the store's average and count, and each review's stars, title, text and date. Reviewer names are not returned |
+
+Platform key `jellycat`. Credits: 1 per call on every tool. `credits_used` in the response is what was charged.
+Every tool usually answers in 2 to 8 s; allow 60 s.
+
+Prices are as shown by Jellycat in the store's currency (US prices before sales tax, the other stores with VAT
+included): the price a card shows, the highest of a range across sizes beside it, and the store's own struck-through
+and recommended prices when it shows them; savings are never computed. Stock is the store's own flags per size; no unit
+counts. Product ids differ between the stores: send an id with the country it came from. Not offered: search
+suggestions, store stock, stores, personalisation choices, other sorts and Canada as its own store (the US store serves
+it). In a December 2026 capture of the US store, a search for bunny counted 498 products; the bears listing sorted by
+price low to high started with the Perry Polar Bear from 13.00 USD; the Bashful Silver Bunny (303) showed 33.00 USD for
+its Medium size, six sizes with their own status, and 80 reviews averaging 5 stars; its Large size read 43.00 USD with
+the store's message that the combination is currently unavailable; and the Smudge Elephant had 286 reviews over 58 pages.
+Scavio is not affiliated with Jellycat. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
