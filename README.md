@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2181 tools across 285 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2184 tools across 286 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2181 tools puts ~4900KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2184 tools puts ~4900KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2181 tools. Loading all of them costs ~4900KB of `tools/list` —
+Scavio exposes 2184 tools. Loading all of them costs ~4900KB of `tools/list` —
 over a million tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2181 tools, ~4900KB** |
+| `all` | every platform — **2184 tools, ~4900KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -8035,6 +8035,30 @@ card at 749.99 GBP; the graphics cards listing held 506 products with 38 refinem
 2X OC (GRA-MSI-04633) showed 859.99 GBP, In Stock, an Offer badge, standard delivery at 3.99 GBP in 5 to 8 days and 34
 specification rows, with 5 reviews averaging 5 stars. Scavio is not affiliated with Overclockers UK. Failed calls and
 refused inputs are not charged; a not-found is charged.
+
+### [Michael Kors](https://scavio.dev/docs/michaelkors-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Michael Kors API for Michael Kors' own shops (michaelkors.com and its country shops: handbags, wallets, watches, jewelry, shoes, clothing and the outlet section): search with 12 rows a page by default (up to 48) and the site's total, the price as shown (a range when colors or sizes differ) with the struck-through price, the site's discount text and offer callouts, the line it names on each item and the other colors of each style, the site's filters with counts, a price range and the shop's own sorts; one category by its id or link with the same rows and options (the us and ca shops); and one product by its style, style-color or variant id or link with every color and size and the site's selectable and in-stock flags, the UPC once a variant is picked, the discount figure, offer callouts, details, pictures and the review average with its count. The United States (English or Spanish, USD), Canada (English or French, CAD), the United Kingdom (GBP), Germany and France (EUR). Not the Michaels craft stores (platform key `michaels`). See the [Michael Kors API page](https://scavio.dev/michaelkors-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_michaelkors` | What the shop's search finds for the words typed: 12 rows a page by default (up to 48) with the site's total, price, price range, struck-through price, discount text, offer callouts, the line (Michael Kors Collection, MICHAEL Michael Kors, Michael Kors Outlet) and the other colors of each style; the site's filters as `filters` (facet id to one value or a list), `price_min` / `price_max` and the shop's own sorts (relevance, best matches, featured, new arrivals, price low to high or high to low, top rated; which ones differ by shop). `country` us (default), ca, gb, de or fr, `language` es on us and fr on ca |
+| `get_michaelkors_category` | One category by its id (`category_id` of an answer, e.g. womens-crossbody-bags; the same ids serve every us and ca shop language) or a link on the us shop in English: the same rows and options as search, with the category's id and title. The us and ca shops only; for gb, de and fr use `search_michaelkors`. A category the shop does not have is a charged not-found |
+| `get_michaelkors_product` | One product by its id (style and color such as 35S5SV6T7B_1596, a style id or a variant id) or link: the line, the price as shown, struck-through price and discount figure, availability flags and messages, every color and size with the site's selectable and in-stock flags, the UPC once `color` and `size` pick a variant, offer callouts, details, pictures and the review average with its count |
+
+Platform key `michaelkors`. Credits: 1 per call on every tool. `credits_used` in the response is what was charged.
+Every tool usually answers in 2 to 10 s (the gb, de and fr shops up to 20 s); allow 60 s.
+
+Prices are as shown by Michael Kors in the shop's currency: the price it shows now (the lowest of a range, with the
+highest beside it), the price it shows struck through, its own discount text and offer callouts as shown (an extra
+reduction a callout names is not applied to the price); savings are never computed. Stock is the site's own selectable
+and in-stock flags per color and size online; no unit counts. Not offered: store stock, stores, review texts, search
+suggestions, the category tree and other countries. In a December 2026 capture of the us shop, a search for crossbody
+sorted by price low to high counted 255 products, the first the Jet Set Small Signature Logo Camera Crossbody Bag from
+47.40 USD (up to 159.50, 70% OFF as shown); the women's crossbody bags category filtered to black held 35 products with
+3 filters; and the Voyager Large Color-Block Signature Logo Tote Bag (35S5SV6T7B_1596) showed 95.20 USD against 398.00
+struck through, a 76% discount figure, 4 colors, two offer callouts and a UPC, with 937 reviews averaging 4.8 stars.
+Scavio is not affiliated with Michael Kors. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
