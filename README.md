@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2141 tools across 274 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2145 tools across 275 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2141 tools puts ~4800KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2145 tools puts ~4810KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2141 tools. Loading all of them costs ~4800KB of `tools/list` —
+Scavio exposes 2145 tools. Loading all of them costs ~4810KB of `tools/list` —
 over a million tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2141 tools, ~4800KB** |
+| `all` | every platform — **2145 tools, ~4810KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7756,6 +7756,33 @@ limit of 3. On the German store the same key chain read 19,99 €, and a UK sear
 the first at £29.99, as shown by Pokémon Center. Pokémon, Pokémon Center and Poké Ball are trademarks of Nintendo, Creatures,
 GAME FREAK and The Pokémon Company; Scavio is not affiliated with them. Failed calls and refused inputs are not charged; a
 not-found is charged.
+
+### [Subito.it](https://scavio.dev/docs/subito-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Subito API for Subito.it, Italy's largest classifieds site for goods, cars, real estate and jobs: ad search by keyword, category or group, ad type (for sale, wanted, free, rent, holiday rent) and place (all of Italy, a region, a province, a town), with Subito's sorts, its shippable-only, urgent-only, title-only and price filters; one ad in full with its attributes and Subito's own shipping options and costs as shown; Subito's 43 categories; and a business's shop with its ads. Italy only, prices in EUR, values in Italian as Subito shows them. See the [Subito API page](https://scavio.dev/subito-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_subito` | Ads for the words typed, a category or group, an ad type and a place, 30 a page with Subito's total and page count; sorts newest, relevance, price low or high (year, mileage, power and length on cars); shippable-only, urgent-only, title-only and a price band |
+| `get_subito_ad` | One ad by id (e.g. 671625482) or link: title, description, price as shown (on job ads the stated pay), category, ad type, condition, place to town level, date, photos, attributes, shipping and Subito's delivery options and costs as shown, the payment-on-Subito flag |
+| `get_subito_categories` | Subito's category menu: its groups and 43 categories with the slug to send to `search_subito` and the ad type each is listed under |
+| `get_subito_shop` | A business's shop by shop id or link: business name, opening hours, ad count and its ads, 30 a page, newest first or by price, with the shop's own category filter |
+
+Platform key `subito`. Credits: 1 per call. `credits_used` in the response is what was charged. Every tool usually answers in 2
+to 8 s; allow 60 s.
+
+Privacy: a private seller comes back as a Subito user id with `is_business` false only, never a name, phone, email or profile;
+a business keeps its business name and `shop_id` only. Phone numbers and email addresses typed into ad text are replaced with
+`[phone removed]` / `[email removed]`. `province` needs `region` and `town` needs `province`, written as in Subito's own links;
+`urgent_only` and the price band work inside a category only; the year, mileage, power and length sorts on the auto category
+only. A category, ad type or place Subito does not have is a charged 404, and a filter Subito ignores is never passed on (an
+uncharged 502 after one retry). A removed, sold or expired ad is a charged 404. Keyword search inside a shop is not offered
+(Subito does not apply it). Not offered: radius search, category-specific filters (car make or model, rooms), seller ratings,
+user profiles, promoted showcase ads and other countries. Prices are the asking prices as shown by Subito. In a December 2026
+capture, a search for golf in the auto category, region lombardia, province milano, sorted price_asc counted 470 ads on 16
+pages, the first a Volkswagen Golf 1.6 5p. United BiFuel G at 900 €; a three-room flat for rent in Milan read 1950 € with 12
+attributes and 30 photos; the menu listed 43 categories in 6 groups; and the shop of the Milan agency that listed the flat
+showed 46 ads in 3 categories. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Rakuten](https://scavio.dev/docs/rakuten-stores?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
