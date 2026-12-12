@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2215 tools across 294 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2216 tools across 295 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2215 tools puts ~5000KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2216 tools puts ~5010KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract and Company Enrich: 143 tools, 114KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -207,7 +207,7 @@ Add to settings (`Cmd+,`):
 
 ## Choosing which tools load
 
-Scavio exposes 2215 tools. Loading all of them costs ~5000KB of `tools/list` —
+Scavio exposes 2216 tools. Loading all of them costs ~5010KB of `tools/list` —
 over a million tokens of context in every session before the user has said anything,
 and more tools than some clients will accept at all. So the server registers a
 curated subset by default and lets you pick the rest. The sizes below are
@@ -218,7 +218,7 @@ measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **143 tools, 114KB** |
-| `all` | every platform — **2215 tools, ~5000KB** |
+| `all` | every platform — **2216 tools, ~5010KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -7727,6 +7727,27 @@ cap at £34.00; the men's running shoes category counted 137 items, the first a 
 categories; and the GEL-KAYANO 33 in Black/Black, 1011C167-001, read £170.00 with 3,107 units online over its sizes and 17 of
 18 sizes in stock. On the German storefront the same shoe read 190,00 € with 5,411 units, as shown by ASICS. Failed calls and
 refused inputs are not charged; a not-found is charged.
+
+### [ILVA](https://scavio.dev/docs/ilva-product?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+ILVA API for ILVA, the Danish furniture and interior retailer (ilva.dk in Denmark, DKK; ilva.se in Sweden, SEK): one product by product link or article number, with price, previous price, availability, every variant with its article number, images, description, the assembled dimensions and the delivery boxes of the chosen variant, each with its size in cm and weight in kg, for van, trailer and transport planning, freight quotes and assembly planning. See the [ILVA API page](https://scavio.dev/ilva-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `get_ilva_product` | One product by link (optionally with `?variant=`) or article number (full, e.g. 1080583-5642948877, or base, e.g. 1080583): price, `previous_price`, availability, variants with their article numbers, images, description, assembled `dimensions` and `packaging` with one entry per delivery box (label, box number, width, height, length, weight, quantity) |
+
+Platform key `ilva`. Credits: 1 per call. `credits_used` in the response is what was charged.
+Answers usually take 2 to 10 s, an article-number lookup up to about 18 s; allow a client timeout of 180 s.
+
+Send `url` or `article_number`, one of them. `country` is dk (default) or se; a link's store picks the country, and a
+`country` that does not match it is refused. The variant is the link's `?variant=`, the article number's variant, else the
+first variant; variants can ship in other boxes, so send a variant's article number or link for its boxes. In each box
+`length` is ILVA's Dybde / Djup, the box's long side. `packaging` is null when the page shows no package section (small
+items). `previous_price` is ILVA's own struck-through price, else null. Availability is online availability as shown; store
+stock, delivery dates, search and ilva.is (Iceland) are not included. Data comes in the store's language. In a December 2026
+capture the Eiklund Vitrineskab on ilva.dk, article number 1080583-5642948877, read 7799 DKK in 2 variants and shipped in 3
+boxes, the longest 179 cm and 17.4 kg, the heaviest 24.5 kg; on ilva.se the Eiklund Vitrinskap read 9999 SEK and shipped in 2
+boxes, as shown by ILVA. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Pokémon Center](https://scavio.dev/docs/pokemoncenter-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
