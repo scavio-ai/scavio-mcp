@@ -268,6 +268,7 @@ import { registerCanakitTools } from "./canakit.js";
 import { registerSamsungTools } from "./samsung.js";
 import { registerRazerTools } from "./razer.js";
 import { registerOnbuyTools } from "./onbuy.js";
+import { registerWaterstonesTools } from "./waterstones.js";
 import { registerArgosTools } from "./argos.js";
 import { registerMediaExpertTools } from "./mediaexpert.js";
 import { registerActionTools } from "./action.js";
@@ -608,6 +609,7 @@ const PLATFORMS: Record<string, RegisterFn> = {
   samsung: registerSamsungTools,
   razer: registerRazerTools,
   onbuy: registerOnbuyTools,
+  waterstones: registerWaterstonesTools,
   argos: registerArgosTools,
   mediaexpert: registerMediaExpertTools,
   action: registerActionTools,
@@ -735,7 +737,7 @@ function warnOnce(message: string): void {
  * Turn a SCAVIO_PLATFORMS value into the canonical platform keys to register.
  *
  * Accepts a comma-separated list of platform keys, plus three keywords:
- *   all      — every platform (2254 tools)
+ *   all      — every platform (2259 tools)
  *   default  — expands to DEFAULT_PLATFORMS, so `default,sec,g2` is additive
  *   none     — no platform tools at all, leaving only get_usage
  *
@@ -931,6 +933,7 @@ const TITLE_WORDS: Record<string, string> = {
   samsung: "Samsung",
   razer: "Razer",
   onbuy: "OnBuy",
+  waterstones: "Waterstones",
 };
 
 /** `get_tiktok_user_posts` -> `Get TikTok User Posts`. */
