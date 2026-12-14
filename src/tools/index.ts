@@ -3,6 +3,7 @@ import type { ScavioClient } from "../lib/client.js";
 import { env } from "../lib/env.js";
 
 import { registerExtractTool } from "./extract.js";
+import { registerBatchTools } from "./batch.js";
 import { registerCompanyTools } from "./company.js";
 import { registerGoogleTools } from "./google.js";
 import { registerChatgptTools, registerGeminiTools } from "./ai-chat.js";
@@ -344,6 +345,7 @@ type RegisterFn = (server: McpServer, getClient: () => ScavioClient) => void;
 const PLATFORMS: Record<string, RegisterFn> = {
   // Core
   extract: registerExtractTool,
+  batch: registerBatchTools,
   company: registerCompanyTools,
   // Search
   google: registerGoogleTools,
@@ -687,8 +689,8 @@ export const PLATFORM_KEYS = Object.keys(PLATFORMS);
  * tools, which serialises to 5020KB of tools/list (measured with
  * `npm run toolslist`, not estimated) — over a million tokens pushed into the
  * context of EVERY session before the user has typed anything, and past the
- * hard tool-count ceiling some clients enforce. The default set below is 143
- * tools, 114KB (0.20.0: TikTok, YouTube, Reddit and X gained 19 tools; 0.21.0:
+ * hard tool-count ceiling some clients enforce. The default set below is 146
+ * tools, 119KB (0.20.0: TikTok, YouTube, Reddit and X gained 19 tools; 0.21.0:
  * Extract gained map, crawl and batch, 7 tools; 0.22.0: Instagram gained 8; 0.23.0: google_custom_search; 0.24.0 added the opt-in chatgpt and gemini platforms).
  *
  * The default is therefore exactly what 0.12.x registered, plus extract:
@@ -699,12 +701,15 @@ export const PLATFORM_KEYS = Object.keys(PLATFORMS);
  * primitive an agent reaches for in almost every session. company (0.50.0)
  * joins for the same reason: one tool, and the step after google_maps_search,
  * which is already in the default set (place_id -> emails, phones, owner).
+ * batch (0.129.0) joins as 3 small tools: it turns a 200-call loop over any
+ * tool above into one job, which saves the agent more context than it costs.
  *
  * The 22 platforms added in 0.13.0 are opt-in via SCAVIO_PLATFORMS — growth
  * goes behind the flag, the existing contract does not move.
  */
 export const DEFAULT_PLATFORMS = [
   "extract",
+  "batch",
   "company",
   "google",
   "youtube",
@@ -747,7 +752,7 @@ function warnOnce(message: string): void {
  * Turn a SCAVIO_PLATFORMS value into the canonical platform keys to register.
  *
  * Accepts a comma-separated list of platform keys, plus three keywords:
- *   all      — every platform (2273 tools)
+ *   all      — every platform (2276 tools)
  *   default  — expands to DEFAULT_PLATFORMS, so `default,sec,g2` is additive
  *   none     — no platform tools at all, leaving only get_usage
  *
@@ -981,6 +986,8 @@ const ANNOTATION_OVERRIDES: Record<string, { readOnlyHint?: boolean; destructive
   batch_extract: { readOnlyHint: false, destructiveHint: false, idempotentHint: false },
   cancel_crawl: { readOnlyHint: false, destructiveHint: true, idempotentHint: true },
   cancel_batch: { readOnlyHint: false, destructiveHint: true, idempotentHint: true },
+  create_api_batch: { readOnlyHint: false, destructiveHint: false, idempotentHint: false },
+  cancel_api_batch: { readOnlyHint: false, destructiveHint: true, idempotentHint: true },
 };
 
 /**
