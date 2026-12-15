@@ -41,8 +41,8 @@ const caListing = () => ({
     .describe("ca only: products/page, 1-40 (default 40)."),
   filters: z.array(z.object({ facet: z.string().max(80).optional(), value: z.string().max(8) })).max(10).optional()
     .describe("ca only: up to 10 facet filters [{facet, value}], values from facets (include_facets), e.g. [{facet:'manufacturerName', value:'9wh'}]."),
-  deals: z.array(z.enum(["special_buy", "new_lower_price", "savings"])).min(1).max(3).optional()
-    .describe("ca only: Special Offers filter. With no query, every product with that offer."),
+  deals: z.array(z.enum(["special_buy", "new_lower_price", "savings", "clearance"])).min(1).max(4).optional()
+    .describe("ca only: Special Offers filter. With no query, every product with that offer at store_id (clearance = Canada's clearance list)."),
   include_facets: z.boolean().optional()
     .describe("ca only: also return facets to filter on."),
   language: language(),

@@ -457,9 +457,9 @@ single page.
 
 | Tool | Description |
 |------|-------------|
-| `search_amazon` | Search product listings across 22 marketplaces (no sort option) |
+| `search_amazon` | Search product listings across 22 marketplaces (no sort option; optional price range) |
 | `get_amazon_product` | Get full product details by ASIN |
-| `get_amazon_offers` | List every seller offering an ASIN, with buy-box winner |
+| `get_amazon_offers` | List every seller offering an ASIN, with buy-box winner; filter to Amazon itself, one seller or a price range |
 | `get_amazon_options` | List the supported marketplaces and their country codes (free) |
 
 ### [Walmart API](https://scavio.dev/docs/walmart-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
@@ -734,7 +734,7 @@ Kuaishou is priced per endpoint, not at a flat rate: `get_kuaishou_profile` and 
 
 US (homedepot.com, the default): 2 credits per call, `get_home_depot_shipping` 4. Search page size is fixed at 12 and cannot be changed. Reviews return 30 per page; `total_pages` is the last page that exists and asking past it is a 404.
 
-**Home Depot Canada** (homedepot.ca, The Home Depot's Canadian store: 182 stores in 10 provinces): pass `country: "ca"` to `search_home_depot`, `get_home_depot_product`, `get_home_depot_reviews`, `get_home_depot_stores` and `get_home_depot_availability`; the five Canada-only tools need no country. `get_home_depot_shipping` with `country: "ca"` is a 400, not charged (no delivery quotes for Canada). 1 credit per call on every Canada tool. Prices in CAD as Home Depot Canada gives them; `language: "fr"` returns French names and links (same ids and prices). Search and category take `store_id` (default store 7274; `data.store` says which), 1-40 products a page, the sorts `best_match`, `price_low`, `price_high` and `top_rated` (`top_sellers` is a 400 for Canada), facet `filters` (from `include_facets`) and `deals` (`special_buy`, `new_lower_price`, `savings`). Every product carries `store_units` (exact units at that store) and aisle / bay.
+**Home Depot Canada** (homedepot.ca, The Home Depot's Canadian store: 182 stores in 10 provinces): pass `country: "ca"` to `search_home_depot`, `get_home_depot_product`, `get_home_depot_reviews`, `get_home_depot_stores` and `get_home_depot_availability`; the five Canada-only tools need no country. `get_home_depot_shipping` with `country: "ca"` is a 400, not charged (no delivery quotes for Canada). 1 credit per call on every Canada tool. Prices in CAD as Home Depot Canada gives them; `language: "fr"` returns French names and links (same ids and prices). Search and category take `store_id` (default store 7274; `data.store` says which), 1-40 products a page, the sorts `best_match`, `price_low`, `price_high` and `top_rated` (`top_sellers` is a 400 for Canada), facet `filters` (from `include_facets`) and `deals` (`special_buy`, `new_lower_price`, `savings`, `clearance`). Every product carries `store_units` (exact units at that store) and aisle / bay.
 
 Prices can differ by store (lumber does; the tools, Christmas tree and fridge sampled had one price everywhere), and the online price can differ from a store's price. `get_home_depot_product` with `store_id` returns `price` as that store's price (`price_source: "store"`) and `online_price` beside it; `get_home_depot_availability` with `country: "ca"` returns one store's price, exact units, aisle and bay. Captured 2026-11-25: the 2-inch x 4-inch x 8-ft SPF Premium Stud (1000112108) at store 7128 (ST-HENRI, QC) at 4.14 CAD with 2858 units in aisle 19, bay 001, and an `online_price` of 6.58. When Home Depot Canada has no store record for an item that exists, `get_home_depot_product` returns the online price with `store_price_returned: false`, and `get_home_depot_availability` and `get_home_depot_stock` answer an unbilled 502.
 

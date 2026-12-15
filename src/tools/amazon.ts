@@ -37,6 +37,10 @@ const countryField = z
   .optional()
   .describe(COUNTRY_DESCRIPTION);
 
+const minPrice = z.number().min(0).optional()
+  .describe("Keep rows priced >= this (marketplace currency). Filters the fetched page: same credit, fewer rows.");
+const maxPrice = z.number().min(0).optional()
+  .describe("Keep rows priced <= this (marketplace currency). Filters the fetched page.");
 const asinField = z
   .string()
   .length(10)
@@ -54,16 +58,18 @@ export function registerAmazonTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "search_amazon",
-    `Search Amazon products. No sort option (always relevance). No category/price filter. 1 credit/page.`,
+    `Search Amazon products. No sort option (always relevance). No category filter; min_price/max_price filter the returned page. 1 credit/page.`,
     {
       query: z.string().min(1).max(500)
         .describe("Product query."),
       country: countryField,
       page: z.number().int().min(1).optional()
         .describe("Page, 1-based."),
+      min_price: minPrice,
+      max_price: maxPrice,
     },
     // data.filters is ~60% of a search page: refinement links for filters
-    // this tool cannot apply (no category/price params). Dropped from MCP output.
+    // this tool cannot apply (no category params). Dropped from MCP output.
     call("/api/v1/amazon/search", { dropKeys: ["filters"] }),
   );
 
@@ -79,10 +85,14 @@ export function registerAmazonTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_amazon_offers",
-    `All sellers for an Amazon ASIN with prices and conditions. First page only, no pagination. 1 credit.`,
+    `All sellers for an Amazon ASIN with prices and conditions. First page only, no pagination. Optional seller and price filters on that list. 1 credit.`,
     {
       asin: asinField,
       country: countryField,
+      seller: z.string().min(1).max(100).optional()
+        .describe("'amazon' = sold by Amazon itself (not Amazon Resale); else an exact seller name or seller_id."),
+      min_price: minPrice,
+      max_price: maxPrice,
     },
     call("/api/v1/amazon/offers"),
   );

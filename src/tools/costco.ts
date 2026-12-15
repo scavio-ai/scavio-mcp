@@ -142,7 +142,7 @@ export function registerCostcoTools(server: McpServer, getClient: () => ScavioCl
       item_ids: z.array(itemId()).min(1).max(20).optional()
         .describe("Up to 20 ids. Pass item_id or item_ids."),
       warehouse_ids: z.array(warehouseId()).min(1).max(10)
-        .describe("Warehouses to price, max 10, e.g. ['1062','1107']. Online price always included."),
+        .describe("Warehouses to price, max 10, e.g. ['1062','1107']. Canadian Business Centres (595, 1740) price at their own shelf price. Online price always included."),
       country: naCountry(),
     },
     post("prices"),
