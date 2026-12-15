@@ -32,7 +32,7 @@ const warehouseId = () =>
 
 const itemId = () =>
   z.string().min(1).max(300)
-    .describe("Costco item number or product id, e.g. '100334960', or a costco.com product URL.");
+    .describe("Costco item number or product id, e.g. '100334960', or a costco.com / costco.ca product URL.");
 
 /** Filters shared by search, category and deals (us/ca). */
 const listingFilters = () => ({
@@ -136,7 +136,7 @@ export function registerCostcoTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_costco_prices",
-    `Compare Costco online vs in-warehouse price for up to 20 items at up to 10 warehouses: price, discount, final price, promotion start/end dates, per-order/per-member limits, price code. 1 credit per 5 lookups, 1 lookup per 2 locations incl. online (10 warehouses = 2 credits).`,
+    `Compare Costco online vs in-warehouse price for up to 20 items at up to 10 warehouses: price, discount, final price, promotion start/end dates, per-order/per-member limits, price code. Item numbers, product ids or product URLs: a product id or URL is priced per variant item number, each row carrying product_id. 1 credit per 5 lookups, 1 lookup per 2 locations incl. online (10 warehouses = 2 credits).`,
     {
       item_id: itemId().optional(),
       item_ids: z.array(itemId()).min(1).max(20).optional()

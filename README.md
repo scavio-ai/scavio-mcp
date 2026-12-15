@@ -466,10 +466,10 @@ single page.
 
 | Tool | Description |
 |------|-------------|
-| `search_walmart` | Search product listings with price and delivery filters |
+| `search_walmart` | Search product listings with price, delivery and sold-by-Walmart filters |
 | `get_walmart_product` | Get full product details by product ID |
 | `get_walmart_reviews` | Customer reviews with ratings, text, author, date and the rating breakdown |
-| `get_walmart_category` | Products within a category, same product shape as search |
+| `get_walmart_category` | Products within a category, same product shape as search; `sold_by_walmart` drops marketplace sellers |
 | `get_walmart_offers` | The buy-box offer for a product: price, seller, condition, buy-box flag |
 | `get_walmart_seller` | Marketplace seller storefront: name, rating, Pro Seller badge, business details |
 | `get_walmart_seller_products` | A seller's catalogue; `total_count` is the real size |

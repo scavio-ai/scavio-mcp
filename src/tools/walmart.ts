@@ -35,6 +35,9 @@ const deliveryZipField = z.string().min(5).max(7).optional()
 const storeIdField = z.string().min(1).optional()
   .describe("Walmart store id from get_walmart_stores (same domain). Must be passed with delivery_zip. The store used is echoed in data.location.");
 
+const soldByWalmartField = z.boolean().optional()
+  .describe("true: only items sold by Walmart itself, no marketplace sellers. walmart.com and walmart.ca only (com.mx 400s).");
+
 const sortByField = z.enum(["best_match", "price_low", "price_high", "best_seller", "rating_high", "new"]).optional()
   .describe("Sort order. Default 'best_match'.");
 
@@ -55,6 +58,7 @@ export function registerWalmartTools(server: McpServer, getClient: () => ScavioC
       fulfillment_speed: fulfillmentSpeedField,
       fulfillment_type: z.enum(["in_store"]).optional()
         .describe("'in_store' for pickup only. Omit for all."),
+      sold_by_walmart: soldByWalmartField,
       domain: domainField,
       delivery_zip: deliveryZipField,
       store_id: storeIdField,
@@ -148,6 +152,7 @@ export function registerWalmartTools(server: McpServer, getClient: () => ScavioC
       max_price: z.number().optional()
         .describe("Max price."),
       fulfillment_speed: fulfillmentSpeedField,
+      sold_by_walmart: soldByWalmartField,
       domain: domainField,
     },
     async (params) => {
