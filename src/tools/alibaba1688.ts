@@ -6,7 +6,7 @@ import { trimResponse } from "../lib/trim-response.js";
 
 // Shapes mirror backend/src/routes/1688.ts (1688.com, Alibaba's China domestic wholesale marketplace, where factories
 // sell in bulk in CNY). The route path stays /api/v1/1688/...; the platform key and the platform word in tool names are `alibaba1688`
-// because an identifier cannot start with a digit. 1 credit on every tool. Rules the backend enforces and zod here does
+// because an identifier cannot start with a digit. 1 credit on every tool, 2 for product with premium. Rules the backend enforces and zod here does
 // not: product and product_reviews take exactly one of offer_id or url. No zod `.default()`: the MCP SDK would post a
 // defaulted field on every call.
 
@@ -25,6 +25,9 @@ const offer = {
   url: z.string().min(20).max(600).optional()
     .describe("Or a 1688.com offer link (https://detail.1688.com/offer/<id>.html), instead of offer_id."),
 };
+
+const premium = z.boolean().optional()
+  .describe("true fetches the offer with higher reliability for 2 credits instead of 1. Off by default; use it to resend a request that failed with a 502.");
 
 export function registerAlibaba1688Tools(server: McpServer, getClient: () => ScavioClient) {
   const post = (endpoint: string) => async (params: Record<string, unknown>) => {
@@ -59,8 +62,8 @@ export function registerAlibaba1688Tools(server: McpServer, getClient: () => Sca
 
   server.tool(
     "get_alibaba1688_product",
-    `One offer of ${SITE} by offer id or link, in Chinese with prices in CNY: offer_id, url, title, category_id, currency, unit, price_visible, price_hidden_reason (private_price when the supplier shows prices to approved buyers only; every price is then null), price_type (quantity_breaks or per_sku), price_min, price_max, price_breaks [{min_quantity, max_quantity, price}] (the unit price per order-quantity band), moq, total_stock, sold {text, period, count}, rating {good_rate, goods_grade, tags [{name, count}], impressions [{name, count}]}, sku_dimensions [{name, values [{name, image}]}], sku_count, skus [{sku_id, spec [{name, value}], spec_text, price, discount_price (null where the offer prices by quantity breaks), stock, sold}], specs [{name, value}], pack {unit_weight_kg, per_sku [{sku_id, spec_values, weight_g, length_cm, width_cm, height_cm, volume_cm3}]}, shipping {ships_from, ships_from_division_code, delivery_promise, delivery_days, free_shipping, fee_rule}, services [{name, description}], promotions, images, video, supplier {company_name, type (factory or default), factory, service_score, repeat_rate_3m}. An offer id 1688.com does not have is a charged 404. Usually 2-10 s; allow a client timeout of at least 120 s. ${BILL}`,
-    offer,
+    `One offer of ${SITE} by offer id or link, in Chinese with prices in CNY: offer_id, url, title, category_id, currency, unit, price_visible, price_hidden_reason (private_price when the supplier shows prices to approved buyers only; every price is then null), price_type (quantity_breaks or per_sku), price_min, price_max, price_breaks [{min_quantity, max_quantity, price}] (the unit price per order-quantity band), moq, total_stock, sold {text, period, count}, rating {good_rate, goods_grade, tags [{name, count}], impressions [{name, count}]}, sku_dimensions [{name, values [{name, image}]}], sku_count, skus [{sku_id, spec [{name, value}], spec_text, price, discount_price (null where the offer prices by quantity breaks), stock, sold}], specs [{name, value}], pack {unit_weight_kg, per_sku [{sku_id, spec_values, weight_g, length_cm, width_cm, height_cm, volume_cm3}]}, shipping {ships_from, ships_from_division_code, delivery_promise, delivery_days, free_shipping, fee_rule}, services [{name, description}], promotions, images, video, supplier {company_name, type (factory or default), factory, service_score, repeat_rate_3m}. An offer id 1688.com does not have is a charged 404. Usually 2-10 s; allow a client timeout of at least 120 s. ${BILL} After a 502 the request can be resent with premium: true, which is more reliable and costs 2 credits.`,
+    { ...offer, premium },
     post("product"),
   );
 
