@@ -86,3 +86,13 @@ test("/manus serves the reviewed broad set with its own source, wording and inst
   assert.ok(manus.instructions && manus.instructions.length < 1000);
   assert.ok(!/ultra|captcha|proxy|block|scrape/i.test(manus.instructions!));
 });
+
+test("/mistral serves the reviewed broad set with its own source, wording and instructions", async () => {
+  const mistral = HOSTS.find((h) => h.id === "mistral")!;
+  const chatgpt = HOSTS.find((h) => h.id === "chatgpt")!;
+  assert.equal(mistral.clientSource, "scavio-mcp-mistral");
+  assert.deepEqual(await toolNames(mistral), await toolNames(chatgpt));
+  assert.equal(notAuthorizedFor("Mistral Vibe"), "The Scavio connection is no longer authorized. Reconnect Scavio in Mistral Vibe and try again.");
+  assert.ok(mistral.instructions && mistral.instructions.length < 1000);
+  assert.ok(!/ultra|captcha|proxy|block|scrape/i.test(mistral.instructions!));
+});

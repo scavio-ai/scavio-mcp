@@ -19,6 +19,8 @@ export const GEMINI_CLIENT_SOURCE = "scavio-mcp-gemini";
 export const PERPLEXITY_CLIENT_SOURCE = "scavio-mcp-perplexity";
 /** Calls made through the /manus endpoint (the Manus connector catalog). */
 export const MANUS_CLIENT_SOURCE = "scavio-mcp-manus";
+/** Calls made through the /mistral endpoint (the Mistral Vibe, formerly Le Chat, connector). */
+export const MISTRAL_CLIENT_SOURCE = "scavio-mcp-mistral";
 
 export class ScavioClient {
   private baseUrl: string;

@@ -10,10 +10,11 @@ import { claude } from "./claude.js";
 import { gemini } from "./gemini.js";
 import { perplexity } from "./perplexity.js";
 import { manus } from "./manus.js";
+import { mistral } from "./mistral.js";
 
 export type { HostProfile } from "./types.js";
 
-export const HOSTS: readonly HostProfile[] = [chatgpt, claude, gemini, perplexity, manus];
+export const HOSTS: readonly HostProfile[] = [chatgpt, claude, gemini, perplexity, manus, mistral];
 
 /** Paths a host id may not take: the default endpoint and the server's own routes. */
 const RESERVED = new Set(["mcp", "health", "authorize", "token", "register", "oauth", "callback"]);
