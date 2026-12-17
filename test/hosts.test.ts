@@ -66,3 +66,13 @@ test("/gemini serves the reviewed minimal set with its own source, wording and i
   assert.equal(HOSTS.find((h) => h.id === "claude")!.instructions, undefined);
   assert.equal(HOSTS.find((h) => h.id === "chatgpt")!.instructions, undefined);
 });
+
+test("/perplexity serves the reviewed broad set with its own source, wording and instructions", async () => {
+  const perplexity = HOSTS.find((h) => h.id === "perplexity")!;
+  const chatgpt = HOSTS.find((h) => h.id === "chatgpt")!;
+  assert.equal(perplexity.clientSource, "scavio-mcp-perplexity");
+  assert.deepEqual(await toolNames(perplexity), await toolNames(chatgpt));
+  assert.equal(notAuthorizedFor("Perplexity"), "The Scavio connection is no longer authorized. Reconnect Scavio in Perplexity and try again.");
+  assert.ok(perplexity.instructions && perplexity.instructions.length < 1000);
+  assert.ok(!/ultra|captcha|proxy|block|scrape/i.test(perplexity.instructions!));
+});

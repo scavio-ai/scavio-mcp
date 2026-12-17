@@ -31,3 +31,13 @@ test("non-loopback redirects never get the port exception", () => {
   assert.equal(redirectUriAllowed(CODEX, "http://evil.example/callback"), false);
   assert.equal(redirectUriAllowed(CODEX, "not a url"), false);
 });
+
+// Perplexity custom/marketplace connector callbacks (help center "Adding Custom Remote Connectors", read 2026-12-17).
+test("Perplexity callbacks pass exact match and nothing near them does", () => {
+  const PPLX = ["https://www.perplexity.ai/rest/connections/oauth_callback"];
+  const PPLX_ENT = ["https://enterprise.perplexity.ai/rest/connections/oauth_callback"];
+  assert.equal(redirectUriAllowed(PPLX, PPLX[0]), true);
+  assert.equal(redirectUriAllowed(PPLX_ENT, PPLX_ENT[0]), true);
+  assert.equal(redirectUriAllowed(PPLX, PPLX_ENT[0]), false);
+  assert.equal(redirectUriAllowed(PPLX, "https://www.perplexity.ai/rest/connections/oauth_callback/x"), false);
+});

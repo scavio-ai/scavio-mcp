@@ -15,6 +15,8 @@ export const CHATGPT_CLIENT_SOURCE = "scavio-mcp-chatgpt";
 export const CLAUDE_CLIENT_SOURCE = "scavio-mcp-claude";
 
 export const GEMINI_CLIENT_SOURCE = "scavio-mcp-gemini";
+/** Calls made through the /perplexity endpoint (the Perplexity Plugins marketplace connector). */
+export const PERPLEXITY_CLIENT_SOURCE = "scavio-mcp-perplexity";
 
 export class ScavioClient {
   private baseUrl: string;
