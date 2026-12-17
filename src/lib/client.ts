@@ -21,6 +21,8 @@ export const PERPLEXITY_CLIENT_SOURCE = "scavio-mcp-perplexity";
 export const MANUS_CLIENT_SOURCE = "scavio-mcp-manus";
 /** Calls made through the /mistral endpoint (the Mistral Vibe, formerly Le Chat, connector). */
 export const MISTRAL_CLIENT_SOURCE = "scavio-mcp-mistral";
+/** Calls made through the /openbot endpoint (the OpenBot Marketplace app). */
+export const OPENBOT_CLIENT_SOURCE = "scavio-mcp-openbot";
 
 export class ScavioClient {
   private baseUrl: string;

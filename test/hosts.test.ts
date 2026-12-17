@@ -96,3 +96,13 @@ test("/mistral serves the reviewed broad set with its own source, wording and in
   assert.ok(mistral.instructions && mistral.instructions.length < 1000);
   assert.ok(!/ultra|captcha|proxy|block|scrape/i.test(mistral.instructions!));
 });
+
+test("/openbot serves the reviewed broad set with its own source, wording and instructions", async () => {
+  const openbot = HOSTS.find((h) => h.id === "openbot")!;
+  const chatgpt = HOSTS.find((h) => h.id === "chatgpt")!;
+  assert.equal(openbot.clientSource, "scavio-mcp-openbot");
+  assert.deepEqual(await toolNames(openbot), await toolNames(chatgpt));
+  assert.equal(notAuthorizedFor("OpenBot"), "The Scavio connection is no longer authorized. Reconnect Scavio in OpenBot and try again.");
+  assert.ok(openbot.instructions && openbot.instructions.length < 1000);
+  assert.ok(!/ultra|captcha|proxy|block|scrape/i.test(openbot.instructions!));
+});

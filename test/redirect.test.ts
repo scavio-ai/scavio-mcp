@@ -41,3 +41,15 @@ test("Perplexity callbacks pass exact match and nothing near them does", () => {
   assert.equal(redirectUriAllowed(PPLX, PPLX_ENT[0]), false);
   assert.equal(redirectUriAllowed(PPLX, "https://www.perplexity.ai/rest/connections/oauth_callback/x"), false);
 });
+
+// OpenBot's client metadata document (https://openbot.run/oauth/mcp-client.json, read 2026-12-17)
+// registers http://127.0.0.1:28417/mcp-auth; on a busy port its listener moves to another one,
+// and a sign-in on the same computer tries /callback first (docs/architecture/integrations.md).
+test("OpenBot loopback callbacks pass on any port, other paths do not", () => {
+  const OPENBOT = ["http://127.0.0.1:28417/mcp-auth"];
+  assert.equal(redirectUriAllowed(OPENBOT, "http://127.0.0.1:28417/mcp-auth"), true);
+  assert.equal(redirectUriAllowed(OPENBOT, "http://127.0.0.1:28418/mcp-auth"), true);
+  assert.equal(redirectUriAllowed(OPENBOT, "http://127.0.0.1:28417/callback"), false);
+  assert.equal(redirectUriAllowed(["http://127.0.0.1:28417/callback"], "http://127.0.0.1:28417/callback"), true);
+  assert.equal(redirectUriAllowed(OPENBOT, "openbot://mcp-auth"), false);
+});
