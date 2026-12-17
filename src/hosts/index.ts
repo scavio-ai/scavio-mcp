@@ -13,10 +13,11 @@ import { manus } from "./manus.js";
 import { mistral } from "./mistral.js";
 import { openbot } from "./openbot.js";
 import { muse } from "./muse.js";
+import { grokbuild } from "./grokbuild.js";
 
 export type { HostProfile } from "./types.js";
 
-export const HOSTS: readonly HostProfile[] = [chatgpt, claude, gemini, perplexity, manus, mistral, openbot, muse];
+export const HOSTS: readonly HostProfile[] = [chatgpt, claude, gemini, perplexity, manus, mistral, openbot, muse, grokbuild];
 
 /** Paths a host id may not take: the default endpoint and the server's own routes. */
 const RESERVED = new Set(["mcp", "health", "authorize", "token", "register", "oauth", "callback"]);

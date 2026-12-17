@@ -6,8 +6,8 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { HOSTS, validateHosts, type HostProfile } from "../src/hosts/index.js";
 import { reviewedBroad, reviewedMinimal } from "../src/hosts/toolsets.js";
 import { ScavioClient } from "../src/lib/client.js";
-import { CLAUDE_TOOLS, CLAUDE_NOT_AUTHORIZED } from "../src/tools/claude-directory.js";
-import { CHATGPT_NOT_AUTHORIZED, notAuthorizedFor } from "../src/tools/chatgpt-app.js";
+import { CLAUDE_TOOLS, CLAUDE_NOT_AUTHORIZED, SEARCH_TOOLS } from "../src/tools/claude-directory.js";
+import { CHATGPT_NOT_AUTHORIZED, DESCRIPTIONS, notAuthorizedFor } from "../src/tools/chatgpt-app.js";
 import { SHOPPING_TOOLS } from "../src/tools/shopping-directory.js";
 
 async function toolNames(host: HostProfile): Promise<string[]> {
@@ -142,4 +142,24 @@ test("/muse text names no tool it does not serve, and no evasion, people or Meta
     assert.deepEqual(refs, [], `${t.name} references unserved tools`);
     assert.ok(!banned.test(text), `${t.name}: ${text.match(banned)?.[0]}`);
   }
+});
+
+test("/grokbuild serves the search set: the minimal tools plus search_google with the reviewed wording", async () => {
+  const grokbuild = HOSTS.find((h) => h.id === "grokbuild")!;
+  assert.equal(grokbuild.clientSource, "scavio-mcp-grokbuild");
+  const tools = await listTools(grokbuild);
+  assert.deepEqual(tools.map((t) => t.name).sort(), [...CLAUDE_TOOLS, "search_google"].sort());
+  assert.deepEqual([...SEARCH_TOOLS].sort(), [...CLAUDE_TOOLS, "search_google"].sort());
+  const search = tools.find((t) => t.name === "search_google")!;
+  assert.equal(search.description, DESCRIPTIONS.search_google);
+  for (const hidden of ["include_html", "location", "uule", "web_only", "resolve_goto"]) {
+    assert.ok(!(hidden in (search.inputSchema.properties ?? {})), `search_google exposes ${hidden}`);
+  }
+  const enrich = tools.find((t) => t.name === "company_enrich")!;
+  assert.ok(!("place_id" in (enrich.inputSchema.properties ?? {})), "company_enrich exposes place_id without Maps tools");
+  assert.ok(tools.length <= 40, "Cursor sent only the first 40 tools");
+
+  assert.equal(notAuthorizedFor("Grok Build"), "The Scavio connection is no longer authorized. Reconnect Scavio in Grok Build and try again.");
+  assert.ok(grokbuild.instructions && grokbuild.instructions.length < 1000);
+  assert.ok(!/ultra|captcha|proxy|block|scrape|twitter|\bx\.com/i.test(grokbuild.instructions!));
 });

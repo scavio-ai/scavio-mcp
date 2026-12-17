@@ -25,6 +25,8 @@ export const MISTRAL_CLIENT_SOURCE = "scavio-mcp-mistral";
 export const OPENBOT_CLIENT_SOURCE = "scavio-mcp-openbot";
 /** Calls made through the /muse endpoint (the Meta Muse Connector Platform directory). */
 export const MUSE_CLIENT_SOURCE = "scavio-mcp-muse";
+/** Calls made through the /grokbuild endpoint (the Grok Build, formerly Cursor, marketplace plugin; Grok Bot reads the same marketplace). */
+export const GROKBUILD_CLIENT_SOURCE = "scavio-mcp-grokbuild";
 
 export class ScavioClient {
   private baseUrl: string;

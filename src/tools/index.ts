@@ -324,7 +324,7 @@ import { registerSecTools } from "./sec.js";
 import { registerCompaniesHouseTools } from "./companieshouse.js";
 import { registerUsageTool } from "./usage.js";
 import { applyChatgptProfile, CHATGPT_BROAD_PLATFORMS, CHATGPT_PLATFORMS } from "./chatgpt-app.js";
-import { applyClaudeProfile, CLAUDE_PLATFORMS } from "./claude-directory.js";
+import { applyClaudeProfile, CLAUDE_PLATFORMS, SEARCH_PLATFORMS, SEARCH_TOOLS } from "./claude-directory.js";
 import { applyShoppingProfile, SHOPPING_CORE_PLATFORMS, SHOPPING_RETAIL_PLATFORMS } from "./shopping-directory.js";
 import type { RegisteredTool } from "@modelcontextprotocol/sdk/server/mcp.js";
 
@@ -1070,4 +1070,17 @@ export function registerShoppingDirectoryTools(server: McpServer, getClient: () 
   const annotatedRetail = annotating(server, retail);
   for (const key of SHOPPING_RETAIL_PLATFORMS) PLATFORMS[key](annotatedRetail, getClient);
   applyShoppingProfile(core, retail, app);
+}
+
+/**
+ * Register the reviewed search set (see SEARCH_TOOLS in claude-directory.ts):
+ * the /claude tools plus search_google. Ignores SCAVIO_PLATFORMS and
+ * per-connection overrides for the same reason as /chatgpt.
+ */
+export function registerSearchTools(server: McpServer, getClient: () => ScavioClient, app: string): void {
+  const captured = new Map<string, RegisteredTool>();
+  const annotated = annotating(server, captured);
+  for (const key of SEARCH_PLATFORMS) PLATFORMS[key](annotated, getClient);
+  registerUsageTool(annotated, getClient);
+  applyClaudeProfile(captured, app, SEARCH_TOOLS);
 }

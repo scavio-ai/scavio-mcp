@@ -53,3 +53,15 @@ test("OpenBot loopback callbacks pass on any port, other paths do not", () => {
   assert.equal(redirectUriAllowed(["http://127.0.0.1:28417/callback"], "http://127.0.0.1:28417/callback"), true);
   assert.equal(redirectUriAllowed(OPENBOT, "openbot://mcp-auth"), false);
 });
+
+// Grok Build's fixed callbacks (docs.grok.com/build/agents-window/mcp, read 2026-12-17): the
+// desktop app registers both by DCR and may send the provider either one.
+test("Grok Build callbacks pass exact match, nothing near them does", () => {
+  const GROK = ["https://www.cursor.com/agents/mcp/oauth/callback", "http://localhost:8787/callback"];
+  assert.equal(redirectUriAllowed(GROK, GROK[0]), true);
+  assert.equal(redirectUriAllowed(GROK, GROK[1]), true);
+  assert.equal(redirectUriAllowed(GROK, "http://localhost:51234/callback"), true);
+  assert.equal(redirectUriAllowed(GROK, "https://cursor.com/agents/mcp/oauth/callback"), false);
+  assert.equal(redirectUriAllowed(GROK, "https://www.cursor.com/agents/mcp/oauth/callback/x"), false);
+  assert.equal(redirectUriAllowed(GROK, "http://127.0.0.1:8787/callback"), false);
+});

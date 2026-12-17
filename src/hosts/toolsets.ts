@@ -7,12 +7,20 @@
  *    page reading, company lookup, plus the broad retail, video and property tools.
  *  - reviewedMinimal: the /claude set (passed Anthropic's policy scan 2026-11-30):
  *    page reading and company lookup only, no named-platform tools.
+ *  - reviewedSearch: reviewedMinimal plus search_google, with the /chatgpt
+ *    wording for it. For directories that list web-search tools but whose
+ *    agents cap the tool count (Grok Build), so the broad set would be cut.
  *
  * `app` is the app's display name, used in the reconnect message
  * ("Reconnect Scavio in <app> and try again").
  */
 import type { HostProfile } from "./types.js";
-import { registerChatgptAppTools, registerClaudeDirectoryTools, registerShoppingDirectoryTools } from "../tools/index.js";
+import {
+  registerChatgptAppTools,
+  registerClaudeDirectoryTools,
+  registerSearchTools,
+  registerShoppingDirectoryTools,
+} from "../tools/index.js";
 
 export type Register = HostProfile["register"];
 
@@ -30,3 +38,6 @@ export const reviewedMinimal = (app: string): Register => (server, getClient) =>
  */
 export const shopping = (app: string): Register => (server, getClient) =>
   registerShoppingDirectoryTools(server, getClient, app);
+
+export const reviewedSearch = (app: string): Register => (server, getClient) =>
+  registerSearchTools(server, getClient, app);

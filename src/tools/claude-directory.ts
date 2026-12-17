@@ -41,14 +41,30 @@ export const CLAUDE_TOOLS = [
 
 export const CLAUDE_NOT_AUTHORIZED = notAuthorizedFor("Claude");
 
+/** Registrars for the search set: the minimal ones plus Google (search_google only is kept). */
+export const SEARCH_PLATFORMS = ["extract", "company", "google"] as const;
+
+/**
+ * The minimal set plus search_google, with the description and inputs OpenAI
+ * reviewed for /chatgpt. For hosts whose directory lists web-search tools
+ * (Grok Build lists Firecrawl and Exa) but whose agents cap the tool count, so
+ * the broad set would be cut. Not served at /claude: Anthropic refused
+ * search_google there (see above).
+ */
+export const SEARCH_TOOLS = ["search_google", ...CLAUDE_TOOLS] as const satisfies readonly CoreTool[];
+
 /** company_enrich without place_id: the Maps tools that produce one are not served here. */
 const COMPANY_ENRICH_DESCRIPTION =
   "Find a company's published contact details from its website: emails, phone numbers, social profiles and the contact page, plus the owner or founder's name and title when a page on the site names them, with the page that names them. Takes 10 to 45 seconds.";
 
-export function applyClaudeProfile(registered: Map<string, RegisteredTool>, app = "Claude"): void {
+export function applyClaudeProfile(
+  registered: Map<string, RegisteredTool>,
+  app = "Claude",
+  keep: readonly CoreTool[] = CLAUDE_TOOLS,
+): void {
   applyFixedProfile(registered, new Map(), {
     name: app,
-    keep: CLAUDE_TOOLS,
+    keep,
     notAuthorized: notAuthorizedFor(app),
     dropUnlisted: true,
   });
