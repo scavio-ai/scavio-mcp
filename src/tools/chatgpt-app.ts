@@ -210,7 +210,10 @@ const STRIPPED_KEYS = new Set([
 ]);
 
 export const CHATGPT_OUT_OF_CREDITS = "This Scavio account has no credits left, so the request was not run.";
-export const CHATGPT_NOT_AUTHORIZED = "The Scavio connection is no longer authorized. Reconnect Scavio in ChatGPT and try again.";
+/** The reconnect message a host profile shows when its stored key stops working. */
+export const notAuthorizedFor = (app: string) =>
+  `The Scavio connection is no longer authorized. Reconnect Scavio in ${app} and try again.`;
+export const CHATGPT_NOT_AUTHORIZED = notAuthorizedFor("ChatGPT");
 
 type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
 type ToolResult = { content?: { type: string; text?: string }[]; isError?: boolean; [k: string]: unknown };
@@ -312,8 +315,9 @@ function applyShared(name: string, tool: RegisteredTool, notAuthorized: string):
 export function applyChatgptProfile(
   registered: Map<string, RegisteredTool>,
   broad: Map<string, RegisteredTool> = new Map(),
+  app = "ChatGPT",
 ): void {
-  applyFixedProfile(registered, broad, { name: "ChatGPT", keep: CHATGPT_TOOLS, notAuthorized: CHATGPT_NOT_AUTHORIZED });
+  applyFixedProfile(registered, broad, { name: app, keep: CHATGPT_TOOLS, notAuthorized: notAuthorizedFor(app) });
 }
 
 export type CoreTool = (typeof CHATGPT_TOOLS)[number];

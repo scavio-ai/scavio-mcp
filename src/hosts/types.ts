@@ -1,0 +1,19 @@
+import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { ScavioClient } from "../lib/client.js";
+
+/**
+ * One AI app's directory endpoint, served at POST /<id> with its own OAuth
+ * protected-resource metadata at /.well-known/oauth-protected-resource/<id>.
+ *
+ * Every host gets a fixed, reviewed tool set: a directory approves exactly what
+ * its reviewers saw, so the endpoint ignores SCAVIO_PLATFORMS and per-connection
+ * platform overrides. Change a live host's tools only as a new listing version.
+ */
+export interface HostProfile {
+  /** URL path segment, lowercase letters and digits only. Never rename a live one: the listing is bound to it. */
+  id: string;
+  /** Sent as X-Client-Source, so calls from this app are counted apart in api_call_logs. */
+  clientSource: string;
+  /** Registers the host's tool set. */
+  register(server: McpServer, getClient: () => ScavioClient): void;
+}

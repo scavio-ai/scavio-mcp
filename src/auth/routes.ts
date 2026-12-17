@@ -9,6 +9,7 @@ import {
   verifySignedToken,
 } from "./provider.js";
 import { redirectUriAllowed } from "./redirect.js";
+import { HOSTS } from "../hosts/index.js";
 
 export const authApp = new Hono();
 
@@ -26,7 +27,7 @@ const buildOAuthMetadata = () => ({
   client_id_metadata_document_supported: true,
 });
 
-const buildResourceMetadata = (path: "mcp" | "chatgpt" | "claude" = "mcp") => ({
+const buildResourceMetadata = (path = "mcp") => ({
   resource: `${env.ISSUER_URL}/${path}`,
   authorization_servers: [env.ISSUER_URL],
   resource_name: "Scavio MCP Server",
@@ -45,19 +46,15 @@ authApp.get(
   (c) => c.json(buildResourceMetadata())
 );
 
-// The /chatgpt endpoint is a second resource on the same authorization server.
-authApp.get(
-  "/.well-known/oauth-protected-resource/chatgpt",
-  cors({ origin: "*" }),
-  (c) => c.json(buildResourceMetadata("chatgpt"))
-);
-
-// The /claude endpoint (Claude directory plugin), same authorization server.
-authApp.get(
-  "/.well-known/oauth-protected-resource/claude",
-  cors({ origin: "*" }),
-  (c) => c.json(buildResourceMetadata("claude"))
-);
+// Each AI-app directory endpoint (/chatgpt, /claude, ...) is its own resource
+// on the same authorization server.
+for (const { id } of HOSTS) {
+  authApp.get(
+    `/.well-known/oauth-protected-resource/${id}`,
+    cors({ origin: "*" }),
+    (c) => c.json(buildResourceMetadata(id))
+  );
+}
 
 // --- Dynamic Client Registration (RFC 7591) ---
 

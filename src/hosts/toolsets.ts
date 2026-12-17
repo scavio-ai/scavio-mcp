@@ -1,0 +1,23 @@
+/**
+ * The reviewed tool sets a host can serve. Pick one for a new host instead of
+ * building a new set, so its listing goes in front of reviewers with tools and
+ * wording another directory already approved.
+ *
+ *  - reviewedBroad: the /chatgpt set (approved by OpenAI 2026-12-02): Google,
+ *    page reading, company lookup, plus the broad retail, video and property tools.
+ *  - reviewedMinimal: the /claude set (passed Anthropic's policy scan 2026-11-30):
+ *    page reading and company lookup only, no named-platform tools.
+ *
+ * `app` is the app's display name, used in the reconnect message
+ * ("Reconnect Scavio in <app> and try again").
+ */
+import type { HostProfile } from "./types.js";
+import { registerChatgptAppTools, registerClaudeDirectoryTools } from "../tools/index.js";
+
+export type Register = HostProfile["register"];
+
+export const reviewedBroad = (app: string): Register => (server, getClient) =>
+  registerChatgptAppTools(server, getClient, app);
+
+export const reviewedMinimal = (app: string): Register => (server, getClient) =>
+  registerClaudeDirectoryTools(server, getClient, app);

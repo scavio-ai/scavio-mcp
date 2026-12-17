@@ -1032,7 +1032,7 @@ export function registerAllTools(
  * SCAVIO_PLATFORMS and per-connection overrides: the directory listing is
  * reviewed against one tool set, so the endpoint always serves exactly that.
  */
-export function registerChatgptAppTools(server: McpServer, getClient: () => ScavioClient): void {
+export function registerChatgptAppTools(server: McpServer, getClient: () => ScavioClient, app = "ChatGPT"): void {
   const captured = new Map<string, RegisteredTool>();
   const annotated = annotating(server, captured);
   for (const key of CHATGPT_PLATFORMS) PLATFORMS[key](annotated, getClient);
@@ -1040,7 +1040,7 @@ export function registerChatgptAppTools(server: McpServer, getClient: () => Scav
   const broad = new Map<string, RegisteredTool>();
   const annotatedBroad = annotating(server, broad);
   for (const key of CHATGPT_BROAD_PLATFORMS) PLATFORMS[key](annotatedBroad, getClient);
-  applyChatgptProfile(captured, broad);
+  applyChatgptProfile(captured, broad, app);
 }
 
 /**
@@ -1048,10 +1048,10 @@ export function registerChatgptAppTools(server: McpServer, getClient: () => Scav
  * endpoint of the Claude directory plugin. Ignores SCAVIO_PLATFORMS and
  * per-connection overrides for the same reason as /chatgpt.
  */
-export function registerClaudeDirectoryTools(server: McpServer, getClient: () => ScavioClient): void {
+export function registerClaudeDirectoryTools(server: McpServer, getClient: () => ScavioClient, app = "Claude"): void {
   const captured = new Map<string, RegisteredTool>();
   const annotated = annotating(server, captured);
   for (const key of CLAUDE_PLATFORMS) PLATFORMS[key](annotated, getClient);
   registerUsageTool(annotated, getClient);
-  applyClaudeProfile(captured);
+  applyClaudeProfile(captured, app);
 }

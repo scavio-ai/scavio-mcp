@@ -1,0 +1,58 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { HOSTS, validateHosts, type HostProfile } from "../src/hosts/index.js";
+import { reviewedBroad, reviewedMinimal } from "../src/hosts/toolsets.js";
+import { ScavioClient } from "../src/lib/client.js";
+import { CLAUDE_TOOLS, CLAUDE_NOT_AUTHORIZED } from "../src/tools/claude-directory.js";
+import { CHATGPT_NOT_AUTHORIZED, notAuthorizedFor } from "../src/tools/chatgpt-app.js";
+
+async function toolNames(host: HostProfile): Promise<string[]> {
+  const server = new McpServer({ name: "test", version: "0" });
+  const client = new ScavioClient("sk_test_hosts", host.clientSource);
+  host.register(server, () => client);
+  const [a, b] = InMemoryTransport.createLinkedPair();
+  await server.connect(a);
+  const mcp = new Client({ name: "test", version: "0" });
+  await mcp.connect(b);
+  const { tools } = await mcp.listTools();
+  await mcp.close();
+  return tools.map((t) => t.name).sort();
+}
+
+test("the two live listings keep their paths and client sources", () => {
+  const byId = Object.fromEntries(HOSTS.map((h) => [h.id, h.clientSource]));
+  assert.equal(byId.chatgpt, "scavio-mcp-chatgpt");
+  assert.equal(byId.claude, "scavio-mcp-claude");
+});
+
+test("reconnect wording is unchanged for the live listings", () => {
+  assert.equal(CHATGPT_NOT_AUTHORIZED, "The Scavio connection is no longer authorized. Reconnect Scavio in ChatGPT and try again.");
+  assert.equal(CLAUDE_NOT_AUTHORIZED, "The Scavio connection is no longer authorized. Reconnect Scavio in Claude and try again.");
+  assert.equal(notAuthorizedFor("Gemini"), "The Scavio connection is no longer authorized. Reconnect Scavio in Gemini and try again.");
+});
+
+test("/claude serves exactly the reviewed minimal set", async () => {
+  const claude = HOSTS.find((h) => h.id === "claude")!;
+  assert.deepEqual(await toolNames(claude), [...CLAUDE_TOOLS].sort());
+});
+
+test("a new host is one object: reviewed sets register the same tools under another app name", async () => {
+  const minimal: HostProfile = { id: "testapp", clientSource: "scavio-mcp-testapp", register: reviewedMinimal("TestApp") };
+  assert.deepEqual(await toolNames(minimal), [...CLAUDE_TOOLS].sort());
+
+  const broad: HostProfile = { id: "testapp", clientSource: "scavio-mcp-testapp", register: reviewedBroad("TestApp") };
+  const chatgpt = HOSTS.find((h) => h.id === "chatgpt")!;
+  assert.deepEqual(await toolNames(broad), await toolNames(chatgpt));
+});
+
+test("host ids are validated", () => {
+  const ok = { clientSource: "scavio-mcp-x", register: reviewedMinimal("X") };
+  assert.throws(() => validateHosts([{ ...ok, id: "Gemini" }]), /lowercase/);
+  assert.throws(() => validateHosts([{ ...ok, id: "mcp" }]), /reserved/);
+  assert.throws(() => validateHosts([{ ...ok, id: "a" }, { ...ok, id: "a" }]), /duplicate/);
+  assert.throws(() => validateHosts([{ ...ok, id: "a", clientSource: "other" }]), /scavio-mcp-/);
+  assert.doesNotThrow(() => validateHosts([{ ...ok, id: "gemini" }]));
+});

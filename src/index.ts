@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { env } from "./lib/env.js";
-import { ScavioClient, CHATGPT_CLIENT_SOURCE, CLAUDE_CLIENT_SOURCE } from "./lib/client.js";
+import { ScavioClient } from "./lib/client.js";
 import { SERVER_VERSION } from "./lib/version.js";
-import { registerAllTools, registerChatgptAppTools, registerClaudeDirectoryTools, PLATFORM_KEYS, DEFAULT_PLATFORMS } from "./tools/index.js";
+import { registerAllTools, PLATFORM_KEYS, DEFAULT_PLATFORMS } from "./tools/index.js";
+import { HOSTS, type HostProfile } from "./hosts/index.js";
 
 const SERVER_NAME = "scavio-mcp";
 
@@ -76,8 +77,8 @@ async function startHttp() {
     env.OPENAI_APPS_CHALLENGE ? c.text(env.OPENAI_APPS_CHALLENGE) : c.text("Not Found", 404),
   );
 
-  type Profile = "default" | "chatgpt" | "claude";
-  const handleMcp = async (c: Context, profile: Profile) => {
+  // host = null is the default /mcp endpoint; otherwise an AI-app directory endpoint (src/hosts/).
+  const handleMcp = async (c: Context, host: HostProfile | null) => {
     // Dual auth: OAuth bearer (the issued token is the user's API key) or a raw API key.
     const apiKey =
       c.req.header("x-api-key") ??
@@ -86,7 +87,7 @@ async function startHttp() {
 
     if (!apiKey) {
       // Return 401 with OAuth discovery for OAuth-capable clients
-      const resourceMetadataUrl = `${env.ISSUER_URL}/.well-known/oauth-protected-resource/${profile === "default" ? "mcp" : profile}`;
+      const resourceMetadataUrl = `${env.ISSUER_URL}/.well-known/oauth-protected-resource/${host?.id ?? "mcp"}`;
       c.header(
         "WWW-Authenticate",
         `Bearer resource_metadata="${resourceMetadataUrl}"`
@@ -95,15 +96,10 @@ async function startHttp() {
     }
 
     const server = new McpServer({ name: SERVER_NAME, version: SERVER_VERSION });
-    const client =
-      profile === "chatgpt" ? new ScavioClient(apiKey, CHATGPT_CLIENT_SOURCE)
-      : profile === "claude" ? new ScavioClient(apiKey, CLAUDE_CLIENT_SOURCE)
-      : new ScavioClient(apiKey);
-    if (profile === "chatgpt") {
+    const client = host ? new ScavioClient(apiKey, host.clientSource) : new ScavioClient(apiKey);
+    if (host) {
       // Fixed, reviewed tool set; per-connection platform overrides do not apply.
-      registerChatgptAppTools(server, () => client);
-    } else if (profile === "claude") {
-      registerClaudeDirectoryTools(server, () => client);
+      host.register(server, () => client);
     } else {
       // A hosted remote has no per-user env var, so the allowlist is selectable
       // per connection. Falls back to SCAVIO_PLATFORMS, then to the default set.
@@ -117,11 +113,9 @@ async function startHttp() {
     return transport.handleRequest(c.req.raw);
   };
 
-  app.post("/mcp", (c) => handleMcp(c, "default"));
-  // The endpoint submitted to the ChatGPT / Codex plugin directory.
-  app.post("/chatgpt", (c) => handleMcp(c, "chatgpt"));
-  // The endpoint the Claude directory plugin connects to (see tools/claude-directory.ts).
-  app.post("/claude", (c) => handleMcp(c, "claude"));
+  app.post("/mcp", (c) => handleMcp(c, null));
+  // One endpoint per AI-app directory listing (/chatgpt, /claude, ...): src/hosts/.
+  for (const host of HOSTS) app.post(`/${host.id}`, (c) => handleMcp(c, host));
 
   serve({ fetch: app.fetch, port: env.PORT }, (info) => {
     console.error(`${SERVER_NAME} v${SERVER_VERSION} started (http) on port ${info.port}`);

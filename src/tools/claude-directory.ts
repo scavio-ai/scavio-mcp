@@ -20,7 +20,7 @@
  */
 import type { RegisteredTool } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { applyFixedProfile, type CoreTool } from "./chatgpt-app.js";
+import { applyFixedProfile, notAuthorizedFor, type CoreTool } from "./chatgpt-app.js";
 
 /** The platform registrars the profile draws from (keys of PLATFORMS in index.ts). */
 export const CLAUDE_PLATFORMS = ["extract", "company"] as const;
@@ -39,18 +39,17 @@ export const CLAUDE_TOOLS = [
   "get_usage",
 ] as const satisfies readonly CoreTool[];
 
-export const CLAUDE_NOT_AUTHORIZED =
-  "The Scavio connection is no longer authorized. Reconnect Scavio in Claude and try again.";
+export const CLAUDE_NOT_AUTHORIZED = notAuthorizedFor("Claude");
 
 /** company_enrich without place_id: the Maps tools that produce one are not served here. */
 const COMPANY_ENRICH_DESCRIPTION =
   "Find a company's published contact details from its website: emails, phone numbers, social profiles and the contact page, plus the owner or founder's name and title when a page on the site names them, with the page that names them. Takes 10 to 45 seconds.";
 
-export function applyClaudeProfile(registered: Map<string, RegisteredTool>): void {
+export function applyClaudeProfile(registered: Map<string, RegisteredTool>, app = "Claude"): void {
   applyFixedProfile(registered, new Map(), {
-    name: "Claude",
+    name: app,
     keep: CLAUDE_TOOLS,
-    notAuthorized: CLAUDE_NOT_AUTHORIZED,
+    notAuthorized: notAuthorizedFor(app),
     dropUnlisted: true,
   });
   const enrich = registered.get("company_enrich");
