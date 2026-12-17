@@ -12,7 +12,7 @@
  * ("Reconnect Scavio in <app> and try again").
  */
 import type { HostProfile } from "./types.js";
-import { registerChatgptAppTools, registerClaudeDirectoryTools } from "../tools/index.js";
+import { registerChatgptAppTools, registerClaudeDirectoryTools, registerShoppingDirectoryTools } from "../tools/index.js";
 
 export type Register = HostProfile["register"];
 
@@ -21,3 +21,12 @@ export const reviewedBroad = (app: string): Register => (server, getClient) =>
 
 export const reviewedMinimal = (app: string): Register => (server, getClient) =>
   registerClaudeDirectoryTools(server, getClient, app);
+
+/**
+ * Read-only shopping set (first used by /muse, 2026-12-17): search, product,
+ * prices, store stock and stores at Amazon, Walmart, Target, Costco, Home Depot,
+ * Lowe's, Best Buy, plus Google Shopping. For directories that reject page
+ * readers ("the app already has a browser") and any people or social data.
+ */
+export const shopping = (app: string): Register => (server, getClient) =>
+  registerShoppingDirectoryTools(server, getClient, app);

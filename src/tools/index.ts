@@ -325,6 +325,7 @@ import { registerCompaniesHouseTools } from "./companieshouse.js";
 import { registerUsageTool } from "./usage.js";
 import { applyChatgptProfile, CHATGPT_BROAD_PLATFORMS, CHATGPT_PLATFORMS } from "./chatgpt-app.js";
 import { applyClaudeProfile, CLAUDE_PLATFORMS } from "./claude-directory.js";
+import { applyShoppingProfile, SHOPPING_CORE_PLATFORMS, SHOPPING_RETAIL_PLATFORMS } from "./shopping-directory.js";
 import type { RegisteredTool } from "@modelcontextprotocol/sdk/server/mcp.js";
 
 type RegisterFn = (server: McpServer, getClient: () => ScavioClient) => void;
@@ -1054,4 +1055,19 @@ export function registerClaudeDirectoryTools(server: McpServer, getClient: () =>
   for (const key of CLAUDE_PLATFORMS) PLATFORMS[key](annotated, getClient);
   registerUsageTool(annotated, getClient);
   applyClaudeProfile(captured, app);
+}
+
+/**
+ * Register the fixed read-only shopping set (see shopping-directory.ts), first
+ * served at /muse. Ignores SCAVIO_PLATFORMS and per-connection overrides.
+ */
+export function registerShoppingDirectoryTools(server: McpServer, getClient: () => ScavioClient, app: string): void {
+  const core = new Map<string, RegisteredTool>();
+  const annotated = annotating(server, core);
+  for (const key of SHOPPING_CORE_PLATFORMS) PLATFORMS[key](annotated, getClient);
+  registerUsageTool(annotated, getClient);
+  const retail = new Map<string, RegisteredTool>();
+  const annotatedRetail = annotating(server, retail);
+  for (const key of SHOPPING_RETAIL_PLATFORMS) PLATFORMS[key](annotatedRetail, getClient);
+  applyShoppingProfile(core, retail, app);
 }

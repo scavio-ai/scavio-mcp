@@ -8,6 +8,7 @@ import { reviewedBroad, reviewedMinimal } from "../src/hosts/toolsets.js";
 import { ScavioClient } from "../src/lib/client.js";
 import { CLAUDE_TOOLS, CLAUDE_NOT_AUTHORIZED } from "../src/tools/claude-directory.js";
 import { CHATGPT_NOT_AUTHORIZED, notAuthorizedFor } from "../src/tools/chatgpt-app.js";
+import { SHOPPING_TOOLS } from "../src/tools/shopping-directory.js";
 
 async function toolNames(host: HostProfile): Promise<string[]> {
   const server = new McpServer({ name: "test", version: "0" });
@@ -105,4 +106,40 @@ test("/openbot serves the reviewed broad set with its own source, wording and in
   assert.equal(notAuthorizedFor("OpenBot"), "The Scavio connection is no longer authorized. Reconnect Scavio in OpenBot and try again.");
   assert.ok(openbot.instructions && openbot.instructions.length < 1000);
   assert.ok(!/ultra|captcha|proxy|block|scrape/i.test(openbot.instructions!));
+});
+
+async function listTools(host: HostProfile) {
+  const server = new McpServer({ name: "test", version: "0" });
+  const client = new ScavioClient("sk_test_hosts", host.clientSource);
+  host.register(server, () => client);
+  const [a, b] = InMemoryTransport.createLinkedPair();
+  await server.connect(a);
+  const mcp = new Client({ name: "test", version: "0" });
+  await mcp.connect(b);
+  const { tools } = await mcp.listTools();
+  await mcp.close();
+  return tools;
+}
+
+test("/muse serves exactly the read-only shopping set with its own source and instructions", async () => {
+  const muse = HOSTS.find((h) => h.id === "muse")!;
+  assert.equal(muse.clientSource, "scavio-mcp-muse");
+  const tools = await listTools(muse);
+  assert.deepEqual(tools.map((t) => t.name).sort(), [...SHOPPING_TOOLS].sort());
+  for (const t of tools) assert.equal(t.annotations?.readOnlyHint, true, `${t.name} must be read-only`);
+  assert.equal(notAuthorizedFor("Muse"), "The Scavio connection is no longer authorized. Reconnect Scavio in Muse and try again.");
+  assert.ok(muse.instructions && muse.instructions.length < 1000);
+  assert.ok(!/ultra|captcha|proxy|block|scrape/i.test(muse.instructions!));
+});
+
+test("/muse text names no tool it does not serve, and no evasion, people or Meta-platform words", async () => {
+  const tools = await listTools(HOSTS.find((h) => h.id === "muse")!);
+  const served = new Set(tools.map((t) => t.name));
+  const banned = /\bultra\b|captcha|prox(y|ies)|bypass|unblock|stealth|scrap(e|er|ing)|instagram|facebook|threads|messenger|linkedin|tiktok|follower/i;
+  for (const t of tools) {
+    const text = JSON.stringify({ d: t.description, s: t.inputSchema });
+    const refs = (text.match(/\b(?:get|search)_[a-z_]+|\bgoogle_[a-z_]+/g) ?? []).filter((r) => !served.has(r) && !(r in ((t.inputSchema as { properties?: object }).properties ?? {})));
+    assert.deepEqual(refs, [], `${t.name} references unserved tools`);
+    assert.ok(!banned.test(text), `${t.name}: ${text.match(banned)?.[0]}`);
+  }
 });

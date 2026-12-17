@@ -298,7 +298,7 @@ function wrap(name: string, tool: RegisteredTool, notAuthorized: string) {
 }
 
 /** Keep a shared tool with its own description and inputs, pricing clauses removed. */
-function applyShared(name: string, tool: RegisteredTool, notAuthorized: string): void {
+export function applyShared(name: string, tool: RegisteredTool, notAuthorized: string): void {
   const shape = { ...((tool.inputSchema as z.ZodObject | undefined)?.shape ?? {}) } as Record<string, z.ZodType>;
   for (const [param, schema] of Object.entries(shape)) {
     if (schema.description) shape[param] = schema.describe(scrubPricing(schema.description));

@@ -23,6 +23,8 @@ export const MANUS_CLIENT_SOURCE = "scavio-mcp-manus";
 export const MISTRAL_CLIENT_SOURCE = "scavio-mcp-mistral";
 /** Calls made through the /openbot endpoint (the OpenBot Marketplace app). */
 export const OPENBOT_CLIENT_SOURCE = "scavio-mcp-openbot";
+/** Calls made through the /muse endpoint (the Meta Muse Connector Platform directory). */
+export const MUSE_CLIENT_SOURCE = "scavio-mcp-muse";
 
 export class ScavioClient {
   private baseUrl: string;
