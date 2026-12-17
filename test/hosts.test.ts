@@ -56,3 +56,13 @@ test("host ids are validated", () => {
   assert.throws(() => validateHosts([{ ...ok, id: "a", clientSource: "other" }]), /scavio-mcp-/);
   assert.doesNotThrow(() => validateHosts([{ ...ok, id: "gemini" }]));
 });
+
+test("/gemini serves the reviewed minimal set with its own source, wording and instructions", async () => {
+  const gemini = HOSTS.find((h) => h.id === "gemini")!;
+  assert.equal(gemini.clientSource, "scavio-mcp-gemini");
+  assert.deepEqual(await toolNames(gemini), [...CLAUDE_TOOLS].sort());
+  assert.ok(gemini.instructions && gemini.instructions.length < 1000);
+  assert.ok(!/ultra|captcha|proxy|block/i.test(gemini.instructions!));
+  assert.equal(HOSTS.find((h) => h.id === "claude")!.instructions, undefined);
+  assert.equal(HOSTS.find((h) => h.id === "chatgpt")!.instructions, undefined);
+});

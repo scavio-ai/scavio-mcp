@@ -14,6 +14,8 @@ export const CHATGPT_CLIENT_SOURCE = "scavio-mcp-chatgpt";
 /** Calls made through the /claude endpoint (the Claude directory plugin). */
 export const CLAUDE_CLIENT_SOURCE = "scavio-mcp-claude";
 
+export const GEMINI_CLIENT_SOURCE = "scavio-mcp-gemini";
+
 export class ScavioClient {
   private baseUrl: string;
   private apiKey: string;

@@ -95,7 +95,9 @@ async function startHttp() {
       return c.json({ error: "Unauthorized" }, 401);
     }
 
-    const server = new McpServer({ name: SERVER_NAME, version: SERVER_VERSION });
+    const server = host?.instructions
+      ? new McpServer({ name: SERVER_NAME, version: SERVER_VERSION }, { instructions: host.instructions })
+      : new McpServer({ name: SERVER_NAME, version: SERVER_VERSION });
     const client = host ? new ScavioClient(apiKey, host.clientSource) : new ScavioClient(apiKey);
     if (host) {
       // Fixed, reviewed tool set; per-connection platform overrides do not apply.

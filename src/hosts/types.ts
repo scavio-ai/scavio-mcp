@@ -16,4 +16,9 @@ export interface HostProfile {
   clientSource: string;
   /** Registers the host's tool set. */
   register(server: McpServer, getClient: () => ScavioClient): void;
+  /**
+   * MCP server instructions returned by initialize (the host adds them to the model's
+   * system prompt). Optional; a host without them sends none, as before 2026-12-17.
+   */
+  instructions?: string;
 }
