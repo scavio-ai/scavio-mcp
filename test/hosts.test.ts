@@ -76,3 +76,13 @@ test("/perplexity serves the reviewed broad set with its own source, wording and
   assert.ok(perplexity.instructions && perplexity.instructions.length < 1000);
   assert.ok(!/ultra|captcha|proxy|block|scrape/i.test(perplexity.instructions!));
 });
+
+test("/manus serves the reviewed broad set with its own source, wording and instructions", async () => {
+  const manus = HOSTS.find((h) => h.id === "manus")!;
+  const chatgpt = HOSTS.find((h) => h.id === "chatgpt")!;
+  assert.equal(manus.clientSource, "scavio-mcp-manus");
+  assert.deepEqual(await toolNames(manus), await toolNames(chatgpt));
+  assert.equal(notAuthorizedFor("Manus"), "The Scavio connection is no longer authorized. Reconnect Scavio in Manus and try again.");
+  assert.ok(manus.instructions && manus.instructions.length < 1000);
+  assert.ok(!/ultra|captcha|proxy|block|scrape/i.test(manus.instructions!));
+});
