@@ -8,6 +8,7 @@ import {
   clientStore,
   verifySignedToken,
 } from "./provider.js";
+import { redirectUriAllowed } from "./redirect.js";
 
 export const authApp = new Hono();
 
@@ -122,8 +123,8 @@ authApp.all("/authorize", async (c) => {
     }
   }
 
-  // Validate redirect_uri against registered URIs
-  if (!client.redirect_uris.some(u => u.toString() === resolvedRedirect)) {
+  // Validate redirect_uri against registered URIs (loopback: any port, RFC 8252 7.3)
+  if (!redirectUriAllowed(client.redirect_uris, resolvedRedirect)) {
     return c.json({ error: "invalid_request", error_description: "Unregistered redirect_uri" }, 400);
   }
 

@@ -976,6 +976,7 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
     "toolslist": "node scripts/toolslist.mjs",
     "trim-check": "node scripts/trim-check.mjs",
     "prepublishOnly": "npm run build"
