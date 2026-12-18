@@ -69,6 +69,10 @@ test("tools added to /chatgpt name only tools ChatGPT has, and say nothing about
     for (const [ref] of words.matchAll(/\b(?:get|search|find|resolve)_[a-z0-9_]+\b/g)) assert.ok(names.has(ref), `${tool.name} names ${ref}`);
     assert.ok(!/credit|billed|charged|scrap|upstream/i.test(words), tool.name);
     assert.equal(tool.annotations?.readOnlyHint, true);
+    for (const [param, schema] of Object.entries(tool.inputSchema.properties ?? {})) {
+      const { description = "" } = schema as { description?: string };
+      assert.ok(description && !/e\.g\. (?:Pass|$)/.test(description), `${tool.name}.${param}: "${description}"`);
+    }
   }
 });
 
