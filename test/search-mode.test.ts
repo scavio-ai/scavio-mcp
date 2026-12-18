@@ -1,0 +1,98 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { ScavioClient } from "../src/lib/client.js";
+import { callTool, type RequestContext } from "../src/lib/tool-registry.js";
+import { loadCatalog, SEARCH_MODE_DIRECT, searchModeToolSet, searchScope } from "../src/tools/catalog.js";
+import { platformToolSet } from "../src/tools/shared.js";
+
+const ctx = (platforms?: ReadonlySet<string>): RequestContext => ({ client: new ScavioClient("sk_search", "scavio-mcp-search"), source: "scavio-mcp-search", platforms });
+const text = (r: { content: unknown }) => (r.content as { text: string }[])[0].text;
+const run = async (name: string, args: unknown, c = ctx()) => callTool(await searchModeToolSet(), name, args, c, {});
+
+async function withFetch(body: unknown, work: (urls: string[]) => Promise<void>) {
+  const original = globalThis.fetch;
+  const urls: string[] = [];
+  globalThis.fetch = (async (url: unknown) => {
+    urls.push(String(url));
+    return Response.json(body);
+  }) as typeof fetch;
+  try {
+    await work(urls);
+  } finally {
+    globalThis.fetch = original;
+  }
+}
+
+// Requests modelled on the endpoints customers called in the week to 2026-12-18;
+// `query` was written by a model that saw only the request and search_tools' description.
+test("the right tool is in the top 5 for at least 95% of realistic searches", async () => {
+  const cases = JSON.parse(readFileSync(new URL("./fixtures/tool-search.json", import.meta.url), "utf8")) as { query: string; tools: string[] }[];
+  const { search, byName } = await loadCatalog();
+  for (const c of cases) for (const t of c.tools) assert.ok(byName.has(t), `${t} does not exist`);
+  const missed = cases.filter((c) => !search.search(c.query, 5).hits.some((h) => c.tools.includes(h.name)));
+  const rate = 1 - missed.length / cases.length;
+  assert.ok(cases.length >= 100);
+  assert.ok(rate >= 0.95, `${(rate * 100).toFixed(1)}%, missed: ${missed.map((m) => m.query).join(" | ")}`);
+});
+
+test("every platform is found by its own name", async () => {
+  const { search, byName } = await loadCatalog();
+  const platforms = new Set([...byName.values()].map((e) => e.platform));
+  const lost = [...platforms].filter((p) => !search.search(`${p} search`, 5).hits.some((h) => byName.get(h.name)!.platform === p));
+  assert.deepEqual(lost, []);
+});
+
+test("search mode lists about a dozen tools and stays small", async () => {
+  const { tools } = await searchModeToolSet();
+  assert.deepEqual(tools.map((t) => t.name), ["search_tools", "get_tool_details", "call_tool", ...SEARCH_MODE_DIRECT]);
+  assert.ok(JSON.stringify(tools).length < 20_000, `${JSON.stringify(tools).length} bytes`);
+  for (const t of tools) assert.ok(t.title && t.annotations, t.name);
+});
+
+test("every tool that is not read-only is refused by call_tool", async () => {
+  const { byName } = await loadCatalog();
+  const writes = [...byName.values()].filter((e) => !e.readOnly).map((e) => e.name);
+  assert.equal(writes.length, 6);
+  await withFetch({}, async (urls) => {
+    for (const name of writes) assert.equal((await run("call_tool", { name, arguments: {} })).isError, true, name);
+    assert.deepEqual(urls, []);
+  });
+});
+
+test("call_tool runs a tool, accepts arguments sent as text, and explains wrong inputs", async () => {
+  await withFetch({ data: { ok: 1 } }, async (urls) => {
+    assert.match(text(await run("call_tool", { name: "search_costco", arguments: { query: "tv" } })), /ok/);
+    assert.match(text(await run("call_tool", { name: "search_costco", arguments: '{"query":"tv"}' })), /ok/);
+    assert.equal(urls.length, 2);
+    const wrong = await run("call_tool", { name: "search_costco", arguments: { q: "tv" } });
+    assert.equal(wrong.isError, true);
+    assert.match(text(wrong), /Input schema of search_costco: \{.*"query"/s);
+    assert.match(text(await run("call_tool", { name: "costco_search" })), /Closest: .*search_costco/);
+    assert.equal(urls.length, 2);
+  });
+});
+
+test("a tool called by its own name still runs although it is not listed", async () => {
+  await withFetch({ data: { ok: 1 } }, async () => {
+    assert.match(text(await run("search_zillow", { location: "Austin, TX" })), /ok|Input validation/);
+    assert.match(text(await run("search_costco", { query: "tv" })), /ok/);
+    assert.match(text(await run("not_a_tool", {})), /not found/);
+  });
+  // The normal endpoint keeps refusing what the connection did not load.
+  assert.match(text(await callTool(await platformToolSet("google"), "search_costco", { query: "tv" }, ctx(), {})), /not found/);
+});
+
+test("platforms= limits what search mode finds and runs", async () => {
+  const scope = searchScope("costco,kroger");
+  const found = JSON.parse(text(await run("search_tools", { query: "grocery search", limit: 20 }, ctx(scope))));
+  assert.deepEqual([...new Set(found.tools.map((t: { platform: string }) => t.platform))].sort(), ["costco", "kroger"]);
+  assert.equal((await run("call_tool", { name: "search_walmart", arguments: { query: "x" } }, ctx(scope))).isError, true);
+  assert.equal(searchScope(" "), undefined);
+});
+
+test("details return the schema of each tool asked for", async () => {
+  const d = JSON.parse(text(await run("get_tool_details", { names: ["search_costco", "nope"] })));
+  assert.equal(d.tools[0].input_schema.type, "object");
+  assert.deepEqual(d.not_found, ["nope"]);
+});

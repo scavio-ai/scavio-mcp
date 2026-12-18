@@ -9,6 +9,8 @@ export const USER_AGENT = `scavio-mcp/${SERVER_VERSION}`;
  * over HTTP. The API logs this header per call, so the two are told apart.
  */
 export const CLIENT_SOURCE = env.TRANSPORT === "http" ? "scavio-mcp-remote" : "scavio-mcp";
+/** Calls made through /mcp?mode=search, counted apart to decide whether it becomes the default. */
+export const SEARCH_MODE_CLIENT_SOURCE = "scavio-mcp-search";
 /** Calls made through the /chatgpt endpoint (the ChatGPT / Codex plugin). */
 export const CHATGPT_CLIENT_SOURCE = "scavio-mcp-chatgpt";
 /** Calls made through the /claude endpoint (the Claude directory plugin). */

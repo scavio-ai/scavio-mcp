@@ -14,5 +14,10 @@ services:
     # the life of that instance). Remove this line to fall back to public DNS.
     extra_hosts:
       - "api.scavio.dev:172.31.24.96"
-    # Shares the host with the worker, tools and admin.
-    mem_limit: 512m
+    # Shares the host with the worker, tools and admin. Tool sets are built once
+    # and shared (src/lib/tool-registry.ts): ~230 MB of heap, ~600 MB after the
+    # first platforms=all connection. At 512m with a set per request it crashed
+    # ~135 times (12-07..12-18).
+    mem_limit: 1536m
+    environment:
+      NODE_OPTIONS: --max-old-space-size=1024

@@ -815,7 +815,7 @@ export function resolvePlatforms(raw: string | undefined | null): string[] {
 }
 
 /** Words in tool names whose display form is not plain title case. */
-const TITLE_WORDS: Record<string, string> = {
+export const TITLE_WORDS: Record<string, string> = {
   tiktok: "TikTok",
   youtube: "YouTube",
   linkedin: "LinkedIn",
@@ -1044,6 +1044,16 @@ export function registerAllTools(
   for (const key of platforms) PLATFORMS[key](annotated, getClient);
   registerUsageTool(annotated, getClient);
   return platforms;
+}
+
+/** Register one platform's tools, so the HTTP server can build each platform once and combine them. */
+export function registerPlatform(server: McpServer, getClient: () => ScavioClient, key: string): void {
+  PLATFORMS[key](annotating(server), getClient);
+}
+
+/** Register get_usage, which every tool set carries. */
+export function registerUsage(server: McpServer, getClient: () => ScavioClient): void {
+  registerUsageTool(annotating(server), getClient);
 }
 
 /**

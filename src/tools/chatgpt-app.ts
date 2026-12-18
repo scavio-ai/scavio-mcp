@@ -26,6 +26,7 @@ import type { RegisteredTool } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { McpError, ErrorCode } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import { INVALID_KEY_MESSAGE, OUT_OF_CREDITS_PREFIX } from "../lib/tool-error.js";
+import { currentRequest } from "../lib/tool-registry.js";
 
 /** The platform registrars the hand-written core draws from (keys of PLATFORMS in index.ts). */
 export const CHATGPT_PLATFORMS = ["extract", "company", "google"] as const;
@@ -290,7 +291,8 @@ function wrap(name: string, tool: RegisteredTool, notAuthorized: string) {
       return reshapeResult(name, await original(...args));
     } catch (err) {
       if (err instanceof McpError && err.message.includes(INVALID_KEY_MESSAGE)) {
-        throw new McpError(ErrorCode.InternalError, notAuthorized);
+        // A set is shared by several apps, so the app to name comes from the request.
+        throw new McpError(ErrorCode.InternalError, currentRequest()?.notAuthorized ?? notAuthorized);
       }
       throw err;
     }
