@@ -13,6 +13,8 @@ import { ApiError } from "./errors.js";
 export const SLOT_WAIT_MS = 20_000;
 /** First retry when no call of ours ends sooner: the slot may be held by the customer's own scripts. */
 const FIRST_RETRY_MS = 1_000;
+/** Longest pause before looking again, so a slot freed elsewhere is never slept through. */
+const MAX_RETRY_MS = 2_000;
 
 interface Account {
   /** Calls inside withSlot, waiting or running. */
@@ -52,18 +54,23 @@ export async function withSlot<T>(apiKey: string, run: () => Promise<T>, waitMs 
   account.calls++;
   const deadline = Date.now() + waitMs;
   try {
-    for (let retry = FIRST_RETRY_MS; ; retry *= 2) {
-      while (account.running >= account.cap && Date.now() < deadline) await slotFreed(account, deadline - Date.now());
+    for (let retry = FIRST_RETRY_MS; ; retry = Math.min(retry * 2, MAX_RETRY_MS)) {
+      while (account.running >= account.cap && Date.now() < deadline) {
+        await slotFreed(account, Math.min(MAX_RETRY_MS, deadline - Date.now()));
+      }
       account.running++;
+      let refused = false;
       try {
         return await run();
       } catch (err) {
         const cap = refusedAtCap(err);
         if (cap === undefined || Date.now() >= deadline) throw err;
         account.cap = cap;
+        refused = true;
       } finally {
         account.running--;
-        account.waiting.shift()?.();
+        // A refused call held no slot, so it frees none: waking another would only get that one refused too.
+        if (!refused) account.waiting.shift()?.();
       }
       await slotFreed(account, Math.max(0, Math.min(retry, deadline - Date.now())));
     }

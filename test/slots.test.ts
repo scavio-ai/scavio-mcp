@@ -62,3 +62,22 @@ test("other errors are never retried: the job limit, no credits, upstream failur
     assert.equal(calls, 1);
   }
 });
+
+test("slots held by the customer's own scripts are retried without hammering the API, and taken once free", async () => {
+  const seen = { refused: 0, done: 0 };
+  let held = true;
+  setTimeout(() => (held = false), 2500);
+  const call = async () => {
+    await sleep(10);
+    if (held) {
+      seen.refused++;
+      throw new ApiError(429, "Concurrency limit exceeded", undefined, undefined, { concurrency: 5 });
+    }
+    return ++seen.done;
+  };
+  const started = Date.now();
+  await Promise.all(Array.from({ length: 10 }, () => withSlot("scripts", call)));
+  assert.equal(seen.done, 10);
+  assert.ok(seen.refused <= 30, `${seen.refused} refused`);
+  assert.ok(Date.now() - started < 6000);
+});
