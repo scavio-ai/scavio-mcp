@@ -7,7 +7,7 @@ import { registerAllTools, PLATFORM_KEYS, DEFAULT_PLATFORMS } from "./tools/inde
 import { HOSTS, type HostProfile } from "./hosts/index.js";
 import { createRequestServer, type RequestContext, type ToolSet } from "./lib/tool-registry.js";
 import { hostToolSet, platformToolSet } from "./tools/shared.js";
-import { SEARCH_MODE_INSTRUCTIONS, loadCatalog, searchModeToolSet, searchScope } from "./tools/catalog.js";
+import { SEARCH_MODE_INSTRUCTIONS, loadCatalog, searchModeToolSet, searchScope, usesSearchMode } from "./tools/catalog.js";
 import { notAuthorizedFor } from "./tools/chatgpt-app.js";
 
 const SERVER_NAME = "scavio-mcp";
@@ -95,7 +95,7 @@ async function startHttp() {
     // A hosted remote has no per-user env var, so /mcp takes its options per connection.
     const platforms = c.req.header("x-scavio-platforms") ?? c.req.query("platforms");
     const mode = c.req.header("x-scavio-mode") ?? c.req.query("mode");
-    if (mode?.trim().toLowerCase() === "search") {
+    if (usesSearchMode(mode, platforms ?? env.SCAVIO_PLATFORMS)) {
       const client = new ScavioClient(apiKey, SEARCH_MODE_CLIENT_SOURCE);
       return [await searchModeToolSet(), { client, source: SEARCH_MODE_CLIENT_SOURCE, platforms: searchScope(platforms) }, SEARCH_MODE_INSTRUCTIONS];
     }

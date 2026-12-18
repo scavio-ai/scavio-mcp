@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { ScavioClient } from "../src/lib/client.js";
 import { callTool, type RequestContext } from "../src/lib/tool-registry.js";
-import { loadCatalog, SEARCH_MODE_DIRECT, searchModeToolSet, searchScope } from "../src/tools/catalog.js";
+import { loadCatalog, SEARCH_MODE_DIRECT, searchModeToolSet, searchScope, usesSearchMode } from "../src/tools/catalog.js";
 import { platformToolSet } from "../src/tools/shared.js";
 
 const ctx = (platforms?: ReadonlySet<string>): RequestContext => ({ client: new ScavioClient("sk_search", "scavio-mcp-search"), source: "scavio-mcp-search", platforms });
@@ -45,7 +45,7 @@ test("every platform is found by its own name", async () => {
 
 test("search mode lists about a dozen tools and stays small", async () => {
   const { tools } = await searchModeToolSet();
-  assert.deepEqual(tools.map((t) => t.name), ["search_tools", "get_tool_details", "call_tool", ...SEARCH_MODE_DIRECT]);
+  assert.deepEqual(tools.map((t) => t.name), ["search_tools", "list_tools", "get_tool_details", "call_tool", ...SEARCH_MODE_DIRECT]);
   assert.ok(JSON.stringify(tools).length < 20_000, `${JSON.stringify(tools).length} bytes`);
   for (const t of tools) assert.ok(t.title && t.annotations, t.name);
 });
@@ -95,4 +95,37 @@ test("details return the schema of each tool asked for", async () => {
   const d = JSON.parse(text(await run("get_tool_details", { names: ["search_costco", "nope"] })));
   assert.equal(d.tools[0].input_schema.type, "object");
   assert.deepEqual(d.not_found, ["nope"]);
+});
+
+test("list_tools names every tool of a site, or all of them, and every name can be called", async () => {
+  const { byName } = await loadCatalog();
+  const one = text(await run("list_tools", { site: "YouTube" }));
+  assert.match(one, /^youtube: .*\bget_youtube_streams\b/);
+  assert.ok(one.length < 1500, `${one.length}`);
+  assert.deepEqual(text(await run("list_tools", { site: "twitter and Home Depot" })).split("\n").map((l) => l.split(":")[0]).sort(), ["homedepot", "x"]);
+
+  const all = text(await run("list_tools", {}));
+  const names = all.split("\n").flatMap((l) => l.slice(l.indexOf(": ") + 2).split(" "));
+  assert.equal(names.length, byName.size - 3);
+  for (const n of names) assert.ok(byName.has(n), n);
+  assert.ok(all.length < 70_000, `${all.length}`);
+
+  const unknown = await run("list_tools", { site: "hackernews" });
+  assert.equal(unknown.isError, true);
+  assert.match(text(unknown), /Sites: extract, /);
+  assert.equal(text(await run("list_tools", {}, ctx(searchScope("costco")))).split("\n").length, 1);
+});
+
+test("search mode is the default, and naming platforms still lists their tools", () => {
+  assert.equal(usesSearchMode(undefined, undefined), true);
+  assert.equal(usesSearchMode("", " "), true);
+  assert.equal(usesSearchMode(undefined, "default"), false);
+  assert.equal(usesSearchMode(undefined, "costco"), false);
+  assert.equal(usesSearchMode("search", "costco"), true);
+});
+
+test("search results spell out short lists of allowed values", async () => {
+  const found = JSON.parse(text(await run("search_tools", { query: "walmart product search" })));
+  const tool = found.tools.find((t: { name: string }) => t.name === "search_walmart");
+  assert.match(tool.inputs, /^query\*, .*sort_by\(best_match\|price_low\|price_high/);
 });
