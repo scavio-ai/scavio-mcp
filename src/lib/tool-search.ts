@@ -45,6 +45,7 @@ const TOPICS: readonly { words: string; platforms: string; strong?: boolean }[] 
   // Strong: the subject decides the site even when another brand is named ("salaries at Amazon", "ads Nike runs").
   { words: "ad ads advertiser advertisers advertising advert adverts", platforms: "metaads googleads", strong: true },
   { words: "salary salaries payroll", platforms: "glassdoor", strong: true },
+  { words: "traffic visits visitors pageviews", platforms: "similarweb", strong: true },
   { words: "comparison compare cheapest", platforms: "google" },
   { words: "home homes house houses apartment apartments condo realty mls property properties", platforms: "zillow realtor redfin trulia" },
   { words: "rent rental rentals renting", platforms: "zillow apartmentlist rentcom hotpads" },
