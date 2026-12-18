@@ -88,14 +88,14 @@ test("a shared handler run outside a request throws instead of using someone's k
 });
 
 test("hosts on the same set share one built copy, and each names its own app on a dead key", async () => {
-  const chatgpt = await hostToolSet(HOSTS.find((h) => h.id === "chatgpt")!);
+  const perplexity = await hostToolSet(HOSTS.find((h) => h.id === "perplexity")!);
   const manus = await hostToolSet(HOSTS.find((h) => h.id === "manus")!);
-  assert.equal(chatgpt, manus);
+  assert.equal(perplexity, manus);
   await withFetch(
     async () => Response.json({ error: "Invalid API key" }, { status: 401 }),
     async () => {
-      for (const app of ["ChatGPT", "Manus"]) {
-        const r = await callTool(chatgpt, "search_google", { query: "x" }, ctx("sk_dead", { notAuthorized: `Reconnect Scavio in ${app}` }), {});
+      for (const app of ["Perplexity", "Manus"]) {
+        const r = await callTool(manus, "search_google", { query: "x" }, ctx("sk_dead", { notAuthorized: `Reconnect Scavio in ${app}` }), {});
         assert.equal(r.isError, true);
         assert.match(text(r), new RegExp(`Reconnect Scavio in ${app}`));
       }

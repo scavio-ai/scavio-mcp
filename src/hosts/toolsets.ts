@@ -3,8 +3,10 @@
  * building a new set, so its listing goes in front of reviewers with tools and
  * wording another directory already approved.
  *
- *  - reviewedBroad: the /chatgpt set (approved by OpenAI 2026-12-02): Google,
+ *  - reviewedBroad: the set OpenAI approved for /chatgpt on 2026-12-02: Google,
  *    page reading, company lookup, plus the broad retail, video and property tools.
+ *  - chatgptPlugin: reviewedBroad with the changes made to /chatgpt since
+ *    (CHATGPT_ADDED and CHATGPT_REMOVED in chatgpt-app.ts). Only for /chatgpt.
  *  - reviewedMinimal: the /claude set (passed Anthropic's policy scan 2026-11-30):
  *    page reading and company lookup only, no named-platform tools.
  *  - reviewedSearch: reviewedMinimal plus search_google, with the /chatgpt
@@ -17,6 +19,7 @@
 import type { HostProfile } from "./types.js";
 import {
   registerChatgptAppTools,
+  registerChatgptPluginTools,
   registerClaudeDirectoryTools,
   registerSearchTools,
   registerShoppingDirectoryTools,
@@ -33,6 +36,9 @@ const forApp = (
 
 export const reviewedBroad = (app: string): Register =>
   forApp("broad", app, registerChatgptAppTools);
+
+export const chatgptPlugin = (app: string): Register =>
+  forApp("chatgpt", app, registerChatgptPluginTools);
 
 export const reviewedMinimal = (app: string): Register =>
   forApp("minimal", app, registerClaudeDirectoryTools);

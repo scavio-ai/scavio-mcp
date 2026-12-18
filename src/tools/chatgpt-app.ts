@@ -99,6 +99,14 @@ const BROAD_EXCLUDED = new Set([
   "get_youtube_metadata",
 ]);
 
+/** A tool's own text and inputs for an app listing, in place of the shared ones. */
+interface Definition {
+  description: string;
+  /** Inputs not offered, e.g. ids that only a tool outside the set returns. */
+  hide?: string[];
+  params?: Record<string, z.ZodType>;
+}
+
 const COSTCO_ITEM_ID = z.string().min(1).max(300).describe("Costco item number or product id, e.g. '100334960', or a costco.com product URL.");
 
 /**
@@ -107,7 +115,7 @@ const COSTCO_ITEM_ID = z.string().min(1).max(300).describe("Costco item number o
  * categories; seen 2026-12-18) and kept these live, so serving anything else only
  * leaves a finding open. /mcp has the current versions.
  */
-const APPROVED_BROAD: Record<string, { description: string; hide?: string[]; params?: Record<string, z.ZodType> }> = {
+const APPROVED_BROAD: Record<string, Definition> = {
   get_costco_product: {
     description:
       "Get full Costco product detail for up to 20 items: description, features, specs, variants, member-only flag, purchase limits, delivery fee, promotions with dates. Online price only; use get_costco_prices for warehouse prices. With include_online_stock, each item adds online_stock: live ship-to-home status (in_stock, low_stock, out_of_stock, back_order, presell, ship_restricted, or no_record) and estimated_delivery_date for a ZIP - the only way to read online stock, and it works for items search does not return. online_stock is distribution-center stock: a limited drop can read in_stock while its page is closed. With include_storefront_status, each item adds storefront_status: status open (page loads), waiting_room (Costco's Queue-it queue), event_ended, page_unavailable (Costco error page) or unknown - alert on restocks only when online_stock is in_stock and storefront_status is open. buyable is a catalog flag, not stock.",
@@ -126,6 +134,24 @@ const APPROVED_BROAD: Record<string, { description: string; hide?: string[]; par
       url: z.string().min(1).max(400).optional()
         .describe("A category listing URL (/pl/<name>/<id>) on kroger.com, qfc.com or fredmeyer.com, e.g. 'https://www.fredmeyer.com/pl/headphones-earbuds-headsets/2900300001'. The URL's host sets the banner."),
     },
+  },
+};
+
+/**
+ * Tools added to /chatgpt alone after the 1.2 review (owner, 2026-12-18), picked by
+ * customer demand and success rate. The other directories keep the reviewed broad
+ * set. Each has its own text, so it names only tools and inputs ChatGPT has.
+ */
+export const CHATGPT_ADDED_PLATFORMS = [] as const;
+
+export const CHATGPT_ADDED: Record<string, Definition> = {
+  get_home_depot_stores: {
+    description:
+      "Find Home Depot stores near a place. US: near a ZIP, city or address, with store number, address, coordinates, distance, phones, hours and services. Canada (country 'ca'): near a postal code or city, or latitude + longitude, with 7 dated days of hours. Use the store number as store_id in get_home_depot_availability.",
+  },
+  get_home_depot_availability: {
+    description:
+      "Check one Home Depot item at a store. US: price, promotions and pickup stock at store_id, and/or delivery options, dates and charges to a zip (pass either or both). Canada (country 'ca'): store_id is required; returns the store's price, units in the store, aisle, bay and online units; zip is not accepted.",
   },
 };
 
@@ -148,6 +174,15 @@ export const CHATGPT_TOOLS = [
   "cancel_batch",
   "get_usage",
 ] as const;
+
+/** Core tools taken out of /chatgpt alone (owner, 2026-12-18); the other directories keep them. */
+export const CHATGPT_REMOVED: ReadonlySet<string> = new Set(["company_enrich"]);
+
+/** Core texts that name a removed tool, as served at /chatgpt. */
+const CHATGPT_TEXT: Partial<Record<CoreTool, string>> = {
+  google_maps_search:
+    "Search Google Maps for businesses and places, with rating, review count, address, phone, website, hours and a place_id. Put the area in the query, for example 'coffee shops in Austin TX'. Pass a place_id to google_maps_place for full details, or google_maps_reviews for reviews.",
+};
 
 export const DESCRIPTIONS: Record<(typeof CHATGPT_TOOLS)[number], string> = {
   search_google:
@@ -348,8 +383,18 @@ export function applyChatgptProfile(
   registered: Map<string, RegisteredTool>,
   broad: Map<string, RegisteredTool> = new Map(),
   app = "ChatGPT",
+  plugin = false,
 ): void {
-  applyFixedProfile(registered, broad, { name: app, keep: CHATGPT_TOOLS, notAuthorized: notAuthorizedFor(app) });
+  const notAuthorized = notAuthorizedFor(app);
+  if (!plugin) return applyFixedProfile(registered, broad, { name: app, keep: CHATGPT_TOOLS, notAuthorized });
+  applyFixedProfile(registered, broad, {
+    name: app,
+    keep: CHATGPT_TOOLS.filter((n) => !CHATGPT_REMOVED.has(n)),
+    drop: CHATGPT_REMOVED,
+    text: CHATGPT_TEXT,
+    added: CHATGPT_ADDED,
+    notAuthorized,
+  });
 }
 
 export type CoreTool = (typeof CHATGPT_TOOLS)[number];
@@ -362,24 +407,26 @@ export type CoreTool = (typeof CHATGPT_TOOLS)[number];
 export function applyFixedProfile(
   registered: Map<string, RegisteredTool>,
   broad: Map<string, RegisteredTool>,
-  opts: { name: string; keep: readonly CoreTool[]; notAuthorized: string; dropUnlisted?: boolean },
+  opts: { name: string; keep: readonly CoreTool[]; notAuthorized: string; dropUnlisted?: boolean; drop?: ReadonlySet<string>;
+    text?: Partial<Record<CoreTool, string>>; added?: Record<string, Definition> },
 ): void {
   for (const [name, tool] of broad) {
-    if (BROAD_EXCLUDED.has(name) || registered.has(name)) tool.remove();
+    const added = opts.added?.[name];
+    if (!added && (BROAD_EXCLUDED.has(name) || registered.has(name))) tool.remove();
     else {
       applyShared(name, tool, opts.notAuthorized);
-      const approved = APPROVED_BROAD[name];
-      if (!approved) continue;
-      const shape = { ...(tool.inputSchema as unknown as z.ZodObject).shape, ...approved.params } as Record<string, z.ZodType>;
-      for (const hidden of approved.hide ?? []) delete shape[hidden];
+      const own = added ?? APPROVED_BROAD[name];
+      if (!own) continue;
+      const shape = { ...(tool.inputSchema as unknown as z.ZodObject).shape, ...own.params } as Record<string, z.ZodType>;
+      for (const hidden of own.hide ?? []) delete shape[hidden];
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      tool.update({ description: approved.description, paramsSchema: shape as any });
+      tool.update({ description: own.description, paramsSchema: shape as any });
     }
   }
   const keep = new Set<string>(opts.keep);
   for (const [name, tool] of registered) {
     if (!keep.has(name)) {
-      if (opts.dropUnlisted || CORE_EXCLUDED.has(name)) tool.remove();
+      if (opts.dropUnlisted || CORE_EXCLUDED.has(name) || opts.drop?.has(name)) tool.remove();
       else applyShared(name, tool, opts.notAuthorized);
       continue;
     }
@@ -389,8 +436,8 @@ export function applyFixedProfile(
     Object.assign(shape, PARAM_OVERRIDES[key] ?? {});
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    tool.update({ description: DESCRIPTIONS[key], paramsSchema: shape as any, callback: wrap(name, tool, opts.notAuthorized) as any });
+    tool.update({ description: opts.text?.[key] ?? DESCRIPTIONS[key], paramsSchema: shape as any, callback: wrap(name, tool, opts.notAuthorized) as any });
   }
-  const missing = opts.keep.filter((n) => !registered.has(n));
+  const missing = [...opts.keep.filter((n) => !registered.has(n)), ...Object.keys(opts.added ?? {}).filter((n) => !broad.has(n))];
   if (missing.length) throw new Error(`[scavio-mcp] ${opts.name} profile: tools not registered: ${missing.join(", ")}`);
 }

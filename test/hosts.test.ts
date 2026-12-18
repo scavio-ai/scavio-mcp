@@ -4,10 +4,11 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { HOSTS, validateHosts, type HostProfile } from "../src/hosts/index.js";
-import { reviewedBroad, reviewedMinimal } from "../src/hosts/toolsets.js";
+import { chatgptPlugin, reviewedBroad, reviewedMinimal } from "../src/hosts/toolsets.js";
+import { hostToolSet } from "../src/tools/shared.js";
 import { ScavioClient } from "../src/lib/client.js";
 import { CLAUDE_TOOLS, CLAUDE_NOT_AUTHORIZED, SEARCH_TOOLS } from "../src/tools/claude-directory.js";
-import { CHATGPT_NOT_AUTHORIZED, DESCRIPTIONS, notAuthorizedFor } from "../src/tools/chatgpt-app.js";
+import { CHATGPT_ADDED, CHATGPT_NOT_AUTHORIZED, CHATGPT_REMOVED, DESCRIPTIONS, notAuthorizedFor } from "../src/tools/chatgpt-app.js";
 import { SHOPPING_TOOLS } from "../src/tools/shopping-directory.js";
 
 async function toolNames(host: HostProfile): Promise<string[]> {
@@ -44,9 +45,31 @@ test("a new host is one object: reviewed sets register the same tools under anot
   const minimal: HostProfile = { id: "testapp", clientSource: "scavio-mcp-testapp", register: reviewedMinimal("TestApp") };
   assert.deepEqual(await toolNames(minimal), [...CLAUDE_TOOLS].sort());
 
-  const broad: HostProfile = { id: "testapp", clientSource: "scavio-mcp-testapp", register: reviewedBroad("TestApp") };
-  const chatgpt = HOSTS.find((h) => h.id === "chatgpt")!;
-  assert.deepEqual(await toolNames(broad), await toolNames(chatgpt));
+  const broad: HostProfile = { id: "testapp", clientSource: "scavio-mcp-testapp", register: chatgptPlugin("TestApp") };
+  assert.deepEqual(await toolNames(broad), await toolNames(HOSTS.find((h) => h.id === "chatgpt")!));
+});
+
+/** The reviewed broad set, as served to every directory but /chatgpt. */
+const BROAD: HostProfile = { id: "broad", clientSource: "scavio-mcp-broad", register: reviewedBroad("Broad") };
+
+test("/chatgpt serves the reviewed broad set plus CHATGPT_ADDED, minus CHATGPT_REMOVED, and the others keep the broad set", async () => {
+  const chatgpt = await hostToolSet(HOSTS.find((h) => h.id === "chatgpt")!);
+  const broad = await toolNames(BROAD);
+  const added = Object.keys(CHATGPT_ADDED);
+  assert.ok(added.every((n) => !broad.includes(n)) && [...CHATGPT_REMOVED].every((n) => broad.includes(n)));
+  assert.deepEqual(chatgpt.tools.map((t) => t.name).sort(), [...broad.filter((n) => !CHATGPT_REMOVED.has(n)), ...added].sort());
+  assert.ok(![...CHATGPT_REMOVED].some((n) => JSON.stringify(chatgpt.tools).includes(n)), "a text names a removed tool");
+});
+
+test("tools added to /chatgpt name only tools ChatGPT has, and say nothing about pricing", async () => {
+  const { tools } = await hostToolSet(HOSTS.find((h) => h.id === "chatgpt")!);
+  const names = new Set(tools.map((t) => t.name));
+  for (const tool of tools.filter((t) => t.name in CHATGPT_ADDED)) {
+    const words = JSON.stringify([tool.description, tool.inputSchema]);
+    for (const [ref] of words.matchAll(/\b(?:get|search|find|resolve)_[a-z0-9_]+\b/g)) assert.ok(names.has(ref), `${tool.name} names ${ref}`);
+    assert.ok(!/credit|billed|charged|scrap|upstream/i.test(words), tool.name);
+    assert.equal(tool.annotations?.readOnlyHint, true);
+  }
 });
 
 test("host ids are validated", () => {
@@ -70,9 +93,8 @@ test("/gemini serves the reviewed minimal set with its own source, wording and i
 
 test("/perplexity serves the reviewed broad set with its own source, wording and instructions", async () => {
   const perplexity = HOSTS.find((h) => h.id === "perplexity")!;
-  const chatgpt = HOSTS.find((h) => h.id === "chatgpt")!;
   assert.equal(perplexity.clientSource, "scavio-mcp-perplexity");
-  assert.deepEqual(await toolNames(perplexity), await toolNames(chatgpt));
+  assert.deepEqual(await toolNames(perplexity), await toolNames(BROAD));
   assert.equal(notAuthorizedFor("Perplexity"), "The Scavio connection is no longer authorized. Reconnect Scavio in Perplexity and try again.");
   assert.ok(perplexity.instructions && perplexity.instructions.length < 1000);
   assert.ok(!/ultra|captcha|proxy|block|scrape/i.test(perplexity.instructions!));
@@ -80,9 +102,8 @@ test("/perplexity serves the reviewed broad set with its own source, wording and
 
 test("/manus serves the reviewed broad set with its own source, wording and instructions", async () => {
   const manus = HOSTS.find((h) => h.id === "manus")!;
-  const chatgpt = HOSTS.find((h) => h.id === "chatgpt")!;
   assert.equal(manus.clientSource, "scavio-mcp-manus");
-  assert.deepEqual(await toolNames(manus), await toolNames(chatgpt));
+  assert.deepEqual(await toolNames(manus), await toolNames(BROAD));
   assert.equal(notAuthorizedFor("Manus"), "The Scavio connection is no longer authorized. Reconnect Scavio in Manus and try again.");
   assert.ok(manus.instructions && manus.instructions.length < 1000);
   assert.ok(!/ultra|captcha|proxy|block|scrape/i.test(manus.instructions!));
@@ -90,9 +111,8 @@ test("/manus serves the reviewed broad set with its own source, wording and inst
 
 test("/mistral serves the reviewed broad set with its own source, wording and instructions", async () => {
   const mistral = HOSTS.find((h) => h.id === "mistral")!;
-  const chatgpt = HOSTS.find((h) => h.id === "chatgpt")!;
   assert.equal(mistral.clientSource, "scavio-mcp-mistral");
-  assert.deepEqual(await toolNames(mistral), await toolNames(chatgpt));
+  assert.deepEqual(await toolNames(mistral), await toolNames(BROAD));
   assert.equal(notAuthorizedFor("Mistral Vibe"), "The Scavio connection is no longer authorized. Reconnect Scavio in Mistral Vibe and try again.");
   assert.ok(mistral.instructions && mistral.instructions.length < 1000);
   assert.ok(!/ultra|captcha|proxy|block|scrape/i.test(mistral.instructions!));
@@ -100,9 +120,8 @@ test("/mistral serves the reviewed broad set with its own source, wording and in
 
 test("/openbot serves the reviewed broad set with its own source, wording and instructions", async () => {
   const openbot = HOSTS.find((h) => h.id === "openbot")!;
-  const chatgpt = HOSTS.find((h) => h.id === "chatgpt")!;
   assert.equal(openbot.clientSource, "scavio-mcp-openbot");
-  assert.deepEqual(await toolNames(openbot), await toolNames(chatgpt));
+  assert.deepEqual(await toolNames(openbot), await toolNames(BROAD));
   assert.equal(notAuthorizedFor("OpenBot"), "The Scavio connection is no longer authorized. Reconnect Scavio in OpenBot and try again.");
   assert.ok(openbot.instructions && openbot.instructions.length < 1000);
   assert.ok(!/ultra|captcha|proxy|block|scrape/i.test(openbot.instructions!));
