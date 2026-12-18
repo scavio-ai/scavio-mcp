@@ -8957,7 +8957,7 @@ Trade Me API for Trade Me (trademe.co.nz), New Zealand's online marketplace: Mar
 | `get_trademe_listing` | One listing by `id` (e.g. 6278616424) or link: title, the description as the seller wrote it, attributes, brand and GTIN where given, SKU, price as shown, Buy Now and start price, reserve state, bid count, highest bid and next bid, whether offers are accepted, start and closing time, the quantity remaining and the availability the page shows, page views and watchers, shipping options with their NZD prices, payment options, buyer protection, photos, the category with its breadcrumbs, the active or closed status and the seller |
 
 Platform key `trademe`. Credits: 1 per call on every tool. `credits_used` in the response is what was charged.
-Every tool usually answers in 6 to 10 s, up to 20 s; allow 90 s (set your client's request timeout to match).
+Every tool usually answers in 6 to 10 s; allow 90 s (set your client's request timeout to match).
 
 Privacy: no bidder is ever returned, and private sellers' names are never returned. Bids are counts and amounts only,
 as shown. Search rows carry the seller's Trade Me member id and region only; on a listing a private seller is a member

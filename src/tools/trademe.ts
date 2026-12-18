@@ -22,7 +22,7 @@ const KIND =
   "listing_type is auction (bids, maybe with a Buy Now price), buy_now (Buy Now only) or classified (an asking price, no bidding). reserve is the reserve state the page shows: met, not_met (Trade Me shows Reserve not met while the bids are below the reserve, and on an auction without bids) or not_applicable (Buy Now and classified listings).";
 const PRIVACY =
   "Privacy: no bidder is ever returned (bid counts and amounts only, as shown) and private sellers' names are never returned. A private seller is a Trade Me member id, seller type private, region and feedback figures only; an in-trade seller adds its business name and its Trade Me Store link where it has one. Phone numbers, email addresses and bank account numbers written into listings are replaced with [phone removed] / [email removed] / [bank account removed].";
-const TIME = "Usually 6 to 10 s, up to 20 s; allow 90 s.";
+const TIME = "Usually 6 to 10 s; allow 90 s.";
 const SLOW = "Allow a client timeout of at least 90 s.";
 const CREDITS = "1 credit per call. Failed calls and refused inputs are not charged; a not-found is charged.";
 const NOT_AFFILIATED = "Scavio is not affiliated with Trade Me.";
