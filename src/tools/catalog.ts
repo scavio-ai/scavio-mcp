@@ -1,5 +1,5 @@
 /**
- * Search mode for /mcp (?mode=search): a dozen tools in tools/list that reach
+ * Search mode, what /mcp serves unless a connection picks its own platforms: a dozen tools in tools/list that reach
  * every platform. search_tools finds a tool, list_tools names them all,
  * get_tool_details returns the inputs, call_tool runs one. The full list is ~1.3M tokens; this is ~4k.
  *
@@ -49,11 +49,16 @@ interface Catalog {
   search: ToolSearch;
 }
 
-/** "query*, page, country": enough to call most tools without asking for the details. */
+/** "query*, sort_by(price_low|price_high), page": enough to call most tools without asking for the details. */
 function inputSummary(tool: Tool): string {
   const required = new Set(tool.inputSchema.required ?? []);
-  const names = Object.keys(tool.inputSchema.properties ?? {}).sort((a, b) => Number(required.has(b)) - Number(required.has(a)));
-  const shown = names.slice(0, 12).map((n) => (required.has(n) ? `${n}*` : n));
+  const properties = (tool.inputSchema.properties ?? {}) as Record<string, { enum?: unknown[] }>;
+  const names = Object.keys(properties).sort((a, b) => Number(required.has(b)) - Number(required.has(a)));
+  const shown = names.slice(0, 12).map((n) => {
+    // Models guess a missing option ("price_low_to_high"), so short lists of allowed values are spelled out.
+    const options = properties[n].enum?.join("|") ?? "";
+    return `${n}${required.has(n) ? "*" : ""}${options && options.length <= 90 ? `(${options})` : ""}`;
+  });
   return shown.join(", ") + (names.length > shown.length ? `, +${names.length - shown.length} more` : "");
 }
 
@@ -113,7 +118,7 @@ function registerCatalogTools(server: McpServer): void {
     "search_tools",
     `Find Scavio tools for a task. Scavio reads live public web data from ${PLATFORM_KEYS.length} platforms: search engines, social networks, online stores, real estate, cars, jobs, travel, reviews, ads and company filings. ` +
       "Describe the data you need and name the site when you know it, e.g. 'walmart product reviews' or 'homes for sale zillow'. " +
-      "Returns tool names with their inputs (* = required) to run with call_tool. Free.",
+      "Returns tool names with their inputs (* = required, allowed values in brackets) to run with call_tool. Free.",
     {
       query: z.string().min(1).max(300).describe("What you need, with the site name if known."),
       limit: z.number().int().min(1).max(20).optional().describe("Tools to return, default 8."),
@@ -231,6 +236,14 @@ export async function searchModeToolSet(): Promise<ToolSet> {
     },
   };
 }
+
+/**
+ * /mcp is search mode since 0.133.2. Naming platforms (?platforms=, the header, or
+ * SCAVIO_PLATFORMS on a self-hosted server) still lists those tools in full, so
+ * ?platforms=default is the 146-tool list /mcp served before.
+ */
+export const usesSearchMode = (mode: string | undefined, platforms: string | undefined): boolean =>
+  mode?.trim() ? mode.trim().toLowerCase() === "search" : !platforms?.trim();
 
 /** ?platforms= narrows what search mode can find and run; without it, everything. */
 export const searchScope = (selection: string | undefined): ReadonlySet<string> | undefined =>

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { ScavioClient } from "../src/lib/client.js";
 import { callTool, type RequestContext } from "../src/lib/tool-registry.js";
-import { loadCatalog, SEARCH_MODE_DIRECT, searchModeToolSet, searchScope } from "../src/tools/catalog.js";
+import { loadCatalog, SEARCH_MODE_DIRECT, searchModeToolSet, searchScope, usesSearchMode } from "../src/tools/catalog.js";
 import { platformToolSet } from "../src/tools/shared.js";
 
 const ctx = (platforms?: ReadonlySet<string>): RequestContext => ({ client: new ScavioClient("sk_search", "scavio-mcp-search"), source: "scavio-mcp-search", platforms });
@@ -114,4 +114,18 @@ test("list_tools names every tool of a site, or all of them, and every name can 
   assert.equal(unknown.isError, true);
   assert.match(text(unknown), /Sites: extract, /);
   assert.equal(text(await run("list_tools", {}, ctx(searchScope("costco")))).split("\n").length, 1);
+});
+
+test("search mode is the default, and naming platforms still lists their tools", () => {
+  assert.equal(usesSearchMode(undefined, undefined), true);
+  assert.equal(usesSearchMode("", " "), true);
+  assert.equal(usesSearchMode(undefined, "default"), false);
+  assert.equal(usesSearchMode(undefined, "costco"), false);
+  assert.equal(usesSearchMode("search", "costco"), true);
+});
+
+test("search results spell out short lists of allowed values", async () => {
+  const found = JSON.parse(text(await run("search_tools", { query: "walmart product search" })));
+  const tool = found.tools.find((t: { name: string }) => t.name === "search_walmart");
+  assert.match(tool.inputs, /^query\*, .*sort_by\(best_match\|price_low\|price_high/);
 });

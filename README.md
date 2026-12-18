@@ -5,7 +5,7 @@
 
 [Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2280 tools across 318 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2280 tools puts ~5225KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract, Batch and Company Enrich: 146 tools, 119KB. Upgrading never removes a tool you were using. Everything else is one env var away, or use [search mode](#search-mode-every-platform-13-tools-remote-opt-in) on the remote server to reach all of it through 13 tools: see [Choosing which tools load](#choosing-which-tools-load).
+**You do not load 2280 tools.** The remote server lists 13 tools, about 4,000 tokens, and the agent finds the rest when it needs them: see [How tools load](#how-tools-load). Registering all 2280 would put ~5225KB of tool definitions, over a million tokens, into every session. Running locally, the default is 146 tools on the most used platforms.
 
 ## Remote MCP Server
 
@@ -205,19 +205,36 @@ Add to settings (`Cmd+,`):
 
 ---
 
-## Choosing which tools load
+## How tools load
 
-Scavio exposes 2280 tools. Loading all of them costs ~5225KB of `tools/list` —
-over a million tokens of context in every session before the user has said anything,
-and more tools than some clients will accept at all. So the server registers a
-curated subset by default and lets you pick the rest. The sizes below are
-measured, not estimated: `npm run toolslist` reproduces them.
+### Remote server: every platform through 13 tools
+
+`https://mcp.scavio.dev/mcp` lists 13 tools, about 16KB, and reaches all 2280 with
+these four:
+
+| Tool | What it does |
+|------|--------------|
+| `search_tools` | Finds tools from a plain request, e.g. `walmart product reviews`. Free. |
+| `list_tools` | Names of every tool on one or more sites, e.g. `youtube`, or of all tools (about 50KB). Free. |
+| `get_tool_details` | Full description and input schema of up to 5 tools. Free. |
+| `call_tool` | Runs a tool by name. Read-only tools only. Costs that tool's credits. |
+
+`search_google`, `extract_url`, the crawl and API batch tools and `get_usage` are
+listed directly. A tool called by its own name runs too, even though it is not
+listed. To limit what can be found and run, add `?mode=search&platforms=costco,kroger`.
+
+### Choosing which tools load
+
+To list tools in full instead, name the platforms you need. Scavio exposes 2280
+tools, and loading all of them costs ~5225KB of `tools/list`: over a million tokens
+of context in every session, and more tools than some clients accept. The sizes
+below are measured, not estimated: `npm run toolslist` reproduces them.
 
 `SCAVIO_PLATFORMS` is a comma-separated allowlist of platform keys:
 
 | Value | Registers |
 |-------|-----------|
-| *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **146 tools, 119KB** |
+| `default`, or *(unset)* when running locally | Every platform 0.12.x had, plus `extract` and `company` — **146 tools, 119KB** |
 | `all` | every platform — **2280 tools, ~5225KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
@@ -238,7 +255,7 @@ tells you to call to check the server works.
 `tripadvisor`, `yelp`, `zillow`, `redfin`, `realtor`, `rightmove`, `rentcom`, `trulia`, `streeteasy`, `rentcafe`, `movoto`, `hotpads`, `apartmentlist`, `compass`, `affordablehousing`, `lennar`, `extraspace`, `publicstorage`, `uhaul`, `indeed`, `glassdoor`,
 `appstore`, `googleplay`, `g2`, `capterra`, `trustpilot`, `goodreads`, `googleads`, `metaads`, `sec`, `companieshouse`
 
-### Local (stdio)
+#### Local (stdio)
 
 ```json
 {
@@ -255,7 +272,7 @@ tells you to call to check the server works.
 }
 ```
 
-### Remote (HTTP)
+#### Remote (HTTP)
 
 The hosted server has no env var to read, so pass the allowlist per connection —
 either as a header or as a query parameter:
@@ -277,27 +294,14 @@ either as a header or as a query parameter:
 https://mcp.scavio.dev/mcp?platforms=all
 ```
 
-### Search mode: every platform, 13 tools (remote, opt-in)
+#### The 146-tool list
 
-Instead of choosing platforms, let the agent find the tool it needs:
+Until 18 December 2026 the remote server listed 146 tools in full. To keep that list, for
+example because your code picks tools by name from `tools/list`, connect to:
 
 ```
-https://mcp.scavio.dev/mcp?mode=search
+https://mcp.scavio.dev/mcp?platforms=default
 ```
-
-(or the header `x-scavio-mode: search`). The connection lists 13 tools, about 16KB,
-and reaches all of them with these four:
-
-| Tool | What it does |
-|------|--------------|
-| `search_tools` | Finds tools from a plain request, e.g. `walmart product reviews`. Free. |
-| `list_tools` | Names of every tool on one or more sites, e.g. `youtube`, or of all tools (about 50KB). Free. |
-| `get_tool_details` | Full description and input schema of up to 5 tools. Free. |
-| `call_tool` | Runs a tool by name. Read-only tools only. Costs that tool's credits. |
-
-`search_google`, `extract_url`, the crawl and API batch tools and `get_usage` are
-listed directly. A tool called by its own name runs too, even though it is not
-listed. Add `&platforms=costco,kroger` to limit what can be found and run.
 
 ### Upgrading from 0.12.x
 
