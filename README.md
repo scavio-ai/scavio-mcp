@@ -5,7 +5,7 @@
 
 [Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2295 tools across 323 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**You do not load 2295 tools.** The remote server lists 13 tools, about 4,000 tokens, and the agent finds the rest when it needs them: see [How tools load](#how-tools-load). Registering all 2295 would put ~5289KB of tool definitions, over a million tokens, into every session. Running locally, the default is 146 tools on the most used platforms.
+**You do not load 2295 tools.** The remote server lists 5 tools, about 1,200 tokens, and the agent finds the rest when it needs them: see [How tools load](#how-tools-load). Registering all 2295 would put ~5289KB of tool definitions, over a million tokens, into every session. Running locally, the default is 146 tools on the most used platforms.
 
 ## Remote MCP Server
 
@@ -207,10 +207,10 @@ Add to settings (`Cmd+,`):
 
 ## How tools load
 
-### Remote server: every platform through 13 tools
+### Remote server: every platform through 5 tools
 
-`https://mcp.scavio.dev/mcp` lists 13 tools, about 16KB, and reaches all 2295 with
-these four:
+`https://mcp.scavio.dev/mcp` lists 5 tools, about 5KB, and reaches all 2295 with
+them:
 
 | Tool | What it does |
 |------|--------------|
@@ -218,9 +218,10 @@ these four:
 | `list_tools` | Names of every tool on one or more sites, e.g. `youtube`, or of all tools (about 50KB). Free. |
 | `get_tool_details` | Full description and input schema of up to 5 tools. Free. |
 | `call_tool` | Runs a tool by name. Read-only tools only. Costs that tool's credits. |
+| `call_job_tool` | Starts or cancels a crawl or an API batch: `crawl_website`, `cancel_crawl`, `create_api_batch`, `cancel_api_batch`. |
 
-`search_google`, `extract_url`, the crawl and API batch tools and `get_usage` are
-listed directly. A tool called by its own name runs too, even though it is not
+`search_google`, `extract_url` and `get_usage` need no search: the agent runs them with
+`call_tool` straight away. A tool called by its own name runs too, even though it is not
 listed. To limit what can be found and run, add `?mode=search&platforms=costco,kroger`.
 
 ### Choosing which tools load

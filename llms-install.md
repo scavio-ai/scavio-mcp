@@ -11,7 +11,7 @@ Ask the user for their API key before configuring. Never invent or reuse a place
 
 ## Important: how tools load
 
-**Remote server (recommended):** lists 13 tools and reaches all 2295 through `search_tools`, `list_tools`, `get_tool_details` and `call_tool`. No platform choice is needed. Add `?platforms=default` to the URL only if the user's code needs the older 146-tool list.
+**Remote server (recommended):** lists 5 tools (`search_tools`, `list_tools`, `get_tool_details`, `call_tool`, `call_job_tool`) and reaches all 2295 through them. No platform choice is needed. Add `?platforms=default` to the URL only if the user's code needs the older 146-tool list.
 
 **Local server:** registering all 2295 tools writes ~5289KB into `tools/list`, over a million tokens of context in every session and more tools than some clients accept. So it registers a default set (146 tools, 119KB) and gates the rest behind `SCAVIO_PLATFORMS`.
 
