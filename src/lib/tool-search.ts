@@ -154,6 +154,11 @@ export class ToolSearch {
     return { keys, used };
   }
 
+  /** Keys of the sites a text names, e.g. "Home Depot and twitter". */
+  sitesIn(text: string): string[] {
+    return this.sites(text).keys;
+  }
+
   search(query: string, limit: number, scope?: ReadonlySet<string>): SearchResult {
     const { keys, used } = this.sites(query);
     const asked = tokens(query).filter((t) => !used.has(t));

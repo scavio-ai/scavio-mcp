@@ -1,7 +1,7 @@
 /**
  * Search mode for /mcp (?mode=search): a dozen tools in tools/list that reach
- * every platform. search_tools finds a tool, get_tool_details returns its
- * inputs, call_tool runs it. The full list is ~1.3M tokens; this is ~4k.
+ * every platform. search_tools finds a tool, list_tools names them all,
+ * get_tool_details returns the inputs, call_tool runs one. The full list is ~1.3M tokens; this is ~4k.
  *
  * call_tool only runs read-only tools, so a client's approval settings stay
  * honest: anything that starts or cancels a job is its own listed tool.
@@ -34,7 +34,7 @@ export const SEARCH_MODE_DIRECT = [
 const NOT_OFFERED = new Set(["batch_extract", "get_batch_status", "cancel_batch"]);
 
 export const SEARCH_MODE_INSTRUCTIONS =
-  `Scavio returns live public web data from ${PLATFORM_KEYS.length} platforms. Only a few tools are listed; the rest are found with search_tools. ` +
+  `Scavio returns live public web data from ${PLATFORM_KEYS.length} platforms. Only a few tools are listed; the rest are found with search_tools, or with list_tools for every name on a site. ` +
   "Steps: search_tools with what you need and the site name, then get_tool_details if the inputs are not clear from the result, then call_tool. " +
   "Reuse a tool you already found without searching again. Each call_tool uses the user's credits at the price in the tool's description; searching and reading details are free.";
 
@@ -142,6 +142,28 @@ function registerCatalogTools(server: McpServer): void {
       });
     },
   ).update({ title: "Search Tools" });
+
+  server.tool(
+    "list_tools",
+    "List the names of every tool for one or more sites, or of all tools when no site is given (long: about 13k tokens, so name the site if you can). " +
+      "Use it to see everything a site offers, or when search_tools did not return the right tool. Then get_tool_details and call_tool. Free.",
+    { site: z.string().min(1).max(200).optional().describe("Site name or names, e.g. 'youtube' or 'walmart, target'. Omit for all sites.") },
+    { title: "List Tools", ...free },
+    async ({ site }) => {
+      const { byName, search } = await loadCatalog();
+      const groups = new Map<string, string[]>();
+      for (const e of byName.values()) {
+        if (NOT_OFFERED.has(e.name) || !inScope(e)) continue;
+        groups.set(e.platform, [...(groups.get(e.platform) ?? []), e.name]);
+      }
+      const asked = site ? search.sitesIn(site).filter((k) => groups.has(k)) : [...groups.keys()];
+      if (asked.length === 0) {
+        return failed(`No tools for "${site}". Sites: ${[...groups.keys()].join(", ")}. For any other site, extract_url reads a web page.`);
+      }
+      // One line per site, full names: a shortened name would have to be rebuilt before it can be called.
+      return { content: [{ type: "text", text: asked.map((k) => `${k}: ${groups.get(k)!.join(" ")}`).join("\n") }] };
+    },
+  ).update({ title: "List Tools" });
 
   server.tool(
     "get_tool_details",
