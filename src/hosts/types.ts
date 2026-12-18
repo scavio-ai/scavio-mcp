@@ -14,8 +14,14 @@ export interface HostProfile {
   id: string;
   /** Sent as X-Client-Source, so calls from this app are counted apart in api_call_logs. */
   clientSource: string;
-  /** Registers the host's tool set. */
-  register(server: McpServer, getClient: () => ScavioClient): void;
+  /** Registers the host's tool set. Made by toolsets.ts, which also names the set and the app. */
+  register: {
+    (server: McpServer, getClient: () => ScavioClient): void;
+    /** The HTTP server builds each named set once and shares it between hosts. */
+    readonly set: "broad" | "minimal" | "shopping" | "search";
+    /** Display name used in the reconnect message. */
+    readonly app: string;
+  };
   /**
    * MCP server instructions returned by initialize (the host adds them to the model's
    * system prompt). Optional; a host without them sends none, as before 2026-12-17.

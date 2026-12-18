@@ -24,11 +24,18 @@ import {
 
 export type Register = HostProfile["register"];
 
-export const reviewedBroad = (app: string): Register => (server, getClient) =>
-  registerChatgptAppTools(server, getClient, app);
+/** Apps on the same set differ only in the name shown to reconnect, so they share one built copy. */
+const forApp = (
+  set: Register["set"],
+  app: string,
+  register: (...args: [...Parameters<Register>, string]) => void,
+): Register => Object.assign((...args: Parameters<Register>) => register(...args, app), { set, app });
 
-export const reviewedMinimal = (app: string): Register => (server, getClient) =>
-  registerClaudeDirectoryTools(server, getClient, app);
+export const reviewedBroad = (app: string): Register =>
+  forApp("broad", app, registerChatgptAppTools);
+
+export const reviewedMinimal = (app: string): Register =>
+  forApp("minimal", app, registerClaudeDirectoryTools);
 
 /**
  * Read-only shopping set (first used by /muse, 2026-12-17): search, product,
@@ -36,8 +43,8 @@ export const reviewedMinimal = (app: string): Register => (server, getClient) =>
  * Lowe's, Best Buy, plus Google Shopping. For directories that reject page
  * readers ("the app already has a browser") and any people or social data.
  */
-export const shopping = (app: string): Register => (server, getClient) =>
-  registerShoppingDirectoryTools(server, getClient, app);
+export const shopping = (app: string): Register =>
+  forApp("shopping", app, registerShoppingDirectoryTools);
 
-export const reviewedSearch = (app: string): Register => (server, getClient) =>
-  registerSearchTools(server, getClient, app);
+export const reviewedSearch = (app: string): Register =>
+  forApp("search", app, registerSearchTools);

@@ -1031,6 +1031,16 @@ export function registerAllTools(
   return platforms;
 }
 
+/** Register one platform's tools, so the HTTP server can build each platform once and combine them. */
+export function registerPlatform(server: McpServer, getClient: () => ScavioClient, key: string): void {
+  PLATFORMS[key](annotating(server), getClient);
+}
+
+/** Register get_usage, which every tool set carries. */
+export function registerUsage(server: McpServer, getClient: () => ScavioClient): void {
+  registerUsageTool(annotating(server), getClient);
+}
+
 /**
  * Register the fixed tool set served at /chatgpt (see chatgpt-app.ts). Ignores
  * SCAVIO_PLATFORMS and per-connection overrides: the directory listing is

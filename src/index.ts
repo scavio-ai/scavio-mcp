@@ -1,12 +1,16 @@
 #!/usr/bin/env node
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { env } from "./lib/env.js";
-import { ScavioClient } from "./lib/client.js";
+import { CLIENT_SOURCE, ScavioClient } from "./lib/client.js";
 import { SERVER_VERSION } from "./lib/version.js";
 import { registerAllTools, PLATFORM_KEYS, DEFAULT_PLATFORMS } from "./tools/index.js";
 import { HOSTS, type HostProfile } from "./hosts/index.js";
+import { createRequestServer } from "./lib/tool-registry.js";
+import { hostToolSet, platformToolSet } from "./tools/shared.js";
+import { notAuthorizedFor } from "./tools/chatgpt-app.js";
 
 const SERVER_NAME = "scavio-mcp";
+const STARTED_AT = new Date().toISOString();
 
 if (env.TRANSPORT === "stdio") {
   await startStdio();
@@ -54,6 +58,9 @@ async function startHttp() {
       status: "ok",
       server: SERVER_NAME,
       version: SERVER_VERSION,
+      // Same version, new started_at = the process died and came back. The API
+      // worker's surface probe alerts on repeats.
+      started_at: STARTED_AT,
       platforms: PLATFORM_KEYS,
       default_platforms: DEFAULT_PLATFORMS,
     }),
@@ -95,20 +102,18 @@ async function startHttp() {
       return c.json({ error: "Unauthorized" }, 401);
     }
 
-    const server = host?.instructions
-      ? new McpServer({ name: SERVER_NAME, version: SERVER_VERSION }, { instructions: host.instructions })
-      : new McpServer({ name: SERVER_NAME, version: SERVER_VERSION });
-    const client = host ? new ScavioClient(apiKey, host.clientSource) : new ScavioClient(apiKey);
-    if (host) {
-      // Fixed, reviewed tool set; per-connection platform overrides do not apply.
-      host.register(server, () => client);
-    } else {
-      // A hosted remote has no per-user env var, so the allowlist is selectable
-      // per connection. Falls back to SCAVIO_PLATFORMS, then to the default set.
-      const platforms =
-        c.req.header("x-scavio-platforms") ?? c.req.query("platforms") ?? env.SCAVIO_PLATFORMS;
-      registerAllTools(server, () => client, platforms);
-    }
+    // A hosted remote has no per-user env var, so /mcp picks its platforms per connection;
+    // a host endpoint always serves its fixed, reviewed set.
+    const set = host
+      ? await hostToolSet(host)
+      : await platformToolSet(c.req.header("x-scavio-platforms") ?? c.req.query("platforms") ?? env.SCAVIO_PLATFORMS);
+    const source = host?.clientSource ?? CLIENT_SOURCE;
+    const server = createRequestServer(
+      { name: SERVER_NAME, version: SERVER_VERSION },
+      set,
+      { client: new ScavioClient(apiKey, source), source, notAuthorized: host ? notAuthorizedFor(host.register.app) : undefined },
+      host?.instructions,
+    );
 
     const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined });
     await server.connect(transport);
@@ -118,6 +123,12 @@ async function startHttp() {
   app.post("/mcp", (c) => handleMcp(c, null));
   // One endpoint per AI-app directory listing (/chatgpt, /claude, ...): src/hosts/.
   for (const host of HOSTS) app.post(`/${host.id}`, (c) => handleMcp(c, host));
+
+  // Build the listed sets now, so a broken one shows in the deploy log and no user waits for it.
+  for (const host of HOSTS) {
+    await hostToolSet(host).catch((err) => console.error(`[scavio-mcp] /${host.id} tool set failed to build:`, err));
+  }
+  await platformToolSet(env.SCAVIO_PLATFORMS).catch((err) => console.error("[scavio-mcp] /mcp tool set failed to build:", err));
 
   serve({ fetch: app.fetch, port: env.PORT }, (info) => {
     console.error(`${SERVER_NAME} v${SERVER_VERSION} started (http) on port ${info.port}`);
