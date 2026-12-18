@@ -277,6 +277,7 @@ import { registerCostwayTools } from "./costway.js";
 import { registerOverstockTools } from "./overstock.js";
 import { registerKleinanzeigenTools } from "./kleinanzeigen.js";
 import { registerTraderaTools } from "./tradera.js";
+import { registerDhgateTools } from "./dhgate.js";
 import { registerArgosTools } from "./argos.js";
 import { registerMediaExpertTools } from "./mediaexpert.js";
 import { registerActionTools } from "./action.js";
@@ -627,6 +628,7 @@ const PLATFORMS: Record<string, RegisterFn> = {
   overstock: registerOverstockTools,
   kleinanzeigen: registerKleinanzeigenTools,
   tradera: registerTraderaTools,
+  dhgate: registerDhgateTools,
   argos: registerArgosTools,
   mediaexpert: registerMediaExpertTools,
   action: registerActionTools,
@@ -757,7 +759,7 @@ function warnOnce(message: string): void {
  * Turn a SCAVIO_PLATFORMS value into the canonical platform keys to register.
  *
  * Accepts a comma-separated list of platform keys, plus three keywords:
- *   all      — every platform (2283 tools)
+ *   all      — every platform (2286 tools)
  *   default  — expands to DEFAULT_PLATFORMS, so `default,sec,g2` is additive
  *   none     — no platform tools at all, leaving only get_usage
  *
@@ -961,6 +963,7 @@ const TITLE_WORDS: Record<string, string> = {
   overstock: "Overstock",
   kleinanzeigen: "Kleinanzeigen",
   tradera: "Tradera",
+  dhgate: "DHgate",
 };
 
 /** `get_tiktok_user_posts` -> `Get TikTok User Posts`. */
