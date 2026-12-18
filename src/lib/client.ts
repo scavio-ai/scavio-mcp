@@ -1,5 +1,6 @@
 import { env } from "./env.js";
 import { ApiError } from "./errors.js";
+import { withSlot } from "./slots.js";
 import { SERVER_VERSION } from "./version.js";
 
 export const USER_AGENT = `scavio-mcp/${SERVER_VERSION}`;
@@ -41,7 +42,11 @@ export class ScavioClient {
     this.source = source;
   }
 
-  private async request<T>(method: string, path: string, body?: unknown, extraHeaders?: Record<string, string>): Promise<T> {
+  private request<T>(method: string, path: string, body?: unknown, extraHeaders?: Record<string, string>): Promise<T> {
+    return withSlot(this.apiKey, () => this.send<T>(method, path, body, extraHeaders));
+  }
+
+  private async send<T>(method: string, path: string, body?: unknown, extraHeaders?: Record<string, string>): Promise<T> {
     const response = await fetch(`${this.baseUrl}${path}`, {
       method,
       headers: {

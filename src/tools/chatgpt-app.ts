@@ -99,6 +99,36 @@ const BROAD_EXCLUDED = new Set([
   "get_youtube_metadata",
 ]);
 
+const COSTCO_ITEM_ID = z.string().min(1).max(300).describe("Costco item number or product id, e.g. '100334960', or a costco.com product URL.");
+
+/**
+ * Broad tools served as OpenAI last approved them. Its daily scan held the later
+ * versions for review (Costco include_purchasable, the Jay C banner on Kroger
+ * categories; seen 2026-12-18) and kept these live, so serving anything else only
+ * leaves a finding open. /mcp has the current versions.
+ */
+const APPROVED_BROAD: Record<string, { description: string; hide?: string[]; params?: Record<string, z.ZodType> }> = {
+  get_costco_product: {
+    description:
+      "Get full Costco product detail for up to 20 items: description, features, specs, variants, member-only flag, purchase limits, delivery fee, promotions with dates. Online price only; use get_costco_prices for warehouse prices. With include_online_stock, each item adds online_stock: live ship-to-home status (in_stock, low_stock, out_of_stock, back_order, presell, ship_restricted, or no_record) and estimated_delivery_date for a ZIP - the only way to read online stock, and it works for items search does not return. online_stock is distribution-center stock: a limited drop can read in_stock while its page is closed. With include_storefront_status, each item adds storefront_status: status open (page loads), waiting_room (Costco's Queue-it queue), event_ended, page_unavailable (Costco error page) or unknown - alert on restocks only when online_stock is in_stock and storefront_status is open. buyable is a catalog flag, not stock.",
+    hide: ["include_purchasable"],
+    params: {
+      item_id: COSTCO_ITEM_ID.optional(),
+      item_ids: z.array(COSTCO_ITEM_ID).min(1).max(20).optional().describe("Up to 20 ids in one call (us/ca only). Pass item_id or item_ids."),
+    },
+  },
+  get_kroger_category: {
+    description:
+      "A Kroger, QFC or Fred Meyer category listing by /pl/ URL or taxonomy_id (send one, not both): category (id, name, url) and banner, store, total (all matches, the site counts up to 1000), count and products with upc (for get_kroger_product and get_kroger_prices), name, brand, url, image, price, list_price, promo_price with promo_ends_at, price_display, unit_price_display, nfor / nfor_price (multi-buy), size, in_stock (null when the store has no stock record), stock_level, SNAP eligibility, dietary info, category and rating (average, count, star distribution; no review text). Only the first page (up to 24 products) is available and there is no sort: page above 1 is a 400, not charged. Prices, promotions, stock and aisle are those of the store returned in store (location_id, name, banner, division, store_number, address): a store the site chooses, which can change between calls and cannot be picked here. For one specific store use get_kroger_prices with a store_id from find_kroger_stores. Prices are integer cents (price 399 = $3.99). Failed upstream calls are not charged (they are retried automatically); a not-found is charged.",
+    params: {
+      banner: z.enum(["kroger", "qfc", "fred_meyer"]).optional()
+        .describe("The store banner: kroger (kroger.com, default), qfc (QFC, qfc.com: Washington and Oregon) or fred_meyer (Fred Meyer, fredmeyer.com: the Pacific Northwest and Alaska, grocery plus general merchandise, apparel and home). Defaults to kroger. Prices differ by banner and by store."),
+      url: z.string().min(1).max(400).optional()
+        .describe("A category listing URL (/pl/<name>/<id>) on kroger.com, qfc.com or fredmeyer.com, e.g. 'https://www.fredmeyer.com/pl/headphones-earbuds-headsets/2900300001'. The URL's host sets the banner."),
+    },
+  },
+};
+
 /** Exposed core tools. Anything else the core registrars add is removed. */
 export const CHATGPT_TOOLS = [
   "search_google",
@@ -336,7 +366,15 @@ export function applyFixedProfile(
 ): void {
   for (const [name, tool] of broad) {
     if (BROAD_EXCLUDED.has(name) || registered.has(name)) tool.remove();
-    else applyShared(name, tool, opts.notAuthorized);
+    else {
+      applyShared(name, tool, opts.notAuthorized);
+      const approved = APPROVED_BROAD[name];
+      if (!approved) continue;
+      const shape = { ...(tool.inputSchema as unknown as z.ZodObject).shape, ...approved.params } as Record<string, z.ZodType>;
+      for (const hidden of approved.hide ?? []) delete shape[hidden];
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      tool.update({ description: approved.description, paramsSchema: shape as any });
+    }
   }
   const keep = new Set<string>(opts.keep);
   for (const [name, tool] of registered) {
