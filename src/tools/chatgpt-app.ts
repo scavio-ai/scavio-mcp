@@ -153,12 +153,13 @@ export const CHATGPT_ADDED: Record<string, Definition> = {
     description:
       "Check one Home Depot item at a store. US: price, promotions and pickup stock at store_id, and/or delivery options, dates and charges to a zip (pass either or both). Canada (country 'ca'): store_id is required; returns the store's price, units in the store, aisle, bay and online units; zip is not accepted.",
   },
+  // Both searches: the full filter sets were held by OpenAI's scan (2026-12-18), so only the common filters are offered.
   search_mercadolibre: {
     description:
-      "Search Mercado Libre listings in Mexico, Brazil (Mercado Livre), Argentina or Colombia by keyword or seller. Filter by condition, price range, minimum discount, free shipping, Full fulfillment, official stores or interest-free installments; sort by relevance or price. About 48 listings per page with price, list price, discount, installments, seller, rating, units sold as a lower bound, shipping and sponsored flags, item_id and product_id for get_mercadolibre_product, and category_id for get_mercadolibre_best_sellers. Up to 42 pages per query; narrow by price or condition for more. Mercado Libre may narrow a query on its own; auto_applied_filters lists it. Chile is not supported.",
+      "Search Mercado Libre listings in Mexico, Brazil (Mercado Livre), Argentina or Colombia by keywords, condition and price range, sorted by relevance or price. About 48 listings per page with title, URL, price and currency, discount, seller, rating, item_id and product_id. Use a product_id or item_id with get_mercadolibre_product, and a category_id with get_mercadolibre_best_sellers.",
+    hide: ["seller_id", "seller_nickname", "min_discount", "full_fulfillment", "official_stores_only", "interest_free_installments"],
     params: {
-      query: z.string().min(1).max(200).optional().describe("Keywords, e.g. 'samsung galaxy s26'. Pass query, seller_id or seller_nickname."),
-      interest_free_installments: z.boolean().optional().describe("Only listings payable in interest-free installments."),
+      query: z.string().min(1).max(200).describe("Search keywords, e.g. 'samsung galaxy s26'."),
     },
   },
   get_mercadolibre_product: {
@@ -183,12 +184,8 @@ export const CHATGPT_ADDED: Record<string, Definition> = {
   },
   search_allegro: {
     description:
-      "Search Allegro, the largest marketplace in Poland and Central Europe, by keyword. Filter by price range, new or used, fixed price or auction (pl), Allegro Smart! and deals (pl); sort by price, price with delivery, popularity, ending soonest or newest. 60 offers per page plus flagged sponsored ones, with offer_id for get_allegro_offer, product_id for get_allegro_product_offers, title, price and currency, price with delivery, condition, seller rating, units sold recently and stock. lowest_price_30d is the lowest price in the 30 days before a discount, shown only on discounted offers. Sites: pl (allegro.pl, PLN, default), cz (allegro.cz, CZK), sk (allegro.sk, EUR) and hu (allegro.hu, HUF); sk and hu can take up to a minute. Titles and labels are in the site's language.",
-    params: {
-      category_id: z.union([z.string().min(1).max(160), z.number().int().min(0)]).optional()
-        .describe("Search inside one category: breadcrumb[].id of an offer, e.g. 491 = laptops, or its slug (laptopy-491)."),
-      smart: z.boolean().optional().describe("Only offers with Allegro Smart! (free delivery and returns for members)."),
-    },
+      "Search offers on Allegro, a marketplace in Poland, Czechia, Slovakia and Hungary, by keywords, condition and price range, sorted by relevance, price, popularity or newest. 60 offers per page with title, URL, price and currency, price with delivery, condition, seller rating, offer_id and product_id. Use an offer_id with get_allegro_offer, and a product_id with get_allegro_product_offers. Titles are in the site's language.",
+    hide: ["category_id", "smart", "buying_format", "deals"],
   },
   get_allegro_offer: {
     description:
