@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { env } from "./lib/env.js";
-import { CLIENT_SOURCE, ScavioClient } from "./lib/client.js";
+import { CLIENT_SOURCE, SEARCH_MODE_CLIENT_SOURCE, ScavioClient } from "./lib/client.js";
 import { SERVER_VERSION } from "./lib/version.js";
 import { registerAllTools, PLATFORM_KEYS, DEFAULT_PLATFORMS } from "./tools/index.js";
 import { HOSTS, type HostProfile } from "./hosts/index.js";
-import { createRequestServer } from "./lib/tool-registry.js";
+import { createRequestServer, type RequestContext, type ToolSet } from "./lib/tool-registry.js";
 import { hostToolSet, platformToolSet } from "./tools/shared.js";
+import { SEARCH_MODE_INSTRUCTIONS, loadCatalog, searchModeToolSet, searchScope } from "./tools/catalog.js";
 import { notAuthorizedFor } from "./tools/chatgpt-app.js";
 
 const SERVER_NAME = "scavio-mcp";
@@ -84,6 +85,23 @@ async function startHttp() {
     env.OPENAI_APPS_CHALLENGE ? c.text(env.OPENAI_APPS_CHALLENGE) : c.text("Not Found", 404),
   );
 
+  /** What one request is served: the tool set, who is calling, and the server instructions. */
+  const endpoint = async (c: Context, host: HostProfile | null, apiKey: string): Promise<[ToolSet, RequestContext, string?]> => {
+    if (host) {
+      // Fixed, reviewed tool set; per-connection options do not apply.
+      const client = new ScavioClient(apiKey, host.clientSource);
+      return [await hostToolSet(host), { client, source: host.clientSource, notAuthorized: notAuthorizedFor(host.register.app) }, host.instructions];
+    }
+    // A hosted remote has no per-user env var, so /mcp takes its options per connection.
+    const platforms = c.req.header("x-scavio-platforms") ?? c.req.query("platforms");
+    const mode = c.req.header("x-scavio-mode") ?? c.req.query("mode");
+    if (mode?.trim().toLowerCase() === "search") {
+      const client = new ScavioClient(apiKey, SEARCH_MODE_CLIENT_SOURCE);
+      return [await searchModeToolSet(), { client, source: SEARCH_MODE_CLIENT_SOURCE, platforms: searchScope(platforms) }, SEARCH_MODE_INSTRUCTIONS];
+    }
+    return [await platformToolSet(platforms ?? env.SCAVIO_PLATFORMS), { client: new ScavioClient(apiKey), source: CLIENT_SOURCE }];
+  };
+
   // host = null is the default /mcp endpoint; otherwise an AI-app directory endpoint (src/hosts/).
   const handleMcp = async (c: Context, host: HostProfile | null) => {
     // Dual auth: OAuth bearer (the issued token is the user's API key) or a raw API key.
@@ -102,18 +120,7 @@ async function startHttp() {
       return c.json({ error: "Unauthorized" }, 401);
     }
 
-    // A hosted remote has no per-user env var, so /mcp picks its platforms per connection;
-    // a host endpoint always serves its fixed, reviewed set.
-    const set = host
-      ? await hostToolSet(host)
-      : await platformToolSet(c.req.header("x-scavio-platforms") ?? c.req.query("platforms") ?? env.SCAVIO_PLATFORMS);
-    const source = host?.clientSource ?? CLIENT_SOURCE;
-    const server = createRequestServer(
-      { name: SERVER_NAME, version: SERVER_VERSION },
-      set,
-      { client: new ScavioClient(apiKey, source), source, notAuthorized: host ? notAuthorizedFor(host.register.app) : undefined },
-      host?.instructions,
-    );
+    const server = createRequestServer({ name: SERVER_NAME, version: SERVER_VERSION }, ...(await endpoint(c, host, apiKey)));
 
     const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined });
     await server.connect(transport);
@@ -129,6 +136,7 @@ async function startHttp() {
     await hostToolSet(host).catch((err) => console.error(`[scavio-mcp] /${host.id} tool set failed to build:`, err));
   }
   await platformToolSet(env.SCAVIO_PLATFORMS).catch((err) => console.error("[scavio-mcp] /mcp tool set failed to build:", err));
+  await loadCatalog().catch((err) => console.error("[scavio-mcp] tool catalog failed to build:", err));
 
   serve({ fetch: app.fetch, port: env.PORT }, (info) => {
     console.error(`${SERVER_NAME} v${SERVER_VERSION} started (http) on port ${info.port}`);

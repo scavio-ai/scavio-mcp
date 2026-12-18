@@ -25,6 +25,16 @@ function numberToString(key: string, value: number): string | undefined {
   return text;
 }
 
+/** An object sent as JSON text, or undefined. */
+function parseObject(text: string): object | undefined {
+  try {
+    const parsed: unknown = JSON.parse(text);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** A repaired copy of `args`, or null when no issue is one we forgive. Never mutates `args`. */
 export function repairArgs(args: unknown, issues: readonly ArgIssue[]): Record<string, unknown> | null {
   if (!args || typeof args !== "object" || Array.isArray(args)) return null;
@@ -52,6 +62,8 @@ export function repairArgs(args: unknown, issues: readonly ArgIssue[]): Record<s
       fixed = Number(value);
     } else if (issue.expected === "boolean" && (value === "true" || value === "false")) {
       fixed = value === "true";
+    } else if (issue.expected === "record" && typeof value === "string") {
+      fixed = parseObject(value);
     }
     if (fixed === undefined) continue;
     holder[last] = fixed;

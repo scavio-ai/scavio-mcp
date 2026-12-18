@@ -805,7 +805,7 @@ export function resolvePlatforms(raw: string | undefined | null): string[] {
 }
 
 /** Words in tool names whose display form is not plain title case. */
-const TITLE_WORDS: Record<string, string> = {
+export const TITLE_WORDS: Record<string, string> = {
   tiktok: "TikTok",
   youtube: "YouTube",
   linkedin: "LinkedIn",

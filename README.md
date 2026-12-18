@@ -5,7 +5,7 @@
 
 [Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2280 tools across 318 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2280 tools puts ~5225KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract, Batch and Company Enrich: 146 tools, 119KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2280 tools puts ~5225KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract, Batch and Company Enrich: 146 tools, 119KB. Upgrading never removes a tool you were using. Everything else is one env var away, or use [search mode](#search-mode-every-platform-12-tools-remote-opt-in) on the remote server to reach all of it through 12 tools: see [Choosing which tools load](#choosing-which-tools-load).
 
 ## Remote MCP Server
 
@@ -276,6 +276,27 @@ either as a header or as a query parameter:
 ```
 https://mcp.scavio.dev/mcp?platforms=all
 ```
+
+### Search mode: every platform, 12 tools (remote, opt-in)
+
+Instead of choosing platforms, let the agent find the tool it needs:
+
+```
+https://mcp.scavio.dev/mcp?mode=search
+```
+
+(or the header `x-scavio-mode: search`). The connection lists 12 tools, about 15KB,
+and reaches all of them in three steps:
+
+| Tool | What it does |
+|------|--------------|
+| `search_tools` | Finds tools from a plain request, e.g. `walmart product reviews`. Free. |
+| `get_tool_details` | Full description and input schema of up to 5 tools. Free. |
+| `call_tool` | Runs a tool by name. Read-only tools only. Costs that tool's credits. |
+
+`search_google`, `extract_url`, the crawl and API batch tools and `get_usage` are
+listed directly. A tool called by its own name runs too, even though it is not
+listed. Add `&platforms=costco,kroger` to limit what can be found and run.
 
 ### Upgrading from 0.12.x
 

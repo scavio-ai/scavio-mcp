@@ -34,12 +34,18 @@ export interface ToolSet {
   /** The tools/list entries, exactly as the SDK serialises them. */
   readonly tools: readonly Tool[];
   readonly byName: ReadonlyMap<string, RegisteredTool>;
+  /** Finds a tool that runs when called by name but is not in the list. */
+  readonly unlisted?: (name: string) => Promise<RegisteredTool | undefined>;
 }
+
+export const INVALID_ARGUMENTS = "Input validation error: Invalid arguments for tool";
 
 export interface RequestContext {
   client: ScavioClient;
   /** X-Client-Source of the endpoint, for logs. */
   source: string;
+  /** Search mode: the only platforms this connection asked for. Unset = all. */
+  platforms?: ReadonlySet<string>;
   /** Text for a key that stopped working, when the endpoint belongs to one app. */
   notAuthorized?: string;
 }
@@ -136,13 +142,13 @@ async function parseArgs(name: string, schema: z.ZodObject, args: unknown, ctx: 
   }
   logArgs("tool_args_rejected", ctx, name, schema.shape, issues);
   // Same text as the SDK's own validation error.
-  throw new McpError(ErrorCode.InvalidParams, `Input validation error: Invalid arguments for tool ${name}: ${first.error.message}`);
+  throw new McpError(ErrorCode.InvalidParams, `${INVALID_ARGUMENTS} ${name}: ${first.error.message}`);
 }
 
 /** Run one tool for one request. Mirrors McpServer: a failure is a tool result the model can read. */
 export async function callTool(set: ToolSet, name: string, args: unknown, ctx: RequestContext, extra: unknown): Promise<CallToolResult> {
   try {
-    const tool = set.byName.get(name);
+    const tool = set.byName.get(name) ?? (await requests.run(ctx, async () => set.unlisted?.(name)));
     if (!tool) throw new McpError(ErrorCode.InvalidParams, `Tool ${name} not found`);
     const handler = tool.handler as (...a: unknown[]) => Promise<CallToolResult>;
     const schema = tool.inputSchema as z.ZodObject | undefined;

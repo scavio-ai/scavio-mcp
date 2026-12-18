@@ -15,7 +15,7 @@ services:
     extra_hosts:
       - "api.scavio.dev:172.31.24.96"
     # Shares the host with the worker, tools and admin. Tool sets are built once
-    # and shared (src/lib/tool-registry.ts): ~210 MB of heap, ~550 MB after the
+    # and shared (src/lib/tool-registry.ts): ~230 MB of heap, ~600 MB after the
     # first platforms=all connection. At 512m with a set per request it crashed
     # ~135 times (12-07..12-18).
     mem_limit: 1536m
