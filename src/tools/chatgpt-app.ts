@@ -142,7 +142,7 @@ const APPROVED_BROAD: Record<string, Definition> = {
  * customer demand and success rate. The other directories keep the reviewed broad
  * set. Each has its own text, so it names only tools and inputs ChatGPT has.
  */
-export const CHATGPT_ADDED_PLATFORMS = [] as const;
+export const CHATGPT_ADDED_PLATFORMS = ["mercadolibre", "vinted", "allegro"] as const;
 
 export const CHATGPT_ADDED: Record<string, Definition> = {
   get_home_depot_stores: {
@@ -152,6 +152,51 @@ export const CHATGPT_ADDED: Record<string, Definition> = {
   get_home_depot_availability: {
     description:
       "Check one Home Depot item at a store. US: price, promotions and pickup stock at store_id, and/or delivery options, dates and charges to a zip (pass either or both). Canada (country 'ca'): store_id is required; returns the store's price, units in the store, aisle, bay and online units; zip is not accepted.",
+  },
+  // Both searches: the full filter sets were held by OpenAI's scan (2026-12-18), so only the common filters are offered.
+  search_mercadolibre: {
+    description:
+      "Search Mercado Libre listings in Mexico, Brazil (Mercado Livre), Argentina or Colombia by keywords, condition and price range, sorted by relevance or price. About 48 listings per page with title, URL, price and currency, discount, seller, rating, item_id and product_id. Use a product_id or item_id with get_mercadolibre_product, and a category_id with get_mercadolibre_best_sellers.",
+    hide: ["seller_id", "seller_nickname", "min_discount", "full_fulfillment", "official_stores_only", "interest_free_installments"],
+    params: {
+      query: z.string().min(1).max(200).describe("Search keywords, e.g. 'samsung galaxy s26'."),
+    },
+  },
+  get_mercadolibre_product: {
+    description:
+      "Get one Mercado Libre product or listing by URL, product_id or item_id: title, price, list price, installments, promotions, the featured seller with reputation, stock, shipping, rating with its star distribution, variations, specs, description, pictures and category_id. Only the featured seller is returned, units sold is a lower bound, and some fields are null where the page omits them. Can take about 10 seconds.",
+  },
+  get_mercadolibre_best_sellers: {
+    description:
+      "Get the ranked top 20 best sellers in a Mercado Libre category in Mexico, Argentina or Colombia: rank, price, discount, installments, rating, units sold as a lower bound and seller where shown. Not available for Brazil. Take category_id from search_mercadolibre or get_mercadolibre_product; its prefix must match the country (MLM mx, MLA ar, MCO co).",
+  },
+  search_vinted: {
+    description:
+      "Search second-hand listings on one of 27 Vinted country sites (fr by default; uk, us, de, pl, es, it, nl, au and more) by keywords, condition and price range, sorted by relevance, newest or price. Put the brand, size or color in the query. 96 items per page, pages 1-10. Each item has id, title, URL, price and currency, service_fee (the Vinted fee the buyer pays on top), total_price, brand, size, condition, favourite count and photos. Sold items are not searchable. Use an item id with get_vinted_product.",
+    hide: ["category_id", "brand_ids", "size_ids", "color_ids", "material_ids"],
+    params: {
+      query: z.string().min(1).max(200).describe("Search keywords, e.g. 'barbour jacket size M'."),
+    },
+  },
+  get_vinted_product: {
+    description:
+      "Get one Vinted listing by item id or URL: title, description, price and currency, brand, size, condition, color, material, upload time as Vinted words it, category, photos, favourite count, whether it is reserved, sold or can be bought now, and the seller's rating and feedback count. Sold listings still return their last price. With a URL, that URL's own country site is used.",
+  },
+  search_allegro: {
+    description:
+      "Search offers on Allegro, a marketplace in Poland, Czechia, Slovakia and Hungary, by keywords, condition and price range, sorted by relevance, price, popularity or newest. 60 offers per page with title, URL, price and currency, price with delivery, condition, seller rating, offer_id and product_id. Use an offer_id with get_allegro_offer, and a product_id with get_allegro_product_offers. Titles are in the site's language.",
+    hide: ["category_id", "smart", "buying_format", "deals"],
+  },
+  get_allegro_offer: {
+    description:
+      "Get one Allegro offer (one seller's listing) by offer number or link: title, condition, price, original price, price with delivery, stock, units sold recently, auction state or fixed price, parameters such as EAN and brand, description, images, delivery methods with price and estimated date, returns, warranty, product rating, product_id for get_allegro_product_offers, and the seller's rating. lowest_price_30d is the lowest price in the 30 days before a discount, shown only on discounted offers. Sites: pl (allegro.pl, PLN, default), cz (allegro.cz, CZK), sk (allegro.sk, EUR) and hu (allegro.hu, HUF); sk and hu can take up to a minute. Titles and labels are in the site's language.",
+  },
+  get_allegro_product_offers: {
+    description:
+      "Compare every seller's offer for one Allegro product. 60 offers per page, sortable by price or price with delivery and filterable by condition, price and Allegro Smart!. Each offer has price, price with delivery, delivery estimate, condition, seller rating, stock where shown and is_featured (the offer Allegro shows first). Sites: pl (allegro.pl, PLN, default), cz (allegro.cz, CZK), sk (allegro.sk, EUR) and hu (allegro.hu, HUF); sk and hu can take up to a minute. Titles and labels are in the site's language.",
+    params: {
+      smart: z.boolean().optional().describe("Only offers with Allegro Smart! (free delivery and returns for members)."),
+    },
   },
 };
 
