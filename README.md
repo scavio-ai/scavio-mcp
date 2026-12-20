@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2296 tools across 324 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2304 tools across 325 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**You do not load 2296 tools.** The remote server lists 5 tools, about 1,200 tokens, and the agent finds the rest when it needs them: see [How tools load](#how-tools-load). Registering all 2296 would put ~5293KB of tool definitions, over a million tokens, into every session. Running locally, the default is 146 tools on the most used platforms.
+**You do not load 2304 tools.** The remote server lists 5 tools, about 1,200 tokens, and the agent finds the rest when it needs them: see [How tools load](#how-tools-load). Registering all 2304 would put ~5302KB of tool definitions, over a million tokens, into every session. Running locally, the default is 146 tools on the most used platforms.
 
 ## Remote MCP Server
 
@@ -209,7 +209,7 @@ Add to settings (`Cmd+,`):
 
 ### Remote server: every platform through 5 tools
 
-`https://mcp.scavio.dev/mcp` lists 5 tools, about 5KB, and reaches all 2296 with
+`https://mcp.scavio.dev/mcp` lists 5 tools, about 5KB, and reaches all 2304 with
 them:
 
 | Tool | What it does |
@@ -226,8 +226,8 @@ listed. To limit what can be found and run, add `?mode=search&platforms=costco,k
 
 ### Choosing which tools load
 
-To list tools in full instead, name the platforms you need. Scavio exposes 2296
-tools, and loading all of them costs ~5293KB of `tools/list`: over a million tokens
+To list tools in full instead, name the platforms you need. Scavio exposes 2304
+tools, and loading all of them costs ~5302KB of `tools/list`: over a million tokens
 of context in every session, and more tools than some clients accept. The sizes
 below are measured, not estimated: `npm run toolslist` reproduces them.
 
@@ -236,7 +236,7 @@ below are measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | `default`, or *(unset)* when running locally | Every platform 0.12.x had, plus `extract` and `company` — **146 tools, 119KB** |
-| `all` | every platform — **2296 tools, ~5293KB** |
+| `all` | every platform — **2304 tools, ~5302KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -252,7 +252,7 @@ tells you to call to check the server works.
 
 **Platform keys:** `extract`, `company`, `google`, `chatgpt`, `gemini`, `youtube`, `tiktok`, `instagram`,
 `reddit`, `x`, `linkedin`, `threads`, `kuaishou`, `amazon`, `walmart`, `ebay`,
-`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `pacsun`, `rackroomshoes`, `scheels`, `farmandfleet`, `tackledirect`, `adidas`, `coach`, `crocs`, `onrunning`, `underarmour`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`, `harleydavidson`, `yeti`, `sharkninja`, `titleist`, `taylormade`, `stoneisland`, `louisvuitton`, `supreme`, `hersheys`, `asics`, `pokemoncenter`, `subito`, `wallapop`, `victoriassecret`, `microsoftstore`, `playstationdirect`, `bhphoto`, `adorama`, `dyson`, `lenovo`, `msi`, `overclockers`, `michaelkors`, `jellycat`, `americaneagle`, `scan`, `lg`, `lululemon`, `woot`, `ugg`, `revolve`, `asus`, `dell`, `corsair`, `canadacomputers`, `ubiquiti`, `sparkfun`, `pishop`, `hpstore`, `verizon`, `canon`, `brother`, `antonline`, `canakit`, `samsung`, `razer`, `onbuy`, `waterstones`, `theworks`, `vidaxl`, `hmv`, `costway`, `overstock`, `kleinanzeigen`, `tradera`, `dhgate`, `londondrugs`, `trademe`, `shoppersdrugmart`, `similarweb`,
+`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `pacsun`, `rackroomshoes`, `scheels`, `farmandfleet`, `tackledirect`, `adidas`, `coach`, `crocs`, `onrunning`, `underarmour`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`, `harleydavidson`, `yeti`, `sharkninja`, `titleist`, `taylormade`, `stoneisland`, `louisvuitton`, `supreme`, `hersheys`, `asics`, `pokemoncenter`, `subito`, `wallapop`, `victoriassecret`, `microsoftstore`, `playstationdirect`, `bhphoto`, `adorama`, `dyson`, `lenovo`, `msi`, `overclockers`, `michaelkors`, `jellycat`, `americaneagle`, `scan`, `lg`, `lululemon`, `woot`, `ugg`, `revolve`, `asus`, `dell`, `corsair`, `canadacomputers`, `ubiquiti`, `sparkfun`, `pishop`, `hpstore`, `verizon`, `canon`, `brother`, `antonline`, `canakit`, `samsung`, `razer`, `onbuy`, `waterstones`, `theworks`, `vidaxl`, `hmv`, `costway`, `overstock`, `kleinanzeigen`, `tradera`, `dhgate`, `londondrugs`, `trademe`, `shoppersdrugmart`, `similarweb`, `shopee`,
 `tripadvisor`, `yelp`, `zillow`, `redfin`, `realtor`, `rightmove`, `rentcom`, `trulia`, `streeteasy`, `rentcafe`, `movoto`, `hotpads`, `apartmentlist`, `compass`, `affordablehousing`, `lennar`, `extraspace`, `publicstorage`, `uhaul`, `indeed`, `glassdoor`,
 `appstore`, `googleplay`, `g2`, `capterra`, `trustpilot`, `goodreads`, `googleads`, `metaads`, `sec`, `companieshouse`
 
@@ -9042,6 +9042,24 @@ figure up to 5000, as written); the CeraVe brand page (CERAVE) showed 67 results
 (3606000638020) read $14.99 CAD plus tax, 210 PC Optimum base points, an online stock level of 300 and at most 6 per
 order.
 Scavio is not affiliated with Shoppers Drug Mart. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [Shopee](https://scavio.dev/docs/shopee-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Shopee API for 8 Shopee stores: Singapore (`sg`), Malaysia (`my`), Philippines (`ph`), Indonesia (`id`), Thailand (`th`), Vietnam (`vn`), Taiwan (`tw`), Brazil (`br`). Prices come in each store's currency.
+
+| Tool | Description |
+|------|-------------|
+| `search_shopee` | Search one Shopee store: up to 100 products with title, price, currency, shop and item id, image, link and, where Shopee shows them, original price, discount, rating, units sold and location. There is no second page. 10 credits per 20 products returned. |
+| `get_shopee_product` | One Shopee product by link or ids: title, description, price, currency, rating, review count, image, shop and variants. Shopee hides the price of some products; price is then null. Not available for Taiwan: use the specs there. 3 credits. |
+| `get_shopee_product_specs` | What a Shopee product is, by link or ids: description, brand, category path, every image, variations and SKUs with stock yes or no, attributes, where it ships from, and the shop profile. No price. 1 credit. |
+| `get_shopee_reviews` | Reviews of one Shopee product, 20 per page: stars, text, date, variant bought, photos and video, seller reply, and separate ratings for quality, service and delivery. Not available for Indonesia. 20 credits per page. |
+| `get_shopee_shop` | One Shopee shop: rating with good, neutral and bad counts, followers, number of products, response rate and time, cancellation rate, official shop or not, opening date and last active time. 1 credit. |
+| `get_shopee_categories` | The category tree of one Shopee store in its own language, about 250 to 400 categories with id, level and parent. 1 credit. |
+| `get_shopee_trending_searches` | What people search for now on one Shopee store, 10 to 35 keywords in Shopee's order. Not available for Brazil. 1 credit. |
+| `get_shopee_search_suggestions` | The suggestions Shopee shows while someone types a search, in its order. 1 credit. |
+
+Platform key `shopee`. Nothing found, refused inputs and failed calls are free. `credits_used` in the response is what was charged. A product read can take up to a minute: set a client timeout of 100 s.
+Scavio is not affiliated with Shopee.
 
 ### [Similarweb](https://scavio.dev/docs/similarweb-website?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 

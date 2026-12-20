@@ -282,6 +282,7 @@ import { registerLondonDrugsTools } from "./londondrugs.js";
 import { registerTrademeTools } from "./trademe.js";
 import { registerShoppersDrugMartTools } from "./shoppersdrugmart.js";
 import { registerSimilarwebTools } from "./similarweb.js";
+import { registerShopeeTools } from "./shopee.js";
 import { registerArgosTools } from "./argos.js";
 import { registerMediaExpertTools } from "./mediaexpert.js";
 import { registerActionTools } from "./action.js";
@@ -637,6 +638,7 @@ const PLATFORMS: Record<string, RegisterFn> = {
   trademe: registerTrademeTools,
   shoppersdrugmart: registerShoppersDrugMartTools,
   similarweb: registerSimilarwebTools,
+  shopee: registerShopeeTools,
   argos: registerArgosTools,
   mediaexpert: registerMediaExpertTools,
   action: registerActionTools,
@@ -767,7 +769,7 @@ function warnOnce(message: string): void {
  * Turn a SCAVIO_PLATFORMS value into the canonical platform keys to register.
  *
  * Accepts a comma-separated list of platform keys, plus three keywords:
- *   all      — every platform (2296 tools)
+ *   all      — every platform (2304 tools)
  *   default  — expands to DEFAULT_PLATFORMS, so `default,sec,g2` is additive
  *   none     — no platform tools at all, leaving only get_usage
  *
@@ -976,6 +978,7 @@ export const TITLE_WORDS: Record<string, string> = {
   trademe: "Trade Me",
   shoppersdrugmart: "Shoppers Drug Mart",
   similarweb: "Similarweb",
+  shopee: "Shopee",
 };
 
 /** `get_tiktok_user_posts` -> `Get TikTok User Posts`. */
