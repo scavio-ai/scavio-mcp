@@ -14,7 +14,7 @@ import { trimResponse } from "../lib/trim-response.js";
 export function registerEbayTools(server: McpServer, getClient: () => ScavioClient) {
   server.tool(
     "search_ebay",
-    `Search eBay live or sold listings. sold=true for completed-sale price research. Either query or seller required; seller alone pages their catalogue. per_page only 60/120/240. 1 credit/page.`,
+    `Search eBay live or sold listings. Live: query or seller required; seller alone pages their catalogue; per_page only 60/120/240; 1 credit/page. sold=true: completed sales with price and date for price research; needs query, takes only days, min_price, site, limit, page_token; 3 credits per 20 results, free when none.`,
     {
       query: z.string().min(1).max(500).optional()
         .describe("Search keywords. Either this or seller required."),
@@ -35,7 +35,15 @@ export function registerEbayTools(server: McpServer, getClient: () => ScavioClie
       free_shipping: z.boolean().optional()
         .describe("Free shipping only."),
       sold: z.boolean().optional()
-        .describe("Completed sold listings for price research."),
+        .describe("Completed sales instead of live listings. Other filters are refused."),
+      days: z.number().int().min(1).max(90).optional()
+        .describe("With sold: days back, default 30."),
+      site: z.enum(["ebay.com", "ebay.co.uk", "ebay.de", "ebay.fr", "ebay.it", "ebay.es", "ebay.ca", "ebay.com.au"]).optional()
+        .describe("With sold: eBay site, default ebay.com. ebay.co.uk has no sale dates."),
+      limit: z.number().int().min(1).max(200).optional()
+        .describe("With sold: max results, default 20."),
+      page_token: z.string().optional()
+        .describe("With sold: next_page_token from the last response."),
       category_id: z.string().optional()
         .describe("Numeric eBay category id."),
       per_page: z.union([z.literal(60), z.literal(120), z.literal(240)]).optional()
