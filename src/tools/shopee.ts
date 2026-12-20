@@ -18,7 +18,7 @@ export function registerShopeeTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "search_shopee",
-    "Search one Shopee store: up to 100 products with title, price, currency, shop and item id, image, link and, where Shopee shows them, original price, discount, rating, units sold and location. There is no second page. 10 credits per 20 products returned. Nothing found, refused inputs and failed calls are free. Usually 7 to 30 s; allow 100 s.",
+    "Search one Shopee store: up to 100 products with title, price, currency, shop and item id, image, link and, where Shopee shows them, original price, discount, rating, units sold and location. There is no second page. Shopee sometimes answers a busy search with no products; note then says so, so send it again before telling the user there is no match. 10 credits per 20 products returned. Nothing found, refused inputs and failed calls are free. Usually 7 to 30 s; allow 100 s.",
     {
       query: z.string().min(1).max(200)
         .describe("Search words. The store's own language finds the most."),
