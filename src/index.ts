@@ -85,6 +85,11 @@ async function startHttp() {
     env.OPENAI_APPS_CHALLENGE ? c.text(env.OPENAI_APPS_CHALLENGE) : c.text("Not Found", 404),
   );
 
+  // Muse Connector Platform server verification. The token is public (it is in the
+  // URL); a new challenge in the portal means a new token here.
+  const MUSE_CHALLENGE = "79142ad1c942dee7ee344453c6fa03b6f2c29e5f99d49f6345fad3fcdd7eb788";
+  app.get(`/.well-known/muse-challenge/${MUSE_CHALLENGE}`, (c) => c.text(`muse-challenge=${MUSE_CHALLENGE}`));
+
   /** What one request is served: the tool set, who is calling, and the server instructions. */
   const endpoint = async (c: Context, host: HostProfile | null, apiKey: string): Promise<[ToolSet, RequestContext, string?]> => {
     if (host) {
