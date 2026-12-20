@@ -283,6 +283,14 @@ import { registerTrademeTools } from "./trademe.js";
 import { registerShoppersDrugMartTools } from "./shoppersdrugmart.js";
 import { registerSimilarwebTools } from "./similarweb.js";
 import { registerShopeeTools } from "./shopee.js";
+import { registerDouyinTools } from "./douyin.js";
+import { registerWeiboTools } from "./weibo.js";
+import { registerEtsyTools } from "./etsy.js";
+import { registerFacebookTools } from "./facebook.js";
+import { registerGithubTools } from "./github.js";
+import { registerPinterestTools } from "./pinterest.js";
+import { registerTwitchTools } from "./twitch.js";
+import { registerAdsTools } from "./ads.js";
 import { registerArgosTools } from "./argos.js";
 import { registerMediaExpertTools } from "./mediaexpert.js";
 import { registerActionTools } from "./action.js";
@@ -639,6 +647,14 @@ const PLATFORMS: Record<string, RegisterFn> = {
   shoppersdrugmart: registerShoppersDrugMartTools,
   similarweb: registerSimilarwebTools,
   shopee: registerShopeeTools,
+  douyin: registerDouyinTools,
+  weibo: registerWeiboTools,
+  etsy: registerEtsyTools,
+  facebook: registerFacebookTools,
+  github: registerGithubTools,
+  pinterest: registerPinterestTools,
+  twitch: registerTwitchTools,
+  ads: registerAdsTools,
   argos: registerArgosTools,
   mediaexpert: registerMediaExpertTools,
   action: registerActionTools,
@@ -979,6 +995,14 @@ export const TITLE_WORDS: Record<string, string> = {
   shoppersdrugmart: "Shoppers Drug Mart",
   similarweb: "Similarweb",
   shopee: "Shopee",
+  douyin: "Douyin",
+  weibo: "Weibo",
+  etsy: "Etsy",
+  facebook: "Facebook",
+  github: "GitHub",
+  pinterest: "Pinterest",
+  twitch: "Twitch",
+  ads: "Ads",
 };
 
 /** `get_tiktok_user_posts` -> `Get TikTok User Posts`. */

@@ -409,4 +409,93 @@ export function registerTiktokTools(server: McpServer, getClient: () => ScavioCl
     },
     depth("user/region"),
   );
+
+  server.tool(
+    "get_tiktok_ad",
+    "Get full detail for a single TikTok ad by its id: title, brand, objective, engagement, the countries it ran in, its landing page and playable creative. 1 credit.",
+    {
+      ad_id: z.string()
+        .describe("The ad's numeric id, as carried by every search result."),
+    },
+    async (params) => {
+      try {
+        return trimResponse(await getClient().post("/api/v1/tiktok/ads/detail", params));
+      } catch (err) {
+        return handleApiError(err);
+      }
+    },
+  );
+
+  server.tool(
+    "search_tiktok_ads",
+    "Search ads running on TikTok by keyword, industry and country. Returns each ad's title, brand, objective, click-through rate, likes and cover, with pagination. Provide a keyword or an industry. 1 credit.",
+    {
+      keyword: z.string().min(1).max(200).optional()
+        .describe("Keyword to match ad copy and creative by."),
+      industry: z.string().min(1).max(100).optional()
+        .describe("Restrict results to a single industry."),
+      country: z.string().optional()
+        .describe("Two-letter country the ad ran in (defaults to US)."),
+      objective: z.string().max(100).optional()
+        .describe("Restrict to ads with a given campaign objective."),
+      ad_format: z.string().max(50).optional()
+        .describe("Restrict to a given ad format."),
+      period: z.union([z.union([z.literal(7)]), z.union([z.literal(30)]), z.union([z.literal(180)])]).optional()
+        .describe("Lookback window in days (7, 30 or 180; defaults to 180)."),
+      order_by: z.string().max(50).optional()
+        .describe("Result ordering."),
+      page: z.number().int().min(1).max(100).optional()
+        .describe("Page number"),
+      limit: z.number().int().min(1).max(50).optional()
+        .describe("Results per page"),
+    },
+    async (params) => {
+      try {
+        return trimResponse(await getClient().post("/api/v1/tiktok/ads/search", params));
+      } catch (err) {
+        return handleApiError(err);
+      }
+    },
+  );
+
+  server.tool(
+    "get_tiktok_top_ads",
+    "Get the top-performing ads on TikTok, optionally filtered by industry and country. Returns each ad's click-through rate, likes, a performance highlight and cover, with pagination. 1 credit.",
+    {
+      industry: z.string().min(1).max(100).optional()
+        .describe("Restrict results to a single industry."),
+      country: z.string().optional()
+        .describe("Two-letter country the ad ran in."),
+      page: z.number().int().min(1).max(100).optional()
+        .describe("Page number"),
+      limit: z.number().int().min(1).max(50).optional()
+        .describe("Results per page"),
+    },
+    async (params) => {
+      try {
+        return trimResponse(await getClient().post("/api/v1/tiktok/ads/top", params));
+      } catch (err) {
+        return handleApiError(err);
+      }
+    },
+  );
+
+  server.tool(
+    "get_tiktok_video_transcript",
+    "Get the spoken-word transcript of a TikTok video as timestamped segments and full text. Returns available:false for videos with no spoken captions (music, dance, or muted clips). 1 credit.",
+    {
+      video_id: z.string().optional(),
+      url: z.string().max(2000).optional()
+        .describe("A TikTok video URL or share link (alternative to video_id)"),
+      language: z.string().optional()
+        .describe("Preferred transcript language (2-letter code); defaults to the original spoken language"),
+    },
+    async (params) => {
+      try {
+        return trimResponse(await getClient().post("/api/v1/tiktok/video/transcript", params));
+      } catch (err) {
+        return handleApiError(err);
+      }
+    },
+  );
 }

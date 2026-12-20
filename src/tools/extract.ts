@@ -277,4 +277,22 @@ export function registerExtractTool(server: McpServer, getClient: () => ScavioCl
       }
     },
   );
+
+  server.tool(
+    "screenshot_url",
+    "Give any public URL and get back a screenshot of the page as a PNG, returned inline as a base64 data URI ready to drop into an <img> tag. Size the viewport, capture the full page, or wait for late-painting content. 1 credit.",
+    {
+      url: z.string().min(1).max(2048)
+        .describe("The page to capture. http(s) only; a bare host like example.com is upgraded to https. Internal/loopback hosts are rejected. Always captured as a full-page image."),
+      mode: z.enum(["normal", "advanced", "ultra"]).optional()
+        .describe("Capture tier. `normal` works for most sites; `advanced` waits longer for JavaScript-built pages to finish painting; `ultra` reaches the hardest anti-bot sites and costs more credits. Defaults to normal."),
+    },
+    async (params) => {
+      try {
+        return trimResponse(await getClient().post("/api/v1/extract/screenshot", params));
+      } catch (err) {
+        return handleApiError(err);
+      }
+    },
+  );
 }

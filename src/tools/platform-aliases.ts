@@ -4,6 +4,11 @@ import type { PlatformInfo } from "../lib/tool-search.js";
 
 const EXTRA: Record<string, readonly string[]> = {
   x: ["Twitter", "X.com"],
+  weibo: ["Sina Weibo"],
+  tiktok: ["TikTok Ads", "TikTok Ad Library"],
+  facebook: ["FB", "facebook.com"],
+  github: ["github.com"],
+  ads: ["Ad Library", "Ad Libraries", "cross-platform ads"],
   google: ["Google Maps", "Google Shopping", "Google Trends", "Google News", "Google Flights", "Google Hotels", "Google AI Mode", "Google Search"],
   metaads: ["Meta Ads", "Meta Ad Library", "Facebook Ads", "Facebook Ad Library", "Instagram Ads"],
   googleads: ["Google Ads", "Google Ads Transparency", "Google Ads Transparency Center"],
@@ -44,7 +49,7 @@ const EXTRA: Record<string, readonly string[]> = {
   farmandfleet: ["Farm and Fleet"],
   hpstore: ["HP"],
   youtube: ["YT"],
-  linkedin: ["LinkedIn Jobs"],
+  linkedin: ["LinkedIn Jobs", "LinkedIn Ads", "LinkedIn Ad Library"],
 };
 
 export const PLATFORM_INFO: readonly PlatformInfo[] = PLATFORM_KEYS.map((key) => ({

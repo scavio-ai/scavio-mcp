@@ -594,4 +594,38 @@ export function registerGoogleTools(server: McpServer, getClient: () => ScavioCl
       }
     },
   );
+
+  server.tool(
+    "google_maps_geo_grid",
+    "Track where a business ranks in Google Maps local results across a grid of points around a location \u2014 the classic local-SEO geo-grid. Given a search term and a target business (by Place ID and/or name), returns the business's rank at each grid point plus an aggregate summary (average, best, worst rank and coverage). Billed per grid point: N x N points cost N^2 credits, and any point that returns no data is not charged.",
+    {
+      query: z.string().min(1).max(500)
+        .describe("The search term to measure the business's local ranking for"),
+      target_place_id: z.string().min(1).max(256).optional()
+        .describe("Place ID of the business to track (exact match, preferred). Provide this and/or target_name."),
+      target_name: z.string().min(1).max(256).optional()
+        .describe("Business name to track (case-insensitive substring match). Used when no target_place_id is given."),
+      center: z.object({ lat: z.number().min(-90).max(90).describe("Center latitude"), lng: z.number().min(-180).max(180).describe("Center longitude") })
+        .describe("Geographic center of the grid"),
+      grid_size: z.number().int().optional()
+        .describe("Grid dimension N for an N x N lattice of points (3, 5, or 7)"),
+      radius_km: z.number().max(100).optional()
+        .describe("Half-extent of the grid from the center, in kilometers"),
+      zoom: z.number().int().min(1).max(21).optional()
+        .describe("Map zoom level applied at every grid point"),
+      hl: z.string().min(2).max(5).optional()
+        .describe("UI language"),
+      gl: z.string().min(2).max(2).optional()
+        .describe("Geo location country"),
+      google_domain: z.string().min(1).max(64).optional()
+        .describe("Regional Google domain"),
+    },
+    async (params) => {
+      try {
+        return trimResponse(await getClient().post("/api/v2/google/maps/geo-grid", params));
+      } catch (err) {
+        return handleApiError(err);
+      }
+    },
+  );
 }

@@ -132,4 +132,44 @@ export function registerLinkedinTools(server: McpServer, getClient: () => Scavio
     },
     call("/api/v1/linkedin/post/comments"),
   );
+
+  server.tool(
+    "get_linkedin_ad",
+    "Full detail for a single LinkedIn ad by its id: advertiser, who paid for it, ad copy, creative, and the about-the-ad breakdown. For ads covered by EU transparency rules it also returns estimated impressions and the advertiser's targeting; these are absent on other ads. 6 credits.",
+    {
+      ad_id: z.string().optional()
+        .describe("The ad's numeric id, as carried by every search result."),
+      url: z.string().optional()
+        .describe("A full ad detail URL, as an alternative to ad_id."),
+    },
+    async (params) => {
+      try {
+        return trimResponse(await getClient().post("/api/v1/linkedin/ads/detail", params));
+      } catch (err) {
+        return handleApiError(err);
+      }
+    },
+  );
+
+  server.tool(
+    "search_linkedin_ads",
+    "Search ads running across LinkedIn by keyword and/or advertiser. Returns the ads on the page with advertiser, ad copy, format, the promoted label and a detail link. Filter by one or more countries and by a recent time window. Provide keyword or company_id. 6 credits.",
+    {
+      keyword: z.string().min(1).optional()
+        .describe("Keyword to search ads by."),
+      company_id: z.string().optional()
+        .describe("The advertiser's numeric LinkedIn company id."),
+      countries: z.union([z.string(), z.array(z.string())]).optional()
+        .describe("One or more 2-letter country codes to restrict results to."),
+      date_option: z.string().optional()
+        .describe("Restrict to ads seen within a given recent time window."),
+    },
+    async (params) => {
+      try {
+        return trimResponse(await getClient().post("/api/v1/linkedin/ads/search", params));
+      } catch (err) {
+        return handleApiError(err);
+      }
+    },
+  );
 }
