@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import { cors } from "hono/cors";
 import { createHash } from "node:crypto";
 import { env } from "../lib/env.js";
@@ -8,10 +9,19 @@ import {
   clientStore,
   verifySignedToken,
 } from "./provider.js";
+import { consentInfo, displayName } from "./consent.js";
 import { redirectUriAllowed } from "./redirect.js";
 import { HOSTS } from "../hosts/index.js";
 
 export const authApp = new Hono();
+
+// These routes take requests from anyone, so bodies and kept values are small.
+const smallBody = bodyLimit({
+  maxSize: 64 * 1024,
+  onError: (c) => c.json({ error: "invalid_request", error_description: "Request body too large" }, 413),
+});
+for (const path of ["/register", "/authorize", "/token"]) authApp.use(path, smallBody);
+const MAX_STATE = 8 * 1024;
 
 // --- OAuth Metadata ---
 
@@ -134,31 +144,43 @@ authApp.all("/authorize", async (c) => {
     return c.redirect(url.toString(), 302);
   };
 
+  // Not echoed back: it would not fit in the redirect either.
+  if (state && state.length > MAX_STATE) {
+    return c.json({ error: "invalid_request", error_description: "state too long" }, 400);
+  }
   if (responseType !== "code") return errorRedirect("unsupported_response_type", "Only 'code' supported");
   if (!codeChallenge) return errorRedirect("invalid_request", "code_challenge required");
   if (codeChallengeMethod !== "S256") return errorRedirect("invalid_request", "Only S256 supported");
+  if (!/^[\w-]{43}$/.test(codeChallenge)) return errorRedirect("invalid_request", "Invalid code_challenge");
 
   // Store pending session, redirect to dashboard consent page
+  const clientName = displayName(client);
   const sessionId = pendingSessionStore.create({
     clientId,
+    clientName,
     redirectUri: resolvedRedirect,
     state,
     codeChallenge,
-    scopes: scope ? scope.split(" ") : [],
+    scopes: scope ? scope.slice(0, 1024).split(" ") : [],
   });
 
   const callbackUrl = `${env.ISSUER_URL}/oauth/callback`;
   const dashboardUrl = new URL(`${env.DASHBOARD_URL}/mcp/authorize`);
   dashboardUrl.searchParams.set("session", sessionId);
   dashboardUrl.searchParams.set("callback", callbackUrl);
-  // Self-reported by the client at registration (Claude, Cursor, Codex...), shown on the consent page.
-  const clientName = String((client as { client_name?: unknown }).client_name ?? "")
-    .replace(/[^\w .()-]/g, "")
-    .trim()
-    .slice(0, 40);
+  // The page asks /oauth/session for the name and address; this one is for older dashboards.
   if (clientName) dashboardUrl.searchParams.set("client", clientName);
 
   return c.redirect(dashboardUrl.toString(), 302);
+});
+
+// --- What the consent page shows (src/auth/consent.ts) ---
+
+authApp.get("/oauth/session", cors({ origin: new URL(env.DASHBOARD_URL).origin }), (c) => {
+  const session = pendingSessionStore.peek(c.req.query("session") ?? "");
+  c.header("Cache-Control", "no-store");
+  if (!session) return c.json({ error: "invalid_request", error_description: "Invalid or expired session" }, 404);
+  return c.json(consentInfo(session.clientName, session.redirectUri));
 });
 
 // --- OAuth Callback (from dashboard consent page) ---

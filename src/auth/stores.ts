@@ -14,6 +14,8 @@ type AuthCodeData = {
 
 type PendingSession = {
   clientId: string;
+  /** As shown on the consent page. */
+  clientName: string;
   redirectUri: string;
   state?: string;
   codeChallenge: string;
@@ -25,12 +27,39 @@ const AUTH_CODE_TTL = 5 * 60 * 1000;      // 5 min
 const SESSION_TTL = 10 * 60 * 1000;       // 10 min
 const CLIENT_CACHE_TTL = 60 * 60 * 1000;  // 1 hour
 
+// Anyone can start a sign-in or register a client, so each store has a ceiling.
+// Past it the oldest entry goes; with the body limit in routes.ts that bounds
+// what strangers can make this process remember.
+const MAX_CODES = 5_000;
+const MAX_SESSIONS = 5_000;
+const MAX_CLIENTS = 500;
+
+/** Adds an entry, then drops what is over the ceiling, oldest first (a Map keeps insertion order). */
+function remember<T>(map: Map<string, T>, key: string, value: T, max: number): void {
+  map.delete(key);
+  map.set(key, value);
+  for (const oldest of map.keys()) {
+    if (map.size <= max) break;
+    map.delete(oldest);
+  }
+}
+
+/** Drops expired entries. Every entry of one store lives equally long, so the oldest expire first. */
+function dropExpired<T extends { expiresAt: number }>(map: Map<string, T>): void {
+  const now = Date.now();
+  for (const [key, value] of map) {
+    if (value.expiresAt >= now) break;
+    map.delete(key);
+  }
+}
+
 export class AuthCodeStore {
   private codes = new Map<string, AuthCodeData>();
 
   generate(data: Omit<AuthCodeData, "expiresAt">): string {
     const code = randomBytes(32).toString("hex");
-    this.codes.set(code, { ...data, expiresAt: Date.now() + AUTH_CODE_TTL });
+    dropExpired(this.codes);
+    remember(this.codes, code, { ...data, expiresAt: Date.now() + AUTH_CODE_TTL }, MAX_CODES);
     return code;
   }
 
@@ -48,8 +77,15 @@ export class PendingSessionStore {
 
   create(data: Omit<PendingSession, "expiresAt">): string {
     const id = randomBytes(24).toString("hex");
-    this.sessions.set(id, { ...data, expiresAt: Date.now() + SESSION_TTL });
+    dropExpired(this.sessions);
+    remember(this.sessions, id, { ...data, expiresAt: Date.now() + SESSION_TTL }, MAX_SESSIONS);
     return id;
+  }
+
+  /** Reads a live session without using it up. */
+  peek(id: string): PendingSession | null {
+    const data = this.sessions.get(id);
+    return data && data.expiresAt >= Date.now() ? data : null;
   }
 
   consume(id: string): PendingSession | null {
@@ -103,16 +139,14 @@ export class ClientStore implements OAuthRegisteredClientsStore {
 
     // Signed id: the registration travels in the id itself.
     if (clientId.startsWith(SIGNED_PREFIX)) {
-      const client = this.decode(clientId);
-      if (client) this.clients.set(clientId, { client, cachedAt: Date.now() });
-      return client;
+      return this.decode(clientId);
     }
 
     // CIMD: if client_id is a URL, fetch metadata from it
     if (clientId.startsWith("https://")) {
       const meta = await fetchClientMetadata(clientId);
       if (meta) {
-        this.clients.set(clientId, { client: meta, cachedAt: Date.now() });
+        remember(this.clients, clientId, { client: meta, cachedAt: Date.now() }, MAX_CLIENTS);
         return meta;
       }
     }
@@ -124,13 +158,15 @@ export class ClientStore implements OAuthRegisteredClientsStore {
     client: Omit<OAuthClientInformationFull, "client_id" | "client_id_issued_at">
   ): Promise<OAuthClientInformationFull> {
     const issuedAt = Math.floor(Date.now() / 1000);
-    const clientId = this.encode(client, issuedAt) ?? `scavio_${randomBytes(16).toString("hex")}`;
+    const signedId = this.encode(client, issuedAt);
+    const clientId = signedId ?? `scavio_${randomBytes(16).toString("hex")}`;
     const full: OAuthClientInformationFull = {
       ...client,
       client_id: clientId,
       client_id_issued_at: issuedAt,
     };
-    this.clients.set(clientId, { client: full, cachedAt: Date.now() });
+    // A signed id carries its own registration; only the others need remembering.
+    if (!signedId) remember(this.clients, clientId, { client: full, cachedAt: Date.now() }, MAX_CLIENTS);
     return full;
   }
 
