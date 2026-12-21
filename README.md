@@ -487,6 +487,12 @@ single page.
 | `search_amazon` | Search product listings across 22 marketplaces (no sort option; optional price range) |
 | `get_amazon_product` | Get full product details by ASIN |
 | `get_amazon_offers` | List every seller offering an ASIN, with buy-box winner; filter to Amazon itself, one seller or a price range |
+| `get_amazon_bestsellers` | Best Sellers or New Releases top 100 for a category, with subcategories to drill into |
+| `get_amazon_categories` | One level of the category tree, with node ids |
+| `get_amazon_category` | Products in a category (browse node), paged |
+| `get_amazon_seller` | A marketplace seller's ratings by period, star breakdown and latest feedback (amazon.com) |
+| `get_amazon_seller_products` | A seller's storefront, paged |
+| `get_amazon_search_suggestions` | Autocomplete terms for a partial query |
 | `get_amazon_options` | List the supported marketplaces and their country codes (free) |
 
 ### [Walmart API](https://scavio.dev/docs/walmart-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)

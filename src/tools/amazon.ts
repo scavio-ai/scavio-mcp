@@ -21,7 +21,7 @@ import { trimResponse, type TrimOptions } from "../lib/trim-response.js";
 // 2. Locale is now a single `country` param carrying a TWO-LETTER country code
 //    (us, gb, de), not an Amazon domain suffix (com, co.uk) and not a ZIP.
 //
-// The three data tools cost 1 credit each. get_amazon_options is a free lookup:
+// The nine data tools cost 1 credit each. get_amazon_options is a free lookup:
 // it is the only Amazon path that is a GET, takes no params, needs no auth and
 // is not billed.
 
@@ -95,6 +95,80 @@ export function registerAmazonTools(server: McpServer, getClient: () => ScavioCl
       max_price: maxPrice,
     },
     call("/api/v1/amazon/offers"),
+  );
+
+  // Pages outside the plugin. Each takes `country` only, and a market the page
+  // does not answer in is a 400 (not a silent fallback), so the lists below
+  // are what a live call proved.
+  const pageCountry = (supported: string) =>
+    z.string().regex(/^[A-Za-z]{2}$/).optional().describe(`Country, default 'us'. UK is 'gb'. ${supported}`);
+  const sellerId = z.string().min(8).max(20)
+    .describe("Amazon seller id, e.g. 'A17MC6HOH9AVE6' (seller_id on an offer, or seller= in a seller page URL).");
+  const category = z.string().max(60).optional()
+    .describe("Department slug ('electronics') or node id ('502394') from subcategories[].category. Omit for the top level.");
+
+  server.tool(
+    "get_amazon_bestsellers",
+    `Amazon Best Sellers or New Releases top 100 for a category, 50 ranks a page (page 1-2). Ranks 31-50 of a page have asin+rank only. Also returns subcategories to drill into. 1 credit.`,
+    {
+      category,
+      list: z.enum(["bestsellers", "new_releases"]).optional().describe("Default bestsellers."),
+      page: z.number().int().min(1).max(2).optional().describe("1 = ranks 1-50, 2 = 51-100."),
+      country: pageCountry("Not cn."),
+    },
+    call("/api/v1/amazon/bestsellers"),
+  );
+
+  server.tool(
+    "get_amazon_categories",
+    `One level of Amazon's category tree: departments, or a category's children, with node ids for get_amazon_category and get_amazon_bestsellers. 1 credit.`,
+    {
+      category,
+      country: pageCountry("Not cn. Node ids differ per country."),
+    },
+    call("/api/v1/amazon/categories"),
+  );
+
+  server.tool(
+    "get_amazon_category",
+    `Products in an Amazon category (browse node), paged: asin, price, was_price, rating, reviews, badge. 1 credit/page.`,
+    {
+      node_id: z.string().regex(/^\d{1,15}$/).describe("Browse node id, e.g. '502394' (from get_amazon_categories)."),
+      page: z.number().int().min(1).max(400).optional().describe("Page, 1-based."),
+      country: pageCountry("Not cn."),
+    },
+    call("/api/v1/amazon/category"),
+  );
+
+  server.tool(
+    "get_amazon_seller",
+    `Amazon marketplace seller profile: ratings for 30d/90d/12m/lifetime, star breakdown, business name/address, latest 5 feedback. amazon.com only. 1 credit.`,
+    {
+      seller_id: sellerId,
+      country: pageCountry("Only 'us'."),
+    },
+    call("/api/v1/amazon/seller"),
+  );
+
+  server.tool(
+    "get_amazon_seller_products",
+    `What an Amazon marketplace seller lists (their storefront), paged. 1 credit/page.`,
+    {
+      seller_id: sellerId,
+      page: z.number().int().min(1).max(400).optional().describe("Page, 1-based."),
+      country: pageCountry("Not cn."),
+    },
+    call("/api/v1/amazon/seller-products"),
+  );
+
+  server.tool(
+    "get_amazon_search_suggestions",
+    `Autocomplete terms Amazon's search box shows for a partial query (about 10), in Amazon's order. 1 credit.`,
+    {
+      query: z.string().min(1).max(100).describe("Partial term, e.g. 'air fry'."),
+      country: pageCountry("Not cn or in."),
+    },
+    call("/api/v1/amazon/suggestions"),
   );
 
   server.tool(
