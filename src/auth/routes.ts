@@ -73,7 +73,9 @@ authApp.post("/register", cors({ origin: "*" }), async (c) => {
   let body: any;
   try {
     body = await c.req.json();
-  } catch {
+  } catch (err) {
+    // A streamed body (no Content-Length) cut off by smallBody: let it answer 413.
+    if (err instanceof Error && err.name === "BodyLimitError") throw err;
     return c.json({ error: "invalid_client_metadata", error_description: "Invalid JSON" }, 400);
   }
   if (!body.redirect_uris || !Array.isArray(body.redirect_uris)) {
