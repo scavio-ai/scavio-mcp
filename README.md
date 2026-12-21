@@ -4247,7 +4247,7 @@ track prices, poll and store your own.
 
 ### OLX
 
-OLX Europe classifieds: used goods, cars, real estate and jobs, with sellers, category filters and similar ads (olx.pl, olx.ro, olx.pt, olx.bg, olx.ua, olx.kz and olx.uz). OLX Brasil, olx.in and other OLX-branded sites are not covered.
+OLX Europe classifieds: used goods, cars, real estate and jobs, with sellers, category filters and similar ads (olx.pl, olx.ro, olx.pt, olx.bg, olx.ua, olx.kz and olx.uz), plus OLX Brasil (olx.com.br, BRL, Portuguese) on `search_olx` and `get_olx_offer`. olx.in and other OLX-branded sites are not covered.
 
 | Tool | Description |
 |------|-------------|
@@ -4268,6 +4268,15 @@ UAH), kz (olx.kz, KZT) and uz (olx.uz, UZS) on every tool except
 and labels come back in the site's language: Polish on pl, Russian by default
 on kz and uz; `language` (`kk` on kz, `uz` on uz) switches search, seller ads
 and offer to Kazakh or Uzbek. `olx_delivery` is not available on kz and uz.
+OLX Brasil (`country: "br"`) works on `search_olx` and `get_olx_offer` only.
+On br, search needs `query` and accepts only `query`, `page` (1-100, 50 ads a
+page), `sort`, `min_price` / `max_price` (whole reais) and `state` (br only:
+two-letter state code such as `sp`, `rj`, `mg`); every other filter and
+`language` is a 400. br search rows carry `location.state`, `listed_at` and
+`photo_count` and no seller. br offer takes the ad number (6-12 digits) with
+`country: "br"` or an olx.com.br link, and adds `pix_price`,
+`seller_pays_shipping`, `vehicle` (FIPE price and the OLX price reference, car
+ads only) and seller `sales_count` / `average_dispatch_time`.
 OLX lets anyone page through the first 1,000 results of a search only
 (`total_capped`); kz and uz hide large totals (`total` null). `newest` orders
 by last refresh (sellers can refresh an ad), not first posting. Discover a
