@@ -7,6 +7,7 @@ import { trimResponse } from "../lib/trim-response.js";
 // Shapes mirror backend/src/routes/alibaba.ts (Alibaba.com, the global B2B marketplace where buyers source from
 // manufacturers and wholesale suppliers; one global catalogue shown in 16 display languages and 10 display currencies).
 // 1 credit on every tool. Rules the backend enforces and zod here does not: product takes exactly one of product_id or
+// url, and shipping and related take exactly one of product_id or url, buying-request exactly one of buying_request_id or
 // url. No zod `.default()`: the MCP SDK would post a defaulted field on every call.
 
 const SITE =
@@ -132,5 +133,53 @@ export function registerAlibabaTools(server: McpServer, getClient: () => ScavioC
       query: z.string().min(1).max(100).describe("The start of a search (a word or two), e.g. 'led str'."),
     },
     post("suggestions"),
+  );
+
+  server.tool(
+    "search_alibaba_buying_requests",
+    `Search the open buying requests (RFQs, Request for Quotation) buyers post on ${SITE} 20 a page, newest or most relevant first: query, country, posted_within, sort, page, page_size (20), total, total_pages (up to 100), has_more, count, items [{buying_request_id (the input of get_alibaba_buying_request), rfq_number, title, description_snippet, image, quantity {value, unit}, delivery_country, posted (as the site shows it, e.g. '17 hours before'), quotes_left (quotes the buyer still accepts), has_attachments, buyer_badges (the site's labels: email_confirmed, experienced_buyer, completed_order_via_rfq, typically_replies, ...), url}]. The buyer's name and profile are never returned; phone numbers and emails typed into a request are removed. A search with no match answers with count 0. ${BILL}`,
+    {
+      query: z.string().min(1).max(120).optional()
+        .describe("Search words, e.g. 'led strip lights'. Omit to list all open buying requests."),
+      page: page(20),
+      country: z.string().length(2).optional()
+        .describe("The buyer's delivery country, a two-letter country code (US, GB, DE, ...)."),
+      posted_within: z.enum(["1h", "3h", "12h", "24h", "3d", "7d"]).optional()
+        .describe("Only requests posted within the last 1h, 3h, 12h, 24h, 3d or 7d."),
+      sort: z.enum(["relevance", "newest"]).optional().describe("relevance (default) or newest."),
+    },
+    post("buying-requests"),
+  );
+
+  server.tool(
+    "get_alibaba_buying_request",
+    `One buying request (RFQ) on ${SITE} in full, by id or link: buying_request_id, rfq_number, url, title, category_path [{name, category_id}], quantity {value, unit}, ship_to (country name), posted_date (YYYY-MM-DD), posted_timezone (as the site states it), quotes_left, quotes_received, specifications [{name, value}] (the request's fields as the buyer filled them), details (the buyer's full description), attachment_count (the attachments themselves are not returned). The buyer's name and profile are never returned; phone numbers and emails typed into the request are removed. A request that is missing or closed is a charged 404. ${BILL}`,
+    {
+      buying_request_id: z.string().min(40).max(120).optional()
+        .describe("The request's id (items[].buying_request_id from search_alibaba_buying_requests, starts with ID1). Send this or url."),
+      url: z.string().min(40).max(500).optional()
+        .describe("Or the request's link (sourcing.alibaba.com/rfq_detail.htm?p=...), instead of buying_request_id."),
+    },
+    post("buying-request"),
+  );
+
+  server.tool(
+    "get_alibaba_shipping",
+    `The shipping line a US buyer sees on one product of ${SITE} By product id or link: product_id, url, currency (USD), ship_to (US), method (e.g. Standard or ocean freight), fee (as shown, e.g. FREE shipping), free_shipping, delivery (as shown, e.g. a guaranteed date range or an estimated transit time), delivery_type (guaranteed or transit_time), freight_rate_only (true when the site shows its general sea-freight rate per kg instead of a price for this product). US delivery only. A product the site does not have is a charged 404. ${BILL}`,
+    {
+      product_id: z.string().min(1).max(30).optional().describe("The product's numeric id (items[].product_id), e.g. '1601315292887'. Send this or url."),
+      url: z.string().min(20).max(600).optional().describe("Or a product link on alibaba.com, instead of product_id."),
+    },
+    post("shipping"),
+  );
+
+  server.tool(
+    "get_alibaba_related_products",
+    `The recommended products shown on one product page of ${SITE} About 100, by product id or link: product_id, url, currency (USD), count, items [{title, image, price {min, max, text}, moq, badge (e.g. Easy Return)}]. The site shows them without a product id or link, so none is returned; search by title to open one. A product the site does not have is a charged 404. ${BILL}`,
+    {
+      product_id: z.string().min(1).max(30).optional().describe("The product's numeric id (items[].product_id), e.g. '1601315292887'. Send this or url."),
+      url: z.string().min(20).max(600).optional().describe("Or a product link on alibaba.com, instead of product_id."),
+    },
+    post("related"),
   );
 }

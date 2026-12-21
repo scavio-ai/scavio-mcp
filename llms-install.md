@@ -1,6 +1,6 @@
 # Scavio MCP Server - LLM Installation Guide
 
-Scavio is a unified search and data API for AI agents: web search (Google SERP, AI Mode, Maps, Shopping, Flights, Hotels, News, Trends), page extraction for any URL, and structured data across e-commerce, social, travel, real estate, jobs, app stores, software and business reviews, ad libraries and company filings. 2304 tools across 325 platforms plus Extract (single pages, site maps, crawls and batches), one API key.
+Scavio is a unified search and data API for AI agents: web search (Google SERP, AI Mode, Maps, Shopping, Flights, Hotels, News, Trends), page extraction for any URL, and structured data across e-commerce, social, travel, real estate, jobs, app stores, software and business reviews, ad libraries and company filings. 2425 tools across 337 platforms plus Extract (single pages, site maps, crawls and batches), one API key.
 
 ## Prerequisites
 
@@ -11,13 +11,13 @@ Ask the user for their API key before configuring. Never invent or reuse a place
 
 ## Important: how tools load
 
-**Remote server (recommended):** lists 5 tools (`search_tools`, `list_tools`, `get_tool_details`, `call_tool`, `call_job_tool`) and reaches all 2304 through them. No platform choice is needed. Add `?platforms=default` to the URL only if the user's code needs the older 146-tool list.
+**Remote server (recommended):** lists 5 tools (`search_tools`, `list_tools`, `get_tool_details`, `call_tool`, `call_job_tool`) and reaches all 2425 through them. No platform choice is needed. Add `?platforms=default` to the URL only if the user's code needs the older 146-tool list.
 
-**Local server:** registering all 2304 tools writes ~5302KB into `tools/list`, over a million tokens of context in every session and more tools than some clients accept. So it registers a default set (146 tools, 119KB) and gates the rest behind `SCAVIO_PLATFORMS`.
+**Local server:** registering all 2425 tools writes ~5396KB into `tools/list`, over a million tokens of context in every session and more tools than some clients accept. So it registers a default set (146 tools, 119KB) and gates the rest behind `SCAVIO_PLATFORMS`.
 
 **Default (env var unset):** `extract`, `company`, `google`, `youtube`, `amazon`, `walmart`, `reddit`, `tiktok`, `tiktok-shop`, `instagram`, `x`, `linkedin` - 143 tools including `get_usage`. This is the platform set 0.12.x shipped plus Extract and Company Enrich, so upgrading never removes a tool.
 
-**To add platforms**, set `SCAVIO_PLATFORMS` to a comma-separated list of platform keys. `default` expands to the set above, so `SCAVIO_PLATFORMS=default,zillow,redfin` is additive. `SCAVIO_PLATFORMS=all` registers all 2304 tools. `SCAVIO_PLATFORMS=none` registers only `get_usage`.
+**To add platforms**, set `SCAVIO_PLATFORMS` to a comma-separated list of platform keys. `default` expands to the set above, so `SCAVIO_PLATFORMS=default,zillow,redfin` is additive. `SCAVIO_PLATFORMS=all` registers all 2425 tools. `SCAVIO_PLATFORMS=none` registers only `get_usage`.
 
 Ask the user which platforms they actually need, and set only those. Do not set `all` unless the user asks for it - it is the configuration that causes context bloat and client tool-limit errors.
 

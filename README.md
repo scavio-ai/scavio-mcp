@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2412 tools across 337 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2425 tools across 337 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**You do not load 2412 tools.** The remote server lists 5 tools, about 1,200 tokens, and the agent finds the rest when it needs them: see [How tools load](#how-tools-load). Registering all 2412 would put ~5379KB of tool definitions, over a million tokens, into every session. Running locally, the default is 146 tools on the most used platforms.
+**You do not load 2425 tools.** The remote server lists 5 tools, about 1,200 tokens, and the agent finds the rest when it needs them: see [How tools load](#how-tools-load). Registering all 2425 would put ~5396KB of tool definitions, over a million tokens, into every session. Running locally, the default is 146 tools on the most used platforms.
 
 ## Remote MCP Server
 
@@ -209,7 +209,7 @@ Add to settings (`Cmd+,`):
 
 ### Remote server: every platform through 5 tools
 
-`https://mcp.scavio.dev/mcp` lists 5 tools, about 5KB, and reaches all 2412 with
+`https://mcp.scavio.dev/mcp` lists 5 tools, about 5KB, and reaches all 2425 with
 them:
 
 | Tool | What it does |
@@ -226,8 +226,8 @@ listed. To limit what can be found and run, add `?mode=search&platforms=costco,k
 
 ### Choosing which tools load
 
-To list tools in full instead, name the platforms you need. Scavio exposes 2412
-tools, and loading all of them costs ~5302KB of `tools/list`: over a million tokens
+To list tools in full instead, name the platforms you need. Scavio exposes 2425
+tools, and loading all of them costs ~5396KB of `tools/list`: over a million tokens
 of context in every session, and more tools than some clients accept. The sizes
 below are measured, not estimated: `npm run toolslist` reproduces them.
 
@@ -236,7 +236,7 @@ below are measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | `default`, or *(unset)* when running locally | Every platform 0.12.x had, plus `extract` and `company` — **146 tools, 119KB** |
-| `all` | every platform — **2412 tools, ~5379KB** |
+| `all` | every platform — **2425 tools, ~5396KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -5825,7 +5825,7 @@ charged; a not-found is charged.
 
 ### [Alibaba.com](https://scavio.dev/docs/alibaba-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
-Alibaba.com API for Alibaba.com (the global B2B marketplace where buyers source from manufacturers and wholesale suppliers), one global catalogue in 16 display languages (`language`) and 10 display currencies (`currency`): product search with the site's filters, one product with its quantity price tiers, MOQ, lead time per quantity band, sample price, variants with stock and ships-from, supplier search, a supplier's company profile and business metrics, a supplier's product list, category listings and the search box suggestions. See the [Alibaba.com API page](https://scavio.dev/alibaba-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+Alibaba.com API for Alibaba.com (the global B2B marketplace where buyers source from manufacturers and wholesale suppliers), one global catalogue in 16 display languages (`language`) and 10 display currencies (`currency`): product search with the site's filters, one product with its quantity price tiers, MOQ, lead time per quantity band, sample price, variants with stock and ships-from, supplier search, a supplier's company profile and business metrics, a supplier's product list, category listings, the search box suggestions, the buying-request (RFQ) board with one request in full, the US shipping line of a product and its related products. See the [Alibaba.com API page](https://scavio.dev/alibaba-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
 
 | Tool | Description |
 |------|-------------|
@@ -5836,6 +5836,10 @@ Alibaba.com API for Alibaba.com (the global B2B marketplace where buyers source 
 | `get_alibaba_supplier_products` | One supplier's product list, most recently updated first, 16 a page, with the shop's own product groups |
 | `get_alibaba_category` | One category's products, 40 a page, with its subcategories and breadcrumb (USD only) |
 | `get_alibaba_search_suggestions` | Up to 10 search phrases for the start of a query |
+| `search_alibaba_buying_requests` | Search the open buying requests (RFQs) buyers post: 20 a page, quantity, delivery country, quotes left, buyer badges; words, delivery country, posted within and newest-first filters |
+| `get_alibaba_buying_request` | One buying request in full by id or link: category path, quantity, ship to, posted date, quotes left and received, specifications, the buyer's description |
+| `get_alibaba_shipping` | The shipping line a US buyer sees on one product: method, fee, free shipping, guaranteed delivery or transit time (US only) |
+| `get_alibaba_related_products` | About 100 products recommended on a product page: title, image, price, MOQ, badge (no product ids: the site shows none) |
 
 Platform key `alibaba`. Credits: 1 per call on every tool; `credits_used` in the response is what
 was charged. Usually 1-15 s (allow at least 180 s).
@@ -5845,8 +5849,9 @@ every `*_usd` field on a product keeps the supplier's USD price whatever the dis
 Category pages are shown in USD only. Captured 2026-12-02: "led strip lights" matched 311,878
 products; an IP67 COB LED strip sold by the meter (MOQ 5) was 1.80 USD from 5 to 495 meters,
 1.60 from 500 to 995 and 1.45 from 1,000, with a 25-day lead time up to 5,000 meters. Not covered:
-review text, top-ranking and deals pages, and image search. Failed calls and refused inputs are
-not charged; a not-found is charged.
+review text, top-ranking and deals pages, and image search. Buying requests never carry the
+buyer's name or profile, and phone numbers and emails typed into a request are removed. Failed
+calls and refused inputs are not charged; a not-found (including a closed buying request) is charged.
 
 ### [1688.com](https://scavio.dev/docs/1688-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
