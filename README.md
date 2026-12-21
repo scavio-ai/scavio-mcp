@@ -736,6 +736,7 @@ Kuaishou is priced per endpoint, not at a flat rate: `get_kuaishou_profile` and 
 | `search_ebay` | Search live or SOLD listings: price, condition, bids, shipping, seller feedback |
 | `get_ebay_product` | One listing in full: price, condition, images, item specifics, shipping, returns, auction state |
 | `get_ebay_seller` | Seller profile card: store name, feedback score, items sold, followers, location |
+| `get_ebay_seller_feedback` | A member's feedback, paged: score, 1/6/12-month counts, detailed seller ratings, each feedback with rating, comment, item and price |
 
 1 credit per call. `get_ebay_seller` is a profile card and cannot enumerate a catalogue - list a seller's inventory with `search_ebay` and `seller` set and no keyword. `sold: true` searches completed listings that actually sold; on that view eBay publishes no headline count, so `total_results` is null. `per_page` accepts only 60, 120 or 240.
 

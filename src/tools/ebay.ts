@@ -92,4 +92,33 @@ export function registerEbayTools(server: McpServer, getClient: () => ScavioClie
       }
     },
   );
+
+  server.tool(
+    "get_ebay_seller_feedback",
+    `Get an eBay member's feedback: score, 12-month positive %, 1/6/12-month counts, detailed seller ratings and each feedback (rating, comment, item, price). Paged. 1 credit a page.`,
+    {
+      seller: z.string().min(1).max(64)
+        .describe("Seller username."),
+      role: z.enum(["seller", "buyer", "all"]).optional()
+        .describe("Received as seller (default), as buyer, or all."),
+      sort: z.enum(["relevant", "recent"]).optional()
+        .describe("relevant (default) or recent (newest first)."),
+      period: z.enum(["all", "1m", "6m", "12m"]).optional()
+        .describe("Only feedback from the last 1, 6 or 12 months."),
+      include_automated: z.boolean().optional()
+        .describe("Include eBay's automated positive feedback. Default true."),
+      page: z.number().int().min(1).optional()
+        .describe("Page, 1-based."),
+      limit: z.union([z.literal(25), z.literal(50), z.literal(100), z.literal(200)]).optional()
+        .describe("Per page: 25 (default), 50, 100 or 200."),
+    },
+    async (params) => {
+      try {
+        const data = await getClient().post("/api/v1/ebay/seller-feedback", params);
+        return trimResponse(data);
+      } catch (err) {
+        return handleApiError(err);
+      }
+    },
+  );
 }
