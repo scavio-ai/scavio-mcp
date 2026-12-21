@@ -515,9 +515,9 @@ echoes the store it used in `data.location`. `get_walmart_product` accepts
 
 Two shapes to plan for. `get_walmart_offers` returns the buy-box winner only —
 Walmart server-renders just that one offer, so expect a single row even when
-`total_offer_count` is higher. And `get_walmart_seller_products` is capped at
-roughly the first 40 items with no page or cursor parameter; read `total_count`
-to know you are looking at a slice. Both seller tools need the NUMERIC
+`total_offer_count` is higher. And `get_walmart_seller_products` returns 40
+items a page: pass `page` and keep going while `has_next_page` is true. Both
+seller tools need the NUMERIC
 `seller_catalog_id` from a product, search or offers response — the GUID-form
 `seller_id` in those same responses 404s.
 

@@ -201,10 +201,12 @@ export function registerWalmartTools(server: McpServer, getClient: () => ScavioC
 
   server.tool(
     "get_walmart_seller_products",
-    `List a Walmart seller's products. HARD CAP: ~40 products max (no pagination). Use total_count for real catalog size. seller_id must be NUMERIC seller_catalog_id (GUID 404s). 1 credit.`,
+    `List a Walmart seller's products, 40 a page. Pass page (1-based) and keep going while has_next_page is true; total_count is the catalog size as Walmart counts it. seller_id must be NUMERIC seller_catalog_id (GUID 404s). 1 credit.`,
     {
       seller_id: z.string().min(1)
         .describe("Numeric seller_catalog_id, e.g. '101480084'. GUID form 404s."),
+      page: z.number().int().min(1).max(100).optional()
+        .describe("Catalog page, 1-based, 40 items a page (default 1)."),
     },
     async (params) => {
       try {
