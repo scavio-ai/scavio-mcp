@@ -217,4 +217,35 @@ export function registerWalmartTools(server: McpServer, getClient: () => ScavioC
       }
     },
   );
+
+  server.tool(
+    "get_walmart_search_suggestions",
+    `Search-box suggestions walmart.com shows for a partial term: about 10 completions (text, url, image) plus shortcut links into filtered category pages (category_id for get_walmart_category when it is a browse link). walmart.com only. 1 credit.`,
+    {
+      query: z.string().min(1).max(100)
+        .describe("What a shopper has typed so far, e.g. 'air fry'."),
+    },
+    async (params) => {
+      try {
+        const data = await getClient().post("/api/v1/walmart/suggestions", params);
+        return trimResponse(data);
+      } catch (err) {
+        return handleApiError(err);
+      }
+    },
+  );
+
+  server.tool(
+    "get_walmart_categories",
+    `Every walmart.com department and the subcategories listed under it (about 24 departments, 340 links). Departments and browse links carry category_id for get_walmart_category; curated hub pages carry page_id instead (not valid there). No input. walmart.com only. 1 credit.`,
+    {},
+    async () => {
+      try {
+        const data = await getClient().post("/api/v1/walmart/categories", {});
+        return trimResponse(data);
+      } catch (err) {
+        return handleApiError(err);
+      }
+    },
+  );
 }

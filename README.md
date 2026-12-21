@@ -499,7 +499,9 @@ single page.
 | `get_walmart_category` | Products within a category, same product shape as search; `sold_by_walmart` drops marketplace sellers |
 | `get_walmart_offers` | The buy-box offer for a product: price, seller, condition, buy-box flag |
 | `get_walmart_seller` | Marketplace seller storefront: name, rating, Pro Seller badge, business details |
-| `get_walmart_seller_products` | A seller's catalogue; `total_count` is the real size |
+| `get_walmart_seller_products` | A seller's catalogue, 40 a page with `page` and `has_next_page` |
+| `get_walmart_search_suggestions` | walmart.com search-box completions for a partial term, plus shortcut links |
+| `get_walmart_categories` | Every walmart.com department and subcategory, with `category_id` for `get_walmart_category` |
 | `get_walmart_stores` | Stores near a US ZIP or Canadian postal code, nearest first, with `store_id`, address, distance and hours |
 
 Walmart is priced by the request body, not at a flat rate: `com` (US, default)
