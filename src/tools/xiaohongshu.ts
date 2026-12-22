@@ -135,7 +135,7 @@ export function registerXiaohongshuTools(server: McpServer, getClient: () => Sca
     "get_xiaohongshu_hashtag",
     "On Xiaohongshu, a hashtag topic: name, description, view count and how many notes discuss it. 4 credits. Content is in Chinese.",
     {
-      topic_id: z.string().min(1).describe("Topic id from the topics of a post, or a topic link. Example: 56b1e6a414de41130754fc08."),
+      topic_id: z.string().min(1).describe("Topic id from the topics of a post, or a topic link. Example: 5a438d9d800086066172097e."),
     },
     post("hashtag"),
   );
@@ -144,7 +144,7 @@ export function registerXiaohongshuTools(server: McpServer, getClient: () => Sca
     "get_xiaohongshu_hashtag_posts",
     "On Xiaohongshu, notes under a hashtag topic, up to 20 a page, with title, images, date and like count. 4 credits per page. Other counts and the text are often missing here: get_xiaohongshu_post has them. Content is in Chinese.",
     {
-      topic_id: z.string().min(1).describe("Topic id from the topics of a post, or a topic link. Example: 56b1e6a414de41130754fc08."),
+      topic_id: z.string().min(1).describe("Topic id from the topics of a post, or a topic link. Example: 5a438d9d800086066172097e."),
       sort: z.enum(["newest", "popular"]).optional().describe("Order of the results. Default newest."),
       cursor: cursor(),
     },
