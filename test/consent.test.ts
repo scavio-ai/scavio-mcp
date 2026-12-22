@@ -93,3 +93,12 @@ test("client id URLs reach public hosts only", async () => {
   assert.ok(clientMetadataUrl("https://chatgpt.com/oauth/codex/client.json"));
   assert.equal(await fetchClientMetadata("https://localhost/client.json"), null);
 });
+
+test("Google's sign-in hosts (live, sandbox, test) are known apps", async () => {
+  const { consentInfo } = await import("../src/auth/consent.js");
+  for (const host of ["oauth-redirect", "oauth-redirect-sandbox", "oauth-redirect-test"]) {
+    assert.equal(consentInfo("Gemini", `https://${host}.googleusercontent.com/r/app-scavio`).known, true, host);
+  }
+  assert.equal(consentInfo("Gemini", "https://evil.googleusercontent.com/r/x").known, false);
+  assert.equal(consentInfo("Gemini", "http://oauth-redirect.googleusercontent.com/r/x").known, false);
+});

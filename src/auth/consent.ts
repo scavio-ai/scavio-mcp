@@ -21,7 +21,10 @@ const KNOWN_HOSTS = new Set([
   "claude.ai",
   "claude.com",
   "chatgpt.com",
+  // Gemini: live, plus the sandbox and test hosts the Connected Apps docs list for review.
   "oauth-redirect.googleusercontent.com",
+  "oauth-redirect-sandbox.googleusercontent.com",
+  "oauth-redirect-test.googleusercontent.com",
   "www.perplexity.ai",
   "enterprise.perplexity.ai",
 ]);
