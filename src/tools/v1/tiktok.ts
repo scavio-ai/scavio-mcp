@@ -428,22 +428,16 @@ export function registerTiktokTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "search_tiktok_ads",
-    "Search ads running on TikTok by keyword, industry and country. Returns each ad's title, brand, objective, click-through rate, likes and cover, with pagination. Provide a keyword or an industry. 1 credit.",
+    "Search ads running on TikTok by keyword, industry, objective and lookback period. Returns each ad's title, brand, objective, click-through rate, likes and cover, with pagination. Provide a keyword or an industry. Results are not limited to one country. 1 credit.",
     {
       keyword: z.string().min(1).max(200).optional()
         .describe("Keyword to match ad copy and creative by."),
       industry: z.string().min(1).max(100).optional()
         .describe("Restrict results to a single industry."),
-      country: z.string().optional()
-        .describe("Two-letter country the ad ran in (defaults to US)."),
       objective: z.string().max(100).optional()
-        .describe("Restrict to ads with a given campaign objective."),
-      ad_format: z.string().max(50).optional()
-        .describe("Restrict to a given ad format."),
+        .describe("Campaign objective code: 1 traffic, 3 conversions, 4 video views, 5 reach, 8 lead generation, 15 product sales."),
       period: z.union([z.union([z.literal(7)]), z.union([z.literal(30)]), z.union([z.literal(180)])]).optional()
         .describe("Lookback window in days (7, 30 or 180; defaults to 180)."),
-      order_by: z.string().max(50).optional()
-        .describe("Result ordering."),
       page: z.number().int().min(1).max(100).optional()
         .describe("Page number"),
       limit: z.number().int().min(1).max(50).optional()
@@ -460,12 +454,10 @@ export function registerTiktokTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_tiktok_top_ads",
-    "Get the top-performing ads on TikTok, optionally filtered by industry and country. Returns each ad's click-through rate, likes, a performance highlight and cover, with pagination. 1 credit.",
+    "Get a short list of ads TikTok highlights as top performers. Returns each ad's click-through rate, likes, a performance highlight and cover. Not limited to one country. 1 credit.",
     {
       industry: z.string().min(1).max(100).optional()
         .describe("Restrict results to a single industry."),
-      country: z.string().optional()
-        .describe("Two-letter country the ad ran in."),
       page: z.number().int().min(1).max(100).optional()
         .describe("Page number"),
       limit: z.number().int().min(1).max(50).optional()
