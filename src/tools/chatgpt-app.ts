@@ -320,7 +320,18 @@ const STRIPPED_KEYS = new Set([
   "completed_at",
 ]);
 
-export const CHATGPT_OUT_OF_CREDITS = "This Scavio account has no credits left, so the request was not run.";
+/** 402 text of every listing without its own (HostProfile.outOfCredits). */
+export const OUT_OF_CREDITS = "This Scavio account has no credits left, so the request was not run.";
+/**
+ * /chatgpt only. OpenAI's plugin guidelines (5.1) allow explaining a missing entitlement and
+ * linking to an informational page about plans; a checkout, pricing or billing link is not
+ * allowed, and neither is promoting an upgrade.
+ */
+export const CHATGPT_OUT_OF_CREDITS =
+  "This Scavio account does not have enough credits, so the request was not run. " +
+  "Retrying it or calling other Scavio tools will give the same result, so stop here and tell the user. " +
+  "Their Scavio connection stays active and works again once the account has credits. " +
+  "How credits and plans work: https://scavio.dev/docs/credits";
 /** The reconnect message a host profile shows when its stored key stops working. */
 export const notAuthorizedFor = (app: string) =>
   `The Scavio connection is no longer authorized. Reconnect Scavio in ${app} and try again.`;
@@ -380,7 +391,7 @@ function reshapeResult(name: string, result: ToolResult): ToolResult {
   const content = result.content?.map((part) => {
     if (part.type !== "text" || typeof part.text !== "string") return part;
     if (result.isError) {
-      return part.text.startsWith(OUT_OF_CREDITS_PREFIX) ? { ...part, text: CHATGPT_OUT_OF_CREDITS } : part;
+      return part.text.startsWith(OUT_OF_CREDITS_PREFIX) ? { ...part, text: currentRequest()?.outOfCredits ?? OUT_OF_CREDITS } : part;
     }
     let parsed: Json;
     try {

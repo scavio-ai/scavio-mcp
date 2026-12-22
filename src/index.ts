@@ -95,7 +95,7 @@ async function startHttp() {
     if (host) {
       // Fixed, reviewed tool set; per-connection options do not apply.
       const client = new ScavioClient(apiKey, host.clientSource);
-      return [await hostToolSet(host), { client, source: host.clientSource, notAuthorized: notAuthorizedFor(host.register.app) }, host.instructions];
+      return [await hostToolSet(host), { client, source: host.clientSource, notAuthorized: notAuthorizedFor(host.register.app), outOfCredits: host.outOfCredits }, host.instructions];
     }
     // A hosted remote has no per-user env var, so /mcp takes its options per connection.
     const platforms = c.req.header("x-scavio-platforms") ?? c.req.query("platforms");

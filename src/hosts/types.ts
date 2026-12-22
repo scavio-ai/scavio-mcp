@@ -27,4 +27,6 @@ export interface HostProfile {
    * system prompt). Optional; a host without them sends none, as before 2026-12-17.
    */
   instructions?: string;
+  /** What a call says when the account has no credits. Optional; the default names no next step. */
+  outOfCredits?: string;
 }

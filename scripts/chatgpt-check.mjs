@@ -164,7 +164,12 @@ try {
   children.push(await startServer(errPort, { SCAVIO_API_BASE_URL: "http://127.0.0.1:3913" }));
   const r402 = await callTool(errPort, "sk_broke", "search_google", { query: "x" });
   const t402 = r402.result?.content?.[0]?.text ?? JSON.stringify(r402);
-  check(r402.result?.isError === true && !/https?:\/\/|upgrade|top up/i.test(t402), "402 text has no link or upsell", t402);
+  const links402 = t402.match(/https?:\/\/\S+/g) ?? [];
+  check(
+    r402.result?.isError === true && links402.join() === "https://scavio.dev/docs/credits" && !/upgrade|top up|buy|billing|checkout/i.test(t402),
+    "402 text links only to the credits page, no upsell",
+    t402,
+  );
   const r401 = await callTool(errPort, "sk_revoked", "search_google", { query: "x" });
   const t401 = JSON.stringify(r401);
   check(/Reconnect Scavio in ChatGPT/.test(t401) && !/SCAVIO_API_KEY/.test(t401), "401 text tells the user to reconnect", t401);

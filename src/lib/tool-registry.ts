@@ -48,6 +48,8 @@ export interface RequestContext {
   platforms?: ReadonlySet<string>;
   /** Text for a key that stopped working, when the endpoint belongs to one app. */
   notAuthorized?: string;
+  /** Text for a call the account has no credits for, when the endpoint has its own. */
+  outOfCredits?: string;
 }
 
 const requests = new AsyncLocalStorage<RequestContext>();
