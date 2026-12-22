@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ScavioClient } from "../lib/client.js";
-import { cursor, postTo } from "../lib/endpoint.js";
+import { postTo } from "../lib/endpoint.js";
 
 // VK: 2 endpoints under /api/v1/vk/. No zod `.default()`: the MCP SDK would post it on every call.
 
@@ -10,10 +10,9 @@ export function registerVkTools(server: McpServer, getClient: () => ScavioClient
 
   server.tool(
     "get_vk_user_posts",
-    "Posts on the public wall of a VK community or user, up to 20 a page, with like, comment, repost and view counts. 4 credits per page. A pinned post comes first, then the newest. Takes about a minute.",
+    "Posts on the public wall of a VK community or user, up to 20, with like, comment, repost and view counts. 4 credits. A pinned post comes first, then the newest. There is no second page. Takes about a minute.",
     {
       username: z.string().min(1).describe("Short name of a community or user (fastest), club number, or vk.com link."),
-      cursor: cursor(),
     },
     post("user/posts"),
   );

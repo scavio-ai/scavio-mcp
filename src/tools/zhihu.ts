@@ -51,10 +51,9 @@ export function registerZhihuTools(server: McpServer, getClient: () => ScavioCli
 
   server.tool(
     "search_zhihu_papers",
-    "Chinese journal papers listed on Zhihu that match a keyword, with abstract, authors, keywords, journal, year, volume and issue. 1 credit per page. The number per page varies. Content is in Chinese.",
+    "Chinese journal papers listed on Zhihu that match a keyword, with abstract, authors, keywords, journal, year, volume and issue. 1 credit. Returns the first page only. Content is in Chinese.",
     {
       keyword: z.string().min(1).describe("Search words. Example: Python."),
-      cursor: cursor(),
     },
     post("search/papers"),
   );

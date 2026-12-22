@@ -787,7 +787,7 @@ Platform key `v2ex`. Credits per call: `get_v2ex_post` 1; `get_v2ex_profile` 4; 
 
 | Tool | Description |
 |------|-------------|
-| `get_juejin_recommended` | Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 a page: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts |
+| `get_juejin_recommended` | Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 at a time: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts |
 
 Platform key `juejin`. Every tool costs 10 credits per call.
 
@@ -1115,7 +1115,7 @@ Platform key `nextdoor`. Every tool costs 1 credit per call.
 
 | Tool | Description |
 |------|-------------|
-| `get_vk_user_posts` | Posts on the public wall of a VK community or user, up to 20 a page, with like, comment, repost and view counts |
+| `get_vk_user_posts` | Posts on the public wall of a VK community or user, up to 20, with like, comment, repost and view counts |
 | `get_vk_community` | A public VK community: name, description, subscriber count, avatar and cover image |
 
 Platform key `vk`. Credits per call: `get_vk_community` 1; every other tool 4.
