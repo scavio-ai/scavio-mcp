@@ -309,7 +309,8 @@ https://mcp.scavio.dev/mcp?platforms=default
 From 0.144.0 the YouTube, TikTok, TikTok Shop, Instagram, Reddit, X, Threads, Kuaishou and
 Douyin tools call `/api/v2/`. Tool names are the same; some inputs and response fields
 changed, and cursors from older versions do not work. Tools whose endpoint has no v2 stay on
-v1. Older versions of this package call v1, which works until SUNSET_DATE. Field by field:
+v1, and so do the tools of the Scavio apps in ChatGPT, Claude and other AI app directories
+for now. Older versions of this package call v1, which works until SUNSET_DATE. Field by field:
 [v1 to v2 migration](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
 
 ### Upgrading from 0.12.x

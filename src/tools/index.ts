@@ -372,6 +372,9 @@ import { registerVkTools } from "./vk.js";
 import { registerProducthuntTools } from "./producthunt.js";
 import { registerToutiaoTools } from "./toutiao.js";
 import { registerDoubanTools } from "./douban.js";
+import { registerTiktokTools as registerTiktokV1Tools } from "./v1/tiktok.js";
+import { registerYoutubeTools as registerYoutubeV1Tools } from "./v1/youtube.js";
+import { registerInstagramTools as registerInstagramV1Tools } from "./v1/instagram.js";
 import { registerUsageTool } from "./usage.js";
 import { applyChatgptProfile, CHATGPT_ADDED, CHATGPT_ADDED_PLATFORMS, CHATGPT_BROAD_PLATFORMS, CHATGPT_PLATFORMS, type CoreTool } from "./chatgpt-app.js";
 import { applyClaudeProfile, CLAUDE_PLATFORMS, MINIMAL_TOOLS, SEARCH_PLATFORMS, SEARCH_TOOLS } from "./claude-directory.js";
@@ -1169,6 +1172,19 @@ export function registerUsage(server: McpServer, getClient: () => ScavioClient):
 }
 
 /**
+ * Published and submitted app listings hold a copy of these tools' definitions, so the
+ * listing endpoints keep them exactly as reviewed, on /api/v1. Delete this and src/tools/v1/
+ * once every listing is updated to v2, before v1 is switched off; stripTelemetry
+ * (chatgpt-app.ts) must then keep TikTok's created_at and started_at.
+ */
+const LISTED: Record<string, RegisterFn> = {
+  ...PLATFORMS,
+  tiktok: registerTiktokV1Tools,
+  youtube: registerYoutubeV1Tools,
+  instagram: registerInstagramV1Tools,
+};
+
+/**
  * Register the reviewed broad tool set (see chatgpt-app.ts). Ignores
  * SCAVIO_PLATFORMS and per-connection overrides: a directory listing is
  * reviewed against one tool set, so the endpoint always serves exactly that.
@@ -1176,15 +1192,15 @@ export function registerUsage(server: McpServer, getClient: () => ScavioClient):
 export function registerChatgptAppTools(server: McpServer, getClient: () => ScavioClient, app: string, plugin = false): void {
   const captured = new Map<string, RegisteredTool>();
   const annotated = annotating(server, captured);
-  for (const key of CHATGPT_PLATFORMS) PLATFORMS[key](annotated, getClient);
+  for (const key of CHATGPT_PLATFORMS) LISTED[key](annotated, getClient);
   registerUsageTool(annotated, getClient);
   const broad = new Map<string, RegisteredTool>();
   const annotatedBroad = annotating(server, broad);
-  for (const key of CHATGPT_BROAD_PLATFORMS) PLATFORMS[key](annotatedBroad, getClient);
+  for (const key of CHATGPT_BROAD_PLATFORMS) LISTED[key](annotatedBroad, getClient);
   if (plugin) {
     const extra = new Map<string, RegisteredTool>();
     const annotatedExtra = annotating(server, extra);
-    for (const key of CHATGPT_ADDED_PLATFORMS) PLATFORMS[key](annotatedExtra, getClient);
+    for (const key of CHATGPT_ADDED_PLATFORMS) LISTED[key](annotatedExtra, getClient);
     for (const [name, tool] of extra) {
       if (name in CHATGPT_ADDED) broad.set(name, tool);
       else tool.remove();
@@ -1211,7 +1227,7 @@ export function registerClaudeDirectoryTools(
 ): void {
   const captured = new Map<string, RegisteredTool>();
   const annotated = annotating(server, captured);
-  for (const key of CLAUDE_PLATFORMS) PLATFORMS[key](annotated, getClient);
+  for (const key of CLAUDE_PLATFORMS) LISTED[key](annotated, getClient);
   registerUsageTool(annotated, getClient);
   applyClaudeProfile(captured, app, keep);
 }
@@ -1223,11 +1239,11 @@ export function registerClaudeDirectoryTools(
 export function registerShoppingDirectoryTools(server: McpServer, getClient: () => ScavioClient, app: string): void {
   const core = new Map<string, RegisteredTool>();
   const annotated = annotating(server, core);
-  for (const key of SHOPPING_CORE_PLATFORMS) PLATFORMS[key](annotated, getClient);
+  for (const key of SHOPPING_CORE_PLATFORMS) LISTED[key](annotated, getClient);
   registerUsageTool(annotated, getClient);
   const retail = new Map<string, RegisteredTool>();
   const annotatedRetail = annotating(server, retail);
-  for (const key of SHOPPING_RETAIL_PLATFORMS) PLATFORMS[key](annotatedRetail, getClient);
+  for (const key of SHOPPING_RETAIL_PLATFORMS) LISTED[key](annotatedRetail, getClient);
   applyShoppingProfile(core, retail, app);
 }
 
@@ -1239,7 +1255,7 @@ export function registerShoppingDirectoryTools(server: McpServer, getClient: () 
 export function registerSearchTools(server: McpServer, getClient: () => ScavioClient, app: string): void {
   const captured = new Map<string, RegisteredTool>();
   const annotated = annotating(server, captured);
-  for (const key of SEARCH_PLATFORMS) PLATFORMS[key](annotated, getClient);
+  for (const key of SEARCH_PLATFORMS) LISTED[key](annotated, getClient);
   registerUsageTool(annotated, getClient);
   applyClaudeProfile(captured, app, SEARCH_TOOLS);
 }

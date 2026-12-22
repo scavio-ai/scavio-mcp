@@ -1,14 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { HOSTS } from "../src/hosts/index.js";
 import { ScavioClient } from "../src/lib/client.js";
 import { shapeResponse } from "../src/lib/trim-response.js";
 import { callTool, type RequestContext } from "../src/lib/tool-registry.js";
-import { stripTelemetry } from "../src/tools/chatgpt-app.js";
 import { loadCatalog } from "../src/tools/catalog.js";
-import { platformToolSet } from "../src/tools/shared.js";
+import { hostToolSet, platformToolSet } from "../src/tools/shared.js";
 
 const calls = JSON.parse(readFileSync(new URL("./fixtures/social-calls.json", import.meta.url), "utf8")) as { tool: string; path: string; body: Record<string, unknown> }[];
+const LISTED_CALLS: [string, object][] = [
+  ["get_tiktok_user_posts", { sec_user_id: "MS4wLjABAAAA-example-example" }], ["search_tiktok_videos", { keyword: "a" }],
+  ["search_youtube", { search: "a", duration: "short" }], ["get_youtube_video", { video_id: "dQw4w9WgXcQ" }],
+  ["get_instagram_user_posts", { username: "nasa" }], ["get_instagram_post", { shortcode: "DUajw4YkorV" }],
+];
 const ctx: RequestContext = { client: new ScavioClient("sk_social"), source: "test" };
 
 async function sent(tool: string, args: unknown, answer: unknown = { data: {} }) {
@@ -56,10 +61,26 @@ test("long story texts are cut in lists and the cut is marked", () => {
   assert.deepEqual(out, { data: { posts: [{ text: "x".repeat(3000), text_clipped: true }, { text: "short" }] } });
 });
 
-test("app listings keep TikTok's dates and drop job timestamps elsewhere", () => {
-  const row = { created_at: "2026-12-01", credits_used: 1 };
-  assert.deepEqual(stripTelemetry([row], new Set(["created_at"])), [{ created_at: "2026-12-01" }]);
-  assert.deepEqual(stripTelemetry([row]), [{}]);
+test("app listings stay on v1 and take no new platform", async () => {
+  const sets = [...new Map(HOSTS.map((h) => [h.register.set, h])).values()];
+  const added = new Set(calls.filter((c) => c.path.startsWith("/api/v1/")).map((c) => c.tool));
+  const original = globalThis.fetch;
+  const paths: string[] = [];
+  globalThis.fetch = (async (url: unknown) => {
+    paths.push(new URL(String(url)).pathname);
+    return Response.json({ data: {} });
+  }) as typeof fetch;
+  try {
+    for (const host of sets) {
+      const set = await hostToolSet(host);
+      assert.deepEqual(set.tools.filter((t) => added.has(t.name)), [], host.id);
+      for (const c of LISTED_CALLS) if (set.tools.some((t) => t.name === c[0])) await callTool(set, c[0], c[1], ctx, {});
+    }
+  } finally {
+    globalThis.fetch = original;
+  }
+  assert.ok(paths.length >= LISTED_CALLS.length);
+  assert.deepEqual(paths.filter((p) => !p.startsWith("/api/v1/")), []);
 });
 
 test("the new platforms are found in search mode by the way people ask", async () => {

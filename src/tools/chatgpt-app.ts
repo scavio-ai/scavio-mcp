@@ -304,9 +304,6 @@ export const PARAM_OVERRIDES: Partial<Record<(typeof CHATGPT_TOOLS)[number], Rec
   },
 };
 
-/** On TikTok these are when a video was posted, an account opened or a live started, not job timestamps. */
-const TIKTOK_DATES = new Set(["created_at", "started_at"]);
-
 /** Billing counters, timings, request ids and job timestamps: not needed to answer the user. */
 const STRIPPED_KEYS = new Set([
   "credits",
@@ -358,13 +355,11 @@ export function scrubPricing(text: string): string {
   return kept.filter(Boolean).join(" ").trim();
 }
 
-const NONE: ReadonlySet<string> = new Set();
-
-export function stripTelemetry(value: Json, keep: ReadonlySet<string> = NONE): Json {
-  if (Array.isArray(value)) return value.map((v) => stripTelemetry(v, keep));
+export function stripTelemetry(value: Json): Json {
+  if (Array.isArray(value)) return value.map(stripTelemetry);
   if (value && typeof value === "object") {
     const out: { [k: string]: Json } = {};
-    for (const [k, v] of Object.entries(value)) if (!STRIPPED_KEYS.has(k) || keep.has(k)) out[k] = stripTelemetry(v, keep);
+    for (const [k, v] of Object.entries(value)) if (!STRIPPED_KEYS.has(k)) out[k] = stripTelemetry(v);
     return out;
   }
   return value;
@@ -393,7 +388,7 @@ function reshapeResult(name: string, result: ToolResult): ToolResult {
     } catch {
       return part;
     }
-    const shaped = name === "get_usage" ? projectUsage(parsed) : stripTelemetry(parsed, name.includes("_tiktok_") ? TIKTOK_DATES : NONE);
+    const shaped = name === "get_usage" ? projectUsage(parsed) : stripTelemetry(parsed);
     return { ...part, text: JSON.stringify(shaped) };
   });
   return { ...result, content };
