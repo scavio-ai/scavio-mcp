@@ -25,8 +25,11 @@ import { applyFixedProfile, notAuthorizedFor, type CoreTool } from "./chatgpt-ap
 /** The platform registrars the profile draws from (keys of PLATFORMS in index.ts). */
 export const CLAUDE_PLATFORMS = ["extract", "company"] as const;
 
-/** Exposed tools. Anything else the registrars add is removed. */
-export const CLAUDE_TOOLS = [
+/**
+ * The reviewed minimal set: page reading, company lookup and usage. Served by
+ * hosts on reviewedMinimal (Gemini) and, with search_google, reviewedSearch.
+ */
+export const MINIMAL_TOOLS = [
   "company_enrich",
   "extract_url",
   "map_website",
@@ -38,6 +41,15 @@ export const CLAUDE_TOOLS = [
   "cancel_batch",
   "get_usage",
 ] as const satisfies readonly CoreTool[];
+
+/**
+ * Served at /claude: the minimal set without company_enrich. The connector
+ * listing was refused 2026-12-16 with "looks up private people's personal
+ * details" among its findings (on the stale Oct 8 tool copy); company_enrich
+ * also returns an owner or founder's name next to emails and phones, so it is
+ * held back from /claude and goes back only as its own listing version.
+ */
+export const CLAUDE_TOOLS = MINIMAL_TOOLS.filter((t) => t !== "company_enrich") as readonly CoreTool[];
 
 export const CLAUDE_NOT_AUTHORIZED = notAuthorizedFor("Claude");
 
@@ -51,7 +63,7 @@ export const SEARCH_PLATFORMS = ["extract", "company", "google"] as const;
  * the broad set would be cut. Not served at /claude: Anthropic refused
  * search_google there (see above).
  */
-export const SEARCH_TOOLS = ["search_google", ...CLAUDE_TOOLS] as const satisfies readonly CoreTool[];
+export const SEARCH_TOOLS = ["search_google", ...MINIMAL_TOOLS] as const satisfies readonly CoreTool[];
 
 /** company_enrich without place_id: the Maps tools that produce one are not served here. */
 const COMPANY_ENRICH_DESCRIPTION =
@@ -60,7 +72,7 @@ const COMPANY_ENRICH_DESCRIPTION =
 export function applyClaudeProfile(
   registered: Map<string, RegisteredTool>,
   app = "Claude",
-  keep: readonly CoreTool[] = CLAUDE_TOOLS,
+  keep: readonly CoreTool[] = MINIMAL_TOOLS,
 ): void {
   applyFixedProfile(registered, new Map(), {
     name: app,

@@ -1,6 +1,6 @@
 {
   "name": "@scavio/mcp-server",
-  "version": "0.142.1",
+  "version": "0.142.2",
   "mcpName": "io.github.scavio-ai/scavio-mcp",
   "description": "MCP server connecting AI agents to Scavio: web search, page extraction, and structured e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing data. 2425 tools across 337 platforms plus Extract, Company Enrich, site map, crawl and batch extraction, one API key.",
   "type": "module",

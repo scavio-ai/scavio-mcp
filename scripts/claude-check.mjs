@@ -16,7 +16,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const entry = join(root, "dist", "index.js");
 
 const EXPECTED = [
-  "company_enrich", "extract_url", "map_website", "crawl_website",
+  "extract_url", "map_website", "crawl_website",
   "get_crawl_status", "cancel_crawl", "batch_extract", "get_batch_status", "cancel_batch", "get_usage",
 ];
 // Anti-bot features, bypass instructions, and named platforms as the product.
@@ -120,8 +120,7 @@ try {
     const hit = texts.find((s) => BANNED.test(s));
     check(!hit, `${t.name}: no anti-bot, bypass, platform or pricing text`, hit && `${hit.match(BANNED)[0]} in: ${hit}`);
   }
-  const enrich = tools.find((t) => t.name === "company_enrich");
-  check(enrich?.inputSchema?.required?.includes("url"), "company_enrich: url required", JSON.stringify(enrich?.inputSchema?.required));
+  check(!tools.some((t) => t.name === "company_enrich"), "company_enrich not served at /claude");
 
   const defaults = (await rpc(port, "/mcp", "tools/list", {}, key)).body.result.tools;
   check(defaults.length > 100, "/mcp still serves the full default set", `got ${defaults.length}`);

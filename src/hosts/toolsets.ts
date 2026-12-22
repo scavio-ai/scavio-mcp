@@ -9,6 +9,8 @@
  *    (CHATGPT_ADDED and CHATGPT_REMOVED in chatgpt-app.ts). Only for /chatgpt.
  *  - reviewedMinimal: the /claude set (passed Anthropic's policy scan 2026-11-30):
  *    page reading and company lookup only, no named-platform tools.
+ *  - claudeReading: reviewedMinimal without company_enrich. Only for /claude
+ *    (connector resubmitted 2026-12-22 after the people-details finding).
  *  - reviewedSearch: reviewedMinimal plus search_google, with the /chatgpt
  *    wording for it. For directories that list web-search tools but whose
  *    agents cap the tool count (Grok Build), so the broad set would be cut.
@@ -21,6 +23,7 @@ import {
   registerChatgptAppTools,
   registerChatgptPluginTools,
   registerClaudeDirectoryTools,
+  registerClaudeReadingTools,
   registerSearchTools,
   registerShoppingDirectoryTools,
 } from "../tools/index.js";
@@ -42,6 +45,9 @@ export const chatgptPlugin = (app: string): Register =>
 
 export const reviewedMinimal = (app: string): Register =>
   forApp("minimal", app, registerClaudeDirectoryTools);
+
+export const claudeReading = (app: string): Register =>
+  forApp("reading", app, registerClaudeReadingTools);
 
 /**
  * Read-only shopping set (first used by /muse, 2026-12-17): search, product,

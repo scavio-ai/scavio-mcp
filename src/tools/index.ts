@@ -339,8 +339,8 @@ import { registerMetaAdsTools } from "./metaads.js";
 import { registerSecTools } from "./sec.js";
 import { registerCompaniesHouseTools } from "./companieshouse.js";
 import { registerUsageTool } from "./usage.js";
-import { applyChatgptProfile, CHATGPT_ADDED, CHATGPT_ADDED_PLATFORMS, CHATGPT_BROAD_PLATFORMS, CHATGPT_PLATFORMS } from "./chatgpt-app.js";
-import { applyClaudeProfile, CLAUDE_PLATFORMS, SEARCH_PLATFORMS, SEARCH_TOOLS } from "./claude-directory.js";
+import { applyChatgptProfile, CHATGPT_ADDED, CHATGPT_ADDED_PLATFORMS, CHATGPT_BROAD_PLATFORMS, CHATGPT_PLATFORMS, type CoreTool } from "./chatgpt-app.js";
+import { applyClaudeProfile, CLAUDE_PLATFORMS, CLAUDE_TOOLS, MINIMAL_TOOLS, SEARCH_PLATFORMS, SEARCH_TOOLS } from "./claude-directory.js";
 import { applyShoppingProfile, SHOPPING_CORE_PLATFORMS, SHOPPING_RETAIL_PLATFORMS } from "./shopping-directory.js";
 import type { RegisteredTool } from "@modelcontextprotocol/sdk/server/mcp.js";
 
@@ -1121,12 +1121,22 @@ export function registerChatgptPluginTools(server: McpServer, getClient: () => S
  * endpoint of the Claude directory plugin. Ignores SCAVIO_PLATFORMS and
  * per-connection overrides for the same reason as /chatgpt.
  */
-export function registerClaudeDirectoryTools(server: McpServer, getClient: () => ScavioClient, app = "Claude"): void {
+export function registerClaudeDirectoryTools(
+  server: McpServer,
+  getClient: () => ScavioClient,
+  app = "Claude",
+  keep: readonly CoreTool[] = MINIMAL_TOOLS,
+): void {
   const captured = new Map<string, RegisteredTool>();
   const annotated = annotating(server, captured);
   for (const key of CLAUDE_PLATFORMS) PLATFORMS[key](annotated, getClient);
   registerUsageTool(annotated, getClient);
-  applyClaudeProfile(captured, app);
+  applyClaudeProfile(captured, app, keep);
+}
+
+/** The /claude set: page reading and usage only (CLAUDE_TOOLS, no company_enrich). */
+export function registerClaudeReadingTools(server: McpServer, getClient: () => ScavioClient, app = "Claude"): void {
+  registerClaudeDirectoryTools(server, getClient, app, CLAUDE_TOOLS);
 }
 
 /**

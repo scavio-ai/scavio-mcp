@@ -7,7 +7,7 @@ import { HOSTS, validateHosts, type HostProfile } from "../src/hosts/index.js";
 import { chatgptPlugin, reviewedBroad, reviewedMinimal } from "../src/hosts/toolsets.js";
 import { hostToolSet } from "../src/tools/shared.js";
 import { ScavioClient } from "../src/lib/client.js";
-import { CLAUDE_TOOLS, CLAUDE_NOT_AUTHORIZED, SEARCH_TOOLS } from "../src/tools/claude-directory.js";
+import { CLAUDE_TOOLS, CLAUDE_NOT_AUTHORIZED, MINIMAL_TOOLS, SEARCH_TOOLS } from "../src/tools/claude-directory.js";
 import { CHATGPT_ADDED, CHATGPT_NOT_AUTHORIZED, CHATGPT_REMOVED, DESCRIPTIONS, notAuthorizedFor } from "../src/tools/chatgpt-app.js";
 import { SHOPPING_TOOLS } from "../src/tools/shopping-directory.js";
 
@@ -36,14 +36,16 @@ test("reconnect wording is unchanged for the live listings", () => {
   assert.equal(notAuthorizedFor("Gemini"), "The Scavio connection is no longer authorized. Reconnect Scavio in Gemini and try again.");
 });
 
-test("/claude serves exactly the reviewed minimal set", async () => {
+test("/claude serves page reading only: the minimal set without company_enrich", async () => {
   const claude = HOSTS.find((h) => h.id === "claude")!;
   assert.deepEqual(await toolNames(claude), [...CLAUDE_TOOLS].sort());
+  assert.ok(!CLAUDE_TOOLS.includes("company_enrich"));
+  assert.deepEqual([...CLAUDE_TOOLS, "company_enrich"].sort(), [...MINIMAL_TOOLS].sort());
 });
 
 test("a new host is one object: reviewed sets register the same tools under another app name", async () => {
   const minimal: HostProfile = { id: "testapp", clientSource: "scavio-mcp-testapp", register: reviewedMinimal("TestApp") };
-  assert.deepEqual(await toolNames(minimal), [...CLAUDE_TOOLS].sort());
+  assert.deepEqual(await toolNames(minimal), [...MINIMAL_TOOLS].sort());
 
   const broad: HostProfile = { id: "testapp", clientSource: "scavio-mcp-testapp", register: chatgptPlugin("TestApp") };
   assert.deepEqual(await toolNames(broad), await toolNames(HOSTS.find((h) => h.id === "chatgpt")!));
@@ -88,7 +90,7 @@ test("host ids are validated", () => {
 test("/gemini serves the reviewed minimal set with its own source, wording and instructions", async () => {
   const gemini = HOSTS.find((h) => h.id === "gemini")!;
   assert.equal(gemini.clientSource, "scavio-mcp-gemini");
-  assert.deepEqual(await toolNames(gemini), [...CLAUDE_TOOLS].sort());
+  assert.deepEqual(await toolNames(gemini), [...MINIMAL_TOOLS].sort());
   assert.ok(gemini.instructions && gemini.instructions.length < 1000);
   assert.ok(!/ultra|captcha|proxy|block/i.test(gemini.instructions!));
   assert.equal(HOSTS.find((h) => h.id === "claude")!.instructions, undefined);
@@ -171,8 +173,8 @@ test("/grokbuild serves the search set: the minimal tools plus search_google wit
   const grokbuild = HOSTS.find((h) => h.id === "grokbuild")!;
   assert.equal(grokbuild.clientSource, "scavio-mcp-grokbuild");
   const tools = await listTools(grokbuild);
-  assert.deepEqual(tools.map((t) => t.name).sort(), [...CLAUDE_TOOLS, "search_google"].sort());
-  assert.deepEqual([...SEARCH_TOOLS].sort(), [...CLAUDE_TOOLS, "search_google"].sort());
+  assert.deepEqual(tools.map((t) => t.name).sort(), [...MINIMAL_TOOLS, "search_google"].sort());
+  assert.deepEqual([...SEARCH_TOOLS].sort(), [...MINIMAL_TOOLS, "search_google"].sort());
   const search = tools.find((t) => t.name === "search_google")!;
   assert.equal(search.description, DESCRIPTIONS.search_google);
   for (const hidden of ["include_html", "location", "uule", "web_only", "resolve_goto"]) {
