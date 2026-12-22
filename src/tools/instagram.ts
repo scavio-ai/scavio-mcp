@@ -1,9 +1,10 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ScavioClient } from "../lib/client.js";
-import { cursor, postTo } from "../lib/endpoint.js";
+import { cursor, oneOf, postTo } from "../lib/endpoint.js";
 import { handleApiError } from "../lib/tool-error.js";
 import { trimResponse } from "../lib/trim-response.js";
+import { registerInstagramTools as registerInstagramV1Tools } from "./v1/instagram.js";
 
 /** Result lists that `count` caps in the MCP output, v2 names first; the rest belong to the endpoints still on v1. */
 const IG_LISTS = ["posts", "users", "items", "edges"];
@@ -12,6 +13,7 @@ const IG_DROP = ["avatar_url", "video_hd_url", "audio_url"];
 
 export function registerInstagramTools(server: McpServer, getClient: () => ScavioClient) {
   const v2 = postTo(getClient, "/api/v2/instagram/");
+  const v1 = oneOf(registerInstagramV1Tools, server, getClient);
 
   server.tool(
     "get_instagram_profile",
@@ -133,14 +135,7 @@ export function registerInstagramTools(server: McpServer, getClient: () => Scavi
     },
   );
 
-  server.tool(
-    "search_instagram_hashtags",
-    "Get the hashtags Instagram suggests for a keyword, up to about 15, with post counts. 2 credits.",
-    {
-      keyword: z.string().min(1).max(500).describe("Search words, e.g. 'coffee'."),
-    },
-    v2("search/hashtags"),
-  );
+  v1("search_instagram_hashtags");
 
   server.tool(
     "get_instagram_user_followers",

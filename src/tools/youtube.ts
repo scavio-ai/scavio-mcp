@@ -1,12 +1,14 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ScavioClient } from "../lib/client.js";
-import { cursor, postTo } from "../lib/endpoint.js";
+import { cursor, oneOf, postTo } from "../lib/endpoint.js";
 import { handleApiError } from "../lib/tool-error.js";
 import { trimResponse } from "../lib/trim-response.js";
+import { registerYoutubeTools as registerYoutubeV1Tools } from "./v1/youtube.js";
 
 export function registerYoutubeTools(server: McpServer, getClient: () => ScavioClient) {
   const v2 = postTo(getClient, "/api/v2/youtube/");
+  const v1 = oneOf(registerYoutubeV1Tools, server, getClient);
 
   server.tool(
     "search_youtube",
@@ -131,14 +133,7 @@ export function registerYoutubeTools(server: McpServer, getClient: () => ScavioC
     v2("channel/videos"),
   );
 
-  server.tool(
-    "get_youtube_channel_shorts",
-    "List a YouTube channel's newest Shorts: up to 40 by @handle, up to 20 by channel id. No further pages. 1 credit.",
-    {
-      channel_id: z.string().min(1).describe("Channel id, @handle, or channel URL."),
-    },
-    v2("channel/shorts"),
-  );
+  v1("get_youtube_channel_shorts");
 
   server.tool(
     "get_youtube_channel_community",

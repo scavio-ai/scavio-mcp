@@ -1,12 +1,13 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ScavioClient } from "../lib/client.js";
-import { cursor, postTo } from "../lib/endpoint.js";
+import { cursor, oneOf, postTo } from "../lib/endpoint.js";
 import { handleApiError } from "../lib/tool-error.js";
 import { trimResponse } from "../lib/trim-response.js";
+import { registerTiktokTools as registerTiktokV1Tools } from "./v1/tiktok.js";
 
 /** Result lists of the v2 endpoints that `count` caps in the MCP output. */
-const TT_LISTS = ["videos", "comments", "replies", "users", "sounds"];
+const TT_LISTS = ["videos", "comments", "replies", "users"];
 /** Video lists: the author's avatar link comes with every row and is left out. */
 const TT_VIDEOS = { listKeys: TT_LISTS, dropKeys: ["avatar_url"] };
 
@@ -18,6 +19,7 @@ const username = () => z.string().trim().regex(/^@*[A-Za-z0-9._]{1,50}$/, "must 
 
 export function registerTiktokTools(server: McpServer, getClient: () => ScavioClient) {
   const v2 = postTo(getClient, "/api/v2/tiktok/");
+  const v1 = oneOf(registerTiktokV1Tools, server, getClient);
 
   server.tool(
     "get_tiktok_profile",
@@ -104,15 +106,7 @@ export function registerTiktokTools(server: McpServer, getClient: () => ScavioCl
     v2("hashtag"),
   );
 
-  server.tool(
-    "get_tiktok_hashtag_videos",
-    "Get about 10 videos for a TikTok hashtag, by name or id. One page only. 1 credit.",
-    {
-      hashtag_name: z.string().min(1).optional().describe("Hashtag, with or without #. Faster than hashtag_id."),
-      hashtag_id: z.string().min(1).optional().describe("hashtag_id from get_tiktok_hashtag."),
-    },
-    v2("hashtag/videos", TT_VIDEOS),
-  );
+  v1("get_tiktok_hashtag_videos");
 
   server.tool(
     "get_tiktok_user_followers",
@@ -192,7 +186,7 @@ export function registerTiktokTools(server: McpServer, getClient: () => ScavioCl
     "get_tiktok_music",
     "Get a TikTok sound by id: title, artist, album, duration, how many videos use it, original and commercial flags, play link and cover. 1 credit.",
     {
-      music_id: numericId().describe("The sound's numeric id: music_id from search_tiktok_music, get_tiktok_music_chart or a video."),
+      music_id: numericId().describe("The sound's numeric id: music_id of a video's sound, or id_str from search_tiktok_music or get_tiktok_music_chart."),
     },
     v2("music"),
   );
@@ -208,25 +202,9 @@ export function registerTiktokTools(server: McpServer, getClient: () => ScavioCl
     v2("music/videos", TT_VIDEOS),
   );
 
-  server.tool(
-    "search_tiktok_music",
-    "Search TikTok sounds by song, artist or sound name: title, artist, album, duration, usage count, release date and play link. 1 credit per page.",
-    {
-      keyword: z.string().min(1).max(500).describe("Search words, e.g. 'taylor swift'."),
-      cursor: cursor(),
-      count: z.number().int().min(1).max(30).optional().describe("Max sounds shown to you (default: the whole page). The next page starts after the whole page."),
-    },
-    v2("search/music", { listKeys: TT_LISTS }),
-  );
+  v1("search_tiktok_music");
 
-  server.tool(
-    "get_tiktok_music_chart",
-    "Get the top 10 of TikTok's Top 50 or Viral 50 sound chart, with rank and sound details. One global chart, no further pages. 1 credit.",
-    {
-      chart: z.enum(["top", "viral"]).optional().describe("'top' = Top 50 (default), 'viral' = Viral 50."),
-    },
-    v2("music/chart"),
-  );
+  v1("get_tiktok_music_chart");
 
   server.tool(
     "get_tiktok_user_similar",

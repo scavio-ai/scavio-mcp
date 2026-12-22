@@ -308,10 +308,13 @@ https://mcp.scavio.dev/mcp?platforms=default
 
 From 0.144.0 the YouTube, TikTok, TikTok Shop, Instagram, Reddit, X, Threads, Kuaishou and
 Douyin tools call `/api/v2/`. Tool names are the same; some inputs and response fields
-changed, and cursors from older versions do not work. Tools whose endpoint has no v2 stay on
-v1, and so do the tools of the Scavio apps in ChatGPT, Claude and other AI app directories
-for now. Older versions of this package call v1, which works until March 22, 2027. Field by field:
+changed, and cursors from older versions do not work. The tools of the Scavio apps in
+ChatGPT, Claude and other AI app directories keep v1 for now. Older versions of this
+package call v1: the endpoints that v2 replaces work there until March 22, 2027. Field by field:
 [v1 to v2 migration](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+These tools have no v2 and keep their v1 path, inputs and price, with no end date:
+`get_youtube_channel_shorts`, `get_youtube_streams`, `get_tiktok_hashtag_videos`, `get_tiktok_user_followers`, `get_tiktok_trending_searches`, `get_tiktok_trending_videos`, `search_tiktok_music`, `get_tiktok_music_chart`, `get_tiktok_user_similar`, `get_tiktok_user_region`, `get_tiktok_ad`, `search_tiktok_ads`, `get_tiktok_shop_search_suggestions`, `get_tiktok_shop_product`, `get_instagram_user_tagged`, `search_instagram_users`, `search_instagram_hashtags`, `search_instagram_reels`, `search_instagram_music`, `search_instagram_locations`, `get_instagram_user_similar`, `get_reddit_user_comments`, `search_reddit_comments`, `search_reddit_subreddits`, `get_tweet_comments`, `get_tweet_retweeters`, `get_x_user_replies`, `get_x_user_followers`, `get_x_user_followings`, `search_x_communities`, `get_kuaishou_profile`, `resolve_kuaishou_user`, `get_kuaishou_video_comments`, `get_kuaishou_comment_replies`, `get_kuaishou_videos_batch`, `search_kuaishou_live`, `get_kuaishou_tag_feed`, `get_douyin_hashtag`, `get_douyin_hashtag_videos`, `get_douyin_live_room`, `search_douyin_hashtags`, `search_douyin_live`, `search_douyin_users`, `get_douyin_user_followers`, `get_douyin_user_following`, `get_douyin_user_likes`, `get_douyin_user_live`, `get_douyin_video_statistics`.
 
 ### Upgrading from 0.12.x
 
@@ -477,7 +480,7 @@ Docs: [ChatGPT](https://scavio.dev/docs/chatgpt-api?utm_source=npm-mcp&utm_mediu
 | `search_youtube_channels` | Search channels by keyword |
 | `get_youtube_channel` | Get channel profile by ID, handle, or URL |
 | `get_youtube_channel_videos` | List a channel's uploaded videos, 100 per page |
-| `get_youtube_channel_shorts` | List a channel's newest Shorts (up to 40 by handle) |
+| `get_youtube_channel_shorts` | List a channel's Shorts |
 | `get_youtube_channel_community` | List a channel's community posts |
 | `resolve_youtube_channel` | Resolve a handle or URL to a channel ID |
 | `get_youtube_streams` | Get direct media stream URLs for a video |
@@ -486,8 +489,8 @@ Docs: [ChatGPT](https://scavio.dev/docs/chatgpt-api?utm_source=npm-mcp&utm_mediu
 
 Credit cost varies: `get_youtube_transcript` costs 5, `get_youtube_streams` 3,
 `search_youtube` and `search_youtube_shorts` 2, and every other YouTube tool 1.
-`get_youtube_related` and `get_youtube_channel_shorts` are a single page. `sort_by`
-cannot be combined with `upload_date` or `type: "channel"`.
+`get_youtube_related` is a single page. In `search_youtube`, `sort_by` cannot be combined
+with `upload_date` or `type: "channel"`.
 
 ### [Amazon Product API](https://scavio.dev/docs/amazon-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -550,7 +553,7 @@ seller tools need the NUMERIC
 | `search_tiktok_videos` | Search videos by keyword |
 | `search_tiktok_users` | Search users by keyword |
 | `get_tiktok_hashtag` | Get hashtag details and stats |
-| `get_tiktok_hashtag_videos` | About 10 videos for a hashtag, by name or id (one page) |
+| `get_tiktok_hashtag_videos` | List videos for a hashtag |
 | `get_tiktok_user_followers` | Get a user's follower list |
 | `get_tiktok_user_followings` | Get a user's following list |
 | `get_tiktok_trending_searches` | Search terms trending now (about 90, no region filter) |
@@ -559,7 +562,7 @@ seller tools need the NUMERIC
 | `get_tiktok_music` | Get a sound: artist, album, duration, videos using it |
 | `get_tiktok_music_videos` | List videos that use a sound (up to 20 per page) |
 | `search_tiktok_music` | Search sounds by keyword |
-| `get_tiktok_music_chart` | Top 10 of the Top 50 or Viral 50 sound chart (global) |
+| `get_tiktok_music_chart` | Top 50 or Viral 50 sound chart (global) |
 | `get_tiktok_user_similar` | Creators similar to a user (about 30 per page) |
 | `get_tiktok_user_playlists` | List a user's playlists (series) |
 | `get_tiktok_playlist_videos` | List the videos in a playlist |
@@ -569,8 +572,10 @@ seller tools need the NUMERIC
 Every TikTok tool costs 1 credit. Address accounts by `username`; `get_tiktok_user_followers`
 and `get_tiktok_user_similar` need a `sec_user_id`, which `search_tiktok_users` returns.
 Page with `next_cursor`, sent back as `cursor` with the same inputs within 24 hours. `count`
-only caps how many rows the agent sees. The followers, similar, region, trending and ad search
-tools return TikTok's own payload shape: use the string forms of large ids (`id_str`, `sec_uid`).
+only caps how many rows the agent sees. The tools that keep v1 (see
+[Social tools now use API v2](#social-tools-now-use-api-v2)) page with the cursor named in their
+description and return TikTok's own payload shape: use the string forms of large ids (`id_str`,
+`sec_uid`).
 
 ### [Instagram API](https://scavio.dev/docs/instagram-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -585,7 +590,7 @@ tools return TikTok's own payload shape: use the string forms of large ids (`id_
 | `get_instagram_post_comments` | Get comments on a post |
 | `get_instagram_comment_replies` | Get replies to a specific comment |
 | `search_instagram_users` | Search users by keyword |
-| `search_instagram_hashtags` | Hashtags suggested for a keyword, up to about 15 |
+| `search_instagram_hashtags` | Search hashtags by keyword |
 | `get_instagram_user_followers` | Get a user's follower list |
 | `get_instagram_user_followings` | Get a user's following list |
 | `get_instagram_user_highlights` | List a user's story highlights (id, title, cover) |
@@ -600,7 +605,7 @@ tools return TikTok's own payload shape: use the string forms of large ids (`id_
 Instagram is priced per endpoint: `get_instagram_profile`, `get_instagram_user_reels`,
 `get_instagram_user_tagged` and `get_instagram_music_posts` cost 1 credit (tagged costs 2 the
 first time a username is looked up), and the other tools cost 2. `search_instagram_users`
-costs 8 when you pass a `cursor` for the next page. `credits_used` in the response is always
+and `search_instagram_hashtags` cost 8 when you pass a `cursor` for the next page. `credits_used` in the response is always
 the exact charge.
 
 ### [Reddit API](https://scavio.dev/docs/reddit-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
@@ -634,11 +639,11 @@ platform here, typically 5-15 seconds per call.
 |------|-------------|
 | `search_x` | Search tweets and people by keyword |
 | `get_tweet` | Get full details for a single tweet |
-| `get_tweet_comments` | Get replies to a tweet in X's own order |
+| `get_tweet_comments` | Get replies to a tweet (ranked or chronological) |
 | `get_tweet_retweeters` | List users who retweeted a tweet |
 | `get_x_user` | Get a user's profile by handle |
 | `get_x_user_tweets` | List a user's tweets |
-| `get_x_user_replies` | List a user's replies |
+| `get_x_user_replies` | List a user's tweets and replies |
 | `get_x_user_media` | List a user's media tweets |
 | `get_x_user_followers` | List a user's followers |
 | `get_x_user_followings` | List accounts a user follows |

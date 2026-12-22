@@ -2,6 +2,8 @@ import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ScavioClient } from "../lib/client.js";
 import { cursor, postTo } from "../lib/endpoint.js";
+import { handleApiError } from "../lib/tool-error.js";
+import { trimResponse } from "../lib/trim-response.js";
 
 export function registerXTools(server: McpServer, getClient: () => ScavioClient) {
   const v2 = postTo(getClient, "/api/v2/x/");
@@ -28,22 +30,42 @@ export function registerXTools(server: McpServer, getClient: () => ScavioClient)
 
   server.tool(
     "get_tweet_comments",
-    "Get replies to a tweet, in X's own order. 1 credit per page.",
+    `Get replies to a tweet. Paginate with next_cursor/has_more. 1 credit.`,
     {
-      tweet_id: z.string().min(1).describe("Tweet id or tweet link."),
-      cursor: cursor(),
+      tweet_id: z.string().min(1)
+        .describe("Tweet ID."),
+      rank: z.enum(["top", "latest"]).optional()
+        .describe("'top' (default) or 'latest'."),
+      cursor: z.string().optional()
+        .describe("next_cursor from previous response."),
     },
-    v2("tweet/comments"),
+    async (params) => {
+      try {
+        const data = await getClient().post("/api/v1/x/tweet/comments", params);
+        return trimResponse(data);
+      } catch (err) {
+        return handleApiError(err);
+      }
+    },
   );
 
   server.tool(
     "get_tweet_retweeters",
-    "Get accounts that retweeted a tweet. 1 credit per page.",
+    `Get users who retweeted a tweet. Paginate with next_cursor/has_more. 1 credit.`,
     {
-      tweet_id: z.string().min(1).describe("Tweet id or tweet link."),
-      cursor: cursor(),
+      tweet_id: z.string().min(1)
+        .describe("Tweet ID."),
+      cursor: z.string().optional()
+        .describe("next_cursor from previous response."),
     },
-    v2("tweet/retweeters"),
+    async (params) => {
+      try {
+        const data = await getClient().post("/api/v1/x/tweet/retweeters", params);
+        return trimResponse(data);
+      } catch (err) {
+        return handleApiError(err);
+      }
+    },
   );
 
   server.tool(
@@ -67,12 +89,21 @@ export function registerXTools(server: McpServer, getClient: () => ScavioClient)
 
   server.tool(
     "get_x_user_replies",
-    "List an X user's replies. The last page has no next_cursor. 1 credit per page.",
+    `List an X user's tweets and replies. No has_more; stop when next_cursor absent or timeline empty. 1 credit.`,
     {
-      screen_name: z.string().min(1).describe("Handle without @, e.g. 'nasa'."),
-      cursor: cursor(),
+      screen_name: z.string().min(1)
+        .describe("Handle without @."),
+      cursor: z.string().optional()
+        .describe("next_cursor from previous response."),
     },
-    v2("user/replies"),
+    async (params) => {
+      try {
+        const data = await getClient().post("/api/v1/x/user/replies", params);
+        return trimResponse(data);
+      } catch (err) {
+        return handleApiError(err);
+      }
+    },
   );
 
   server.tool(
@@ -87,22 +118,40 @@ export function registerXTools(server: McpServer, getClient: () => ScavioClient)
 
   server.tool(
     "get_x_user_followers",
-    "List an X user's followers. 1 credit per page.",
+    `List an X user's followers. Paginate with next_cursor/has_more. 1 credit.`,
     {
-      screen_name: z.string().min(1).describe("Handle without @, e.g. 'nasa'."),
-      cursor: cursor(),
+      screen_name: z.string().min(1)
+        .describe("Handle without @."),
+      cursor: z.string().optional()
+        .describe("next_cursor from previous response."),
     },
-    v2("user/followers"),
+    async (params) => {
+      try {
+        const data = await getClient().post("/api/v1/x/user/followers", params);
+        return trimResponse(data);
+      } catch (err) {
+        return handleApiError(err);
+      }
+    },
   );
 
   server.tool(
     "get_x_user_followings",
-    "List accounts an X user follows. 1 credit per page.",
+    `List accounts an X user follows (data.following). Paginate with next_cursor/has_more. 1 credit.`,
     {
-      screen_name: z.string().min(1).describe("Handle without @, e.g. 'nasa'."),
-      cursor: cursor(),
+      screen_name: z.string().min(1)
+        .describe("Handle without @."),
+      cursor: z.string().optional()
+        .describe("next_cursor from previous response."),
     },
-    v2("user/followings"),
+    async (params) => {
+      try {
+        const data = await getClient().post("/api/v1/x/user/followings", params);
+        return trimResponse(data);
+      } catch (err) {
+        return handleApiError(err);
+      }
+    },
   );
 
   server.tool(
@@ -119,12 +168,21 @@ export function registerXTools(server: McpServer, getClient: () => ScavioClient)
 
   server.tool(
     "search_x_communities",
-    "Find X Communities by keyword: community_id, name, member count, topic and NSFW flag. 1 credit per page.",
+    `Find X Communities by keyword (data.communities): community_id, name, member count, primary topic, NSFW flag. Paginate with next_cursor/has_more. 1 credit.`,
     {
-      keyword: z.string().min(1).max(500).describe("Search words, e.g. 'crypto'."),
-      cursor: cursor(),
+      keyword: z.string().min(1).max(500)
+        .describe("Search query, e.g. 'crypto'."),
+      cursor: z.string().optional()
+        .describe("next_cursor from previous response."),
     },
-    v2("search/communities"),
+    async (params) => {
+      try {
+        const data = await getClient().post("/api/v1/x/search/communities", params);
+        return trimResponse(data);
+      } catch (err) {
+        return handleApiError(err);
+      }
+    },
   );
 
   server.tool(

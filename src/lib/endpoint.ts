@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ScavioClient } from "./client.js";
 import { handleApiError } from "./tool-error.js";
 import { trimResponse, type TrimOptions } from "./trim-response.js";
@@ -23,3 +24,8 @@ export const postTo = (getClient: () => ScavioClient, base: string) =>
         return handleApiError(err);
       }
     };
+
+/** Registers single tools of a src/tools/v1/ file, for the endpoints without a v2, so they are defined once. */
+export const oneOf = (register: (server: McpServer, getClient: () => ScavioClient) => void, server: McpServer, getClient: () => ScavioClient) =>
+  (wanted: string): void =>
+    register({ tool: (name: string, ...rest: unknown[]) => (name === wanted ? (server.tool as (...args: unknown[]) => unknown)(name, ...rest) : undefined) } as unknown as McpServer, getClient);

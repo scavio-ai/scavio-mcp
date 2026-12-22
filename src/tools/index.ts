@@ -1173,8 +1173,9 @@ export function registerUsage(server: McpServer, getClient: () => ScavioClient):
 
 /**
  * Published and submitted app listings hold a copy of these tools' definitions, so the
- * listing endpoints keep them exactly as reviewed, on /api/v1. Delete this and src/tools/v1/
- * once every listing is updated to v2, before v1 is switched off; stripTelemetry
+ * listing endpoints keep them exactly as reviewed, on /api/v1. Delete this once every listing
+ * is updated to v2, before v1 is switched off, and of src/tools/v1/ keep only the tools that
+ * the v2 files still take from there (oneOf); stripTelemetry
  * (chatgpt-app.ts) must then keep TikTok's created_at and started_at.
  */
 const LISTED: Record<string, RegisterFn> = {

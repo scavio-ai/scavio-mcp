@@ -32,7 +32,7 @@ async function sent(tool: string, args: unknown, answer: unknown = { data: {} })
 }
 
 test("every social endpoint has a tool that posts the inputs unchanged", async () => {
-  assert.equal(new Set(calls.map((c) => c.path)).size, 110 + 187);
+  assert.equal(new Set(calls.map((c) => c.path)).size, 99 + 187);
   for (const c of calls) {
     const { seen, result } = await sent(c.tool, c.body);
     assert.ok(!result.isError, `${c.tool}: ${result.content[0].text}`);
@@ -44,6 +44,15 @@ test("tools without a v2 twin stay on v1", async () => {
   assert.equal((await sent("get_tiktok_shop_product", { product_id: "1732293553906094315", region: "GB" })).seen?.path, "/api/v1/tiktok-shop/product");
   assert.equal((await sent("search_instagram_users", { keyword: "nasa" })).seen?.path, "/api/v1/instagram/search/users");
   assert.equal((await sent("search_tiktok_ads", { keyword: "shoes" })).seen?.path, "/api/v1/tiktok/ads/search");
+  const kept: [string, object, string][] = [
+    ["get_tiktok_hashtag_videos", { hashtag_id: "1" }, "tiktok/hashtag/videos"], ["search_tiktok_music", { keyword: "a" }, "tiktok/search/music"],
+    ["get_tiktok_music_chart", {}, "tiktok/music/chart"], ["search_instagram_hashtags", { keyword: "a" }, "instagram/search/hashtags"],
+    ["get_youtube_channel_shorts", { channel_id: "@nasa" }, "youtube/channel/shorts"], ["get_tweet_comments", { tweet_id: "1" }, "x/tweet/comments"],
+    ["get_tweet_retweeters", { tweet_id: "1" }, "x/tweet/retweeters"], ["get_x_user_replies", { screen_name: "nasa" }, "x/user/replies"],
+    ["get_x_user_followers", { screen_name: "nasa" }, "x/user/followers"], ["get_x_user_followings", { screen_name: "nasa" }, "x/user/followings"],
+    ["search_x_communities", { keyword: "a" }, "x/search/communities"],
+  ];
+  for (const [tool, args, path] of kept) assert.equal((await sent(tool, args)).seen?.path, `/api/v1/${path}`);
 });
 
 test("count caps what is shown and is not posted, and the cut is reported", async () => {
