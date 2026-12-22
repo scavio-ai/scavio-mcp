@@ -156,7 +156,7 @@ function registerCatalogTools(server: McpServer): void {
   server.tool(
     "list_tools",
     "List the names of every tool for one or more sites, or of all tools when no site is given (long: about 13k tokens, so name the site if you can). " +
-      "Use it to see everything a site offers, or when search_tools did not return the right tool. Then get_tool_details and call_tool. Free.",
+      "Shows everything a site offers; the names work with get_tool_details and call_tool. Free.",
     { site: z.string().min(1).max(200).optional().describe("Site name or names, e.g. 'youtube' or 'walmart, target'. Omit for all sites.") },
     { title: "List Tools", ...free },
     async ({ site }) => {
@@ -177,7 +177,7 @@ function registerCatalogTools(server: McpServer): void {
 
   server.tool(
     "get_tool_details",
-    "Get the full description and input schema of tools found with search_tools. Needed only when the inputs are not clear from the search result. Free.",
+    "Get the full description and input schema of tools found with search_tools. Covers inputs the search result does not explain. Free.",
     { names: z.array(z.string().max(100)).min(1).max(5).describe("Tool names from search_tools.") },
     { title: "Get Tool Details", ...free },
     async ({ names }) => {
@@ -195,8 +195,8 @@ function registerCatalogTools(server: McpServer): void {
   server.tool(
     "call_tool",
     "Run a Scavio tool and return its result. Read-only: it fetches public data and changes nothing. " +
-      "Find the tool with search_tools first, always when the request is about a site or store: its own tool has exact live data that a web search does not. " +
-      'Only these need no search: search_google {"query": "..."} for a general web search, extract_url {"url": "..."} for a page whose URL you have, get_usage {} for the credit balance. ' +
+      "Names come from search_tools or list_tools; each site or store has its own tools with its exact live data. " +
+      'Common tools: search_google {"query": "..."} for a general web search, extract_url {"url": "..."} for a page whose URL you have, get_usage {} for the credit balance. ' +
       "Costs the credits stated in that tool's description. If the inputs are wrong, the reply contains the input schema so you can correct the call.",
     {
       name: z.string().max(100).describe("Tool name from search_tools, e.g. 'get_walmart_product'."),
@@ -221,7 +221,7 @@ function registerCatalogTools(server: McpServer): void {
   server.tool(
     "call_job_tool",
     "Start or cancel a crawl or a batch job. crawl_website reads many pages of one site; create_api_batch runs up to thousands of Scavio calls as one job; " +
-      "cancel_crawl and cancel_api_batch stop a job. Read the inputs with get_tool_details first. Follow a job with call_tool: get_crawl_status or get_api_batch. Uses credits.",
+      "cancel_crawl and cancel_api_batch stop a job. get_tool_details returns each one's inputs; get_crawl_status and get_api_batch, run with call_tool, report progress. Uses credits.",
     {
       name: z.enum(JOB_TOOLS).describe("The job tool to run."),
       arguments: z.record(z.string(), z.unknown()).optional().describe("That tool's inputs as an object."),

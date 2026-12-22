@@ -130,7 +130,7 @@ async function jobStatus(client: ScavioClient, type: "crawl" | "batch", params: 
 export function registerExtractTool(server: McpServer, getClient: () => ScavioClient) {
   server.tool(
     "extract_url",
-    `Read any web page as Markdown, text, or HTML. Tier-priced: normal=1cr, advanced(JS render)=1cr, ultra(hardest pages)=2cr. Start normal, escalate on empty/blocked. Only billed on success.`,
+    `Read any web page as Markdown, text, or HTML. Tier-priced: normal=1cr, advanced(JS render)=1cr, ultra(hardest pages)=2cr. Only billed on success.`,
     {
       url: z.string().min(1).max(2048)
         .describe("http(s) URL. Bare hosts upgraded to https. Private/loopback rejected."),
