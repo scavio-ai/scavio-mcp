@@ -27,6 +27,11 @@ export interface HostProfile {
    * system prompt). Optional; a host without them sends none, as before 2026-12-17.
    */
   instructions?: string;
+  /**
+   * The app sends many calls at once: the API lets it run 10 on every plan, or as many as
+   * the balance pays for (owner 2026-12-22: ChatGPT only). The rest wait in lib/slots.ts.
+   */
+  moreCallsAtOnce?: boolean;
   /** What a call says when the account has no credits. Optional; the default names no next step. */
   outOfCredits?: string;
 }

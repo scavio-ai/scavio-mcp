@@ -9,4 +9,5 @@ export const chatgpt: HostProfile = {
   clientSource: CHATGPT_CLIENT_SOURCE,
   register: chatgptPlugin("ChatGPT"),
   outOfCredits: CHATGPT_OUT_OF_CREDITS,
+  moreCallsAtOnce: true,
 };

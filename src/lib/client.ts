@@ -35,11 +35,14 @@ export class ScavioClient {
   private baseUrl: string;
   private apiKey: string;
   private source: string;
+  private pluginSecret?: string;
 
-  constructor(apiKey: string, source: string = CLIENT_SOURCE) {
+  /** pluginSecret proves to the API that the call came through an app plugin (10 calls at once on every plan). */
+  constructor(apiKey: string, source: string = CLIENT_SOURCE, pluginSecret?: string) {
     this.baseUrl = env.SCAVIO_API_BASE_URL;
     this.apiKey = apiKey;
     this.source = source;
+    this.pluginSecret = pluginSecret;
   }
 
   private request<T>(method: string, path: string, body?: unknown, extraHeaders?: Record<string, string>): Promise<T> {
@@ -54,6 +57,7 @@ export class ScavioClient {
         "Authorization": `Bearer ${this.apiKey}`,
         "User-Agent": USER_AGENT,
         "X-Client-Source": this.source,
+        ...(this.pluginSecret ? { "X-Scavio-Plugin": this.pluginSecret } : {}),
         ...extraHeaders,
       },
       ...(body !== undefined ? { body: JSON.stringify(body) } : {}),

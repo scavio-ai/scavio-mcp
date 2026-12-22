@@ -35,6 +35,7 @@ jobs:
             PORT=3000
             SCAVIO_API_BASE_URL=${{ secrets.SCAVIO_API_BASE_URL }}
             MCP_AUTH_SECRET=${{ secrets.MCP_AUTH_SECRET }}
+            PLUGIN_CALL_SECRET=${{ secrets.PLUGIN_CALL_SECRET }}
             ISSUER_URL=https://mcp.scavio.dev
             DASHBOARD_URL=https://dashboard.scavio.dev
             OPENAI_APPS_CHALLENGE=${{ secrets.OPENAI_APPS_CHALLENGE }}

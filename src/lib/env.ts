@@ -14,6 +14,9 @@ const envSchema = z.object({
     .default("stdio"),
   // OAuth
   MCP_AUTH_SECRET: z.string().min(32).optional(),
+  // Sent to the API on calls from hosts with moreCallsAtOnce; the API holds the
+  // same value. Unset or "" = not sent, and the plan's concurrency cap applies.
+  PLUGIN_CALL_SECRET: z.string().optional(),
   ISSUER_URL: z.string().url().default("https://mcp.scavio.dev"),
   DASHBOARD_URL: z.string().url().default("https://dashboard.scavio.dev"),
   // Domain-verification token from the OpenAI plugin submission portal, served
