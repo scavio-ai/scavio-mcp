@@ -8,7 +8,7 @@ import { chatgptPlugin, reviewedBroad, reviewedMinimal } from "../src/hosts/tool
 import { hostToolSet } from "../src/tools/shared.js";
 import { ScavioClient } from "../src/lib/client.js";
 import { CLAUDE_NOT_AUTHORIZED, MINIMAL_TOOLS, SEARCH_TOOLS } from "../src/tools/claude-directory.js";
-import { CHATGPT_ADDED, CHATGPT_NOT_AUTHORIZED, CHATGPT_REMOVED, DESCRIPTIONS, notAuthorizedFor } from "../src/tools/chatgpt-app.js";
+import { CHATGPT_ADDED, CHATGPT_NOT_AUTHORIZED, CHATGPT_OWN_TEXT, CHATGPT_REMOVED, DESCRIPTIONS, notAuthorizedFor } from "../src/tools/chatgpt-app.js";
 import { SHOPPING_TOOLS } from "../src/tools/shopping-directory.js";
 
 async function toolNames(host: HostProfile): Promise<string[]> {
@@ -188,4 +188,20 @@ test("/grokbuild serves the search set: the minimal tools plus search_google wit
   assert.equal(notAuthorizedFor("Grok Build"), "The Scavio connection is no longer authorized. Reconnect Scavio in Grok Build and try again.");
   assert.ok(grokbuild.instructions && grokbuild.instructions.length < 1000);
   assert.ok(!/ultra|captcha|proxy|block|scrape|twitter|\bx\.com/i.test(grokbuild.instructions!));
+});
+
+test("/chatgpt serves its own text for the tools OpenAI held, without the inputs that do nothing", async () => {
+  const { tools } = await hostToolSet(HOSTS.find((h) => h.id === "chatgpt")!);
+  const inputs: Record<string, string[]> = {
+    screenshot_url: ["mode", "url"],
+    search_tiktok_ads: ["keyword", "limit", "page"],
+    get_tiktok_ad: ["ad_id"],
+    get_tiktok_top_ads: [],
+  };
+  assert.deepEqual(Object.keys(CHATGPT_OWN_TEXT).sort(), Object.keys(inputs).sort());
+  for (const [name, expected] of Object.entries(inputs)) {
+    const tool = tools.find((t) => t.name === name)!;
+    assert.equal(tool.description, CHATGPT_OWN_TEXT[name].description);
+    assert.deepEqual(Object.keys(tool.inputSchema.properties ?? {}).sort(), expected, name);
+  }
 });

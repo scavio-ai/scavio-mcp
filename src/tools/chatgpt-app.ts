@@ -200,6 +200,40 @@ export const CHATGPT_ADDED: Record<string, Definition> = {
   },
 };
 
+/**
+ * Tools whose shared text OpenAI's scan held (2026-12-21) for claiming more than the
+ * tool does. Measured 2026-12-22: country changes nothing on either ads list, and top
+ * ads is one fixed short list without further pages, so those inputs are not offered.
+ */
+export const CHATGPT_OWN_TEXT: Record<string, Definition> = {
+  screenshot_url: {
+    description: "Take a full-page screenshot of one public web page. Returns a PNG image as a base64 data URI, with its size in bytes.",
+    params: {
+      url: z.string().min(1).max(2048).describe("The public web page to capture, e.g. 'https://example.com'."),
+    },
+  },
+  search_tiktok_ads: {
+    description:
+      "Search public TikTok ads by keyword. Returns each ad's ad_id, title, brand when shown, objective, click-through rate, likes and cover image. Results are not limited to one country.",
+    hide: ["industry", "country", "objective", "ad_format", "period", "order_by"],
+    params: {
+      keyword: z.string().min(1).max(200).describe("Search keyword, e.g. 'running shoes'."),
+      page: z.number().int().min(1).max(100).optional().describe("Page number (default 1)."),
+      limit: z.number().int().min(1).max(50).optional().describe("Ads per page (default 20)."),
+    },
+  },
+  get_tiktok_ad: {
+    description:
+      "Get one public TikTok ad by ad_id: title, brand, objective, click-through rate, likes, comments, shares, the countries it ran in, landing page and video.",
+    params: { ad_id: z.string().describe("The ad_id from search_tiktok_ads or get_tiktok_top_ads.") },
+  },
+  get_tiktok_top_ads: {
+    description:
+      "Get the short list of ads TikTok currently highlights as top performers, with ad_id, click-through rate, likes, a note on what works in the ad, and the video cover.",
+    hide: ["industry", "country", "page", "limit"],
+  },
+};
+
 /** Exposed core tools. Anything else the core registrars add is removed. */
 export const CHATGPT_TOOLS = [
   "search_google",
@@ -433,6 +467,15 @@ export function applyShared(name: string, tool: RegisteredTool, notAuthorized: s
   tool.update({ description: scrubPricing(tool.description ?? ""), paramsSchema: shape as any, callback: wrap(name, tool, notAuthorized) as any });
 }
 
+/** Replace a tool's text and inputs with the listing's own, when it has one. */
+function applyDefinition(tool: RegisteredTool, own?: Definition): void {
+  if (!own) return;
+  const shape = { ...(tool.inputSchema as unknown as z.ZodObject).shape, ...own.params } as Record<string, z.ZodType>;
+  for (const hidden of own.hide ?? []) delete shape[hidden];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  tool.update({ description: own.description, paramsSchema: shape as any });
+}
+
 /**
  * Turn the tools registered by CHATGPT_PLATFORMS + get_usage (core) and
  * CHATGPT_BROAD_PLATFORMS (broad) into the ChatGPT profile: remove the rest,
@@ -451,6 +494,7 @@ export function applyChatgptProfile(
     keep: CHATGPT_TOOLS.filter((n) => !CHATGPT_REMOVED.has(n)),
     drop: CHATGPT_REMOVED,
     text: CHATGPT_TEXT,
+    own: CHATGPT_OWN_TEXT,
     added: CHATGPT_ADDED,
     notAuthorized,
   });
@@ -467,26 +511,24 @@ export function applyFixedProfile(
   registered: Map<string, RegisteredTool>,
   broad: Map<string, RegisteredTool>,
   opts: { name: string; keep: readonly CoreTool[]; notAuthorized: string; dropUnlisted?: boolean; drop?: ReadonlySet<string>;
-    text?: Partial<Record<CoreTool, string>>; added?: Record<string, Definition> },
+    text?: Partial<Record<CoreTool, string>>; added?: Record<string, Definition>; own?: Record<string, Definition> },
 ): void {
   for (const [name, tool] of broad) {
     const added = opts.added?.[name];
     if (!added && (BROAD_EXCLUDED.has(name) || registered.has(name))) tool.remove();
     else {
       applyShared(name, tool, opts.notAuthorized);
-      const own = added ?? APPROVED_BROAD[name];
-      if (!own) continue;
-      const shape = { ...(tool.inputSchema as unknown as z.ZodObject).shape, ...own.params } as Record<string, z.ZodType>;
-      for (const hidden of own.hide ?? []) delete shape[hidden];
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      tool.update({ description: own.description, paramsSchema: shape as any });
+      applyDefinition(tool, added ?? opts.own?.[name] ?? APPROVED_BROAD[name]);
     }
   }
   const keep = new Set<string>(opts.keep);
   for (const [name, tool] of registered) {
     if (!keep.has(name)) {
       if (opts.dropUnlisted || CORE_EXCLUDED.has(name) || opts.drop?.has(name)) tool.remove();
-      else applyShared(name, tool, opts.notAuthorized);
+      else {
+        applyShared(name, tool, opts.notAuthorized);
+        applyDefinition(tool, opts.own?.[name]);
+      }
       continue;
     }
     const key = name as CoreTool;
