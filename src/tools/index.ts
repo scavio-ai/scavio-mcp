@@ -340,7 +340,7 @@ import { registerSecTools } from "./sec.js";
 import { registerCompaniesHouseTools } from "./companieshouse.js";
 import { registerUsageTool } from "./usage.js";
 import { applyChatgptProfile, CHATGPT_ADDED, CHATGPT_ADDED_PLATFORMS, CHATGPT_BROAD_PLATFORMS, CHATGPT_PLATFORMS, type CoreTool } from "./chatgpt-app.js";
-import { applyClaudeProfile, CLAUDE_PLATFORMS, CLAUDE_TOOLS, MINIMAL_TOOLS, SEARCH_PLATFORMS, SEARCH_TOOLS } from "./claude-directory.js";
+import { applyClaudeProfile, CLAUDE_PLATFORMS, MINIMAL_TOOLS, SEARCH_PLATFORMS, SEARCH_TOOLS } from "./claude-directory.js";
 import { applyShoppingProfile, SHOPPING_CORE_PLATFORMS, SHOPPING_RETAIL_PLATFORMS } from "./shopping-directory.js";
 import type { RegisteredTool } from "@modelcontextprotocol/sdk/server/mcp.js";
 
@@ -1111,14 +1111,14 @@ export function registerChatgptAppTools(server: McpServer, getClient: () => Scav
   applyChatgptProfile(captured, broad, app, plugin);
 }
 
-/** Register the set served at /chatgpt alone: the reviewed broad set plus CHATGPT_ADDED, minus CHATGPT_REMOVED. */
+/** Register the set served at /chatgpt and /claude: the reviewed broad set plus CHATGPT_ADDED, minus CHATGPT_REMOVED. */
 export function registerChatgptPluginTools(server: McpServer, getClient: () => ScavioClient, app: string): void {
   registerChatgptAppTools(server, getClient, app, true);
 }
 
 /**
- * Register the fixed tool set served at /claude (see claude-directory.ts), the
- * endpoint of the Claude directory plugin. Ignores SCAVIO_PLATFORMS and
+ * Register the minimal page-reading set (see claude-directory.ts), served at /claude
+ * until 2026-12-22 and now at /gemini. Ignores SCAVIO_PLATFORMS and
  * per-connection overrides for the same reason as /chatgpt.
  */
 export function registerClaudeDirectoryTools(
@@ -1132,11 +1132,6 @@ export function registerClaudeDirectoryTools(
   for (const key of CLAUDE_PLATFORMS) PLATFORMS[key](annotated, getClient);
   registerUsageTool(annotated, getClient);
   applyClaudeProfile(captured, app, keep);
-}
-
-/** The /claude set: page reading and usage only (CLAUDE_TOOLS, no company_enrich). */
-export function registerClaudeReadingTools(server: McpServer, getClient: () => ScavioClient, app = "Claude"): void {
-  registerClaudeDirectoryTools(server, getClient, app, CLAUDE_TOOLS);
 }
 
 /**
@@ -1156,7 +1151,7 @@ export function registerShoppingDirectoryTools(server: McpServer, getClient: () 
 
 /**
  * Register the reviewed search set (see SEARCH_TOOLS in claude-directory.ts):
- * the /claude tools plus search_google. Ignores SCAVIO_PLATFORMS and
+ * the minimal tools plus search_google. Ignores SCAVIO_PLATFORMS and
  * per-connection overrides for the same reason as /chatgpt.
  */
 export function registerSearchTools(server: McpServer, getClient: () => ScavioClient, app: string): void {

@@ -1,5 +1,7 @@
 /**
- * The tool profile served at /claude, the endpoint the Claude Code plugin in
+ * The minimal page-reading profile. Until 2026-12-22 it was served at /claude, which
+ * now shares the /chatgpt set (owner); /gemini and /grokbuild still build on it.
+ * It was made for the endpoint the Claude Code plugin in
  * the Claude directory (scavio-ai/scavio-plugins) connects to.
  *
  * The directory's automatic policy check refused plugin 0.3.0 (2026-11-23) on
@@ -16,7 +18,7 @@
  *    reviewed for /chatgpt (chatgpt-app.ts), with a Claude reconnect message.
  *
  * Add a tool here only as its own plugin version, so a refusal names it.
- * Everything here applies to /claude only. /mcp and the REST API are unchanged.
+ * /mcp and the REST API are unchanged by anything here.
  */
 import type { RegisteredTool } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
@@ -41,15 +43,6 @@ export const MINIMAL_TOOLS = [
   "cancel_batch",
   "get_usage",
 ] as const satisfies readonly CoreTool[];
-
-/**
- * Served at /claude: the minimal set without company_enrich. The connector
- * listing was refused 2026-12-16 with "looks up private people's personal
- * details" among its findings (on the stale Oct 8 tool copy); company_enrich
- * also returns an owner or founder's name next to emails and phones, so it is
- * held back from /claude and goes back only as its own listing version.
- */
-export const CLAUDE_TOOLS = MINIMAL_TOOLS.filter((t) => t !== "company_enrich") as readonly CoreTool[];
 
 export const CLAUDE_NOT_AUTHORIZED = notAuthorizedFor("Claude");
 

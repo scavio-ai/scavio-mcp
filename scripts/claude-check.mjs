@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Verify the /claude profile against the Claude directory policy findings it
- * was built for (see src/tools/claude-directory.ts). Starts the built HTTP
+ * Verify that /claude serves exactly the /chatgpt tools (owner, 2026-12-22) with
+ * its own sign-in metadata, reconnect wording and client source. The rules for
+ * the shared tools themselves are in chatgpt-check.mjs. Starts the built HTTP
  * server on a local port and talks MCP to it; exits non-zero on any failure.
  *
  *   npm run build
@@ -14,23 +15,6 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const entry = join(root, "dist", "index.js");
-
-const EXPECTED = [
-  "extract_url", "map_website", "crawl_website",
-  "get_crawl_status", "cancel_crawl", "batch_extract", "get_batch_status", "cancel_batch", "get_usage",
-];
-// Anti-bot features, bypass instructions, and named platforms as the product.
-const BANNED = new RegExp(
-  [
-    "\\bultra\\b", "hardest", "\\bblock(ed|s|ing)?\\b", "anti-?bot", "\\bbot\\b", "captcha", "challenge",
-    "stealth", "prox(y|ies)", "residential", "rotat", "bypass", "evade", "evasion", "unblock", "fingerprint",
-    "cloudflare", "login wall", "fresh browser", "retry .* (tier|mode)", "escalate",
-    "amazon", "walmart", "tiktok", "instagram", "youtube", "reddit", "linkedin", "twitter", "\\bx\\.com",
-    "\\bgoogle\\b", "\\bmaps\\b", "place_id", "shopping", "scrap(e|er|ing)",
-    "\\b\\d+\\s*cr\\b", "PRICE-BEARING",
-  ].join("|"),
-  "i",
-);
 
 let failures = 0;
 const check = (ok, label, detail = "") => {
@@ -70,19 +54,6 @@ async function rpc(port, path, method, params, apiKey) {
   return { status: res.status, headers: res.headers, body: line ? JSON.parse(line.slice(6)) : text };
 }
 
-/** Every model-readable string in a JSON schema: descriptions, titles, enum values. */
-function schemaTexts(node, out = []) {
-  if (Array.isArray(node)) node.forEach((n) => schemaTexts(n, out));
-  else if (node && typeof node === "object") {
-    for (const [k, v] of Object.entries(node)) {
-      if ((k === "description" || k === "title") && typeof v === "string") out.push(v);
-      else if (k === "enum" && Array.isArray(v)) out.push(...v.map(String));
-      else schemaTexts(v, out);
-    }
-  }
-  return out;
-}
-
 const children = [];
 let fakeApi;
 const seenSources = new Set();
@@ -102,32 +73,17 @@ try {
   check(meta.resource?.endsWith("/claude"), "resource metadata names the /claude resource", JSON.stringify(meta));
 
   const tools = (await rpc(port, "/claude", "tools/list", {}, key)).body.result.tools;
-  const names = tools.map((t) => t.name).sort();
-  check(
-    JSON.stringify(names) === JSON.stringify([...EXPECTED].sort()),
-    `exactly the ${EXPECTED.length} expected tools`,
-    names.join(", "),
-  );
-  console.log(`      ${names.length} tools, ${(Buffer.byteLength(JSON.stringify(tools)) / 1024).toFixed(1)}KB`);
-  for (const t of tools) {
-    const a = t.annotations ?? {};
-    check(
-      ["readOnlyHint", "destructiveHint", "openWorldHint"].every((h) => typeof a[h] === "boolean"),
-      `${t.name}: explicit boolean hints`,
-      JSON.stringify(a),
-    );
-    const texts = [t.description ?? "", t.title ?? "", a.title ?? "", ...schemaTexts(t.inputSchema)];
-    const hit = texts.find((s) => BANNED.test(s));
-    check(!hit, `${t.name}: no anti-bot, bypass, platform or pricing text`, hit && `${hit.match(BANNED)[0]} in: ${hit}`);
-  }
-  check(!tools.some((t) => t.name === "company_enrich"), "company_enrich not served at /claude");
-
-  const defaults = (await rpc(port, "/mcp", "tools/list", {}, key)).body.result.tools;
-  check(defaults.length > 100, "/mcp still serves the full default set", `got ${defaults.length}`);
-  const extractDefault = defaults.find((t) => t.name === "extract_url");
-  check(/ultra/.test(JSON.stringify(extractDefault)), "/mcp extract_url unchanged (still offers ultra)");
   const chatgpt = (await rpc(port, "/chatgpt", "tools/list", {}, key)).body.result.tools;
-  check(chatgpt.length > 300, "/chatgpt unchanged", `got ${chatgpt.length}`);
+  const only = (a, b) => a.map((t) => t.name).filter((n) => !b.some((t) => t.name === n));
+  check(
+    JSON.stringify(tools) === JSON.stringify(chatgpt),
+    "same tools, text and inputs as /chatgpt",
+    `only claude: ${only(tools, chatgpt).join(", ")}; only chatgpt: ${only(chatgpt, tools).join(", ")}`,
+  );
+  check(tools.length > 300, "the full set is served", `got ${tools.length}`);
+  console.log(`      ${tools.length} tools, ${(Buffer.byteLength(JSON.stringify(tools)) / 1024).toFixed(1)}KB`);
+  check(!tools.some((t) => t.name === "company_enrich"), "company_enrich not served");
+  check(!tools.some((t) => t.inputSchema?.properties?.mode?.enum?.includes("ultra")), "no 'ultra' mode");
 
   // Error rewrites and client tagging, against a fake API.
   fakeApi = createServer((req, res) => {

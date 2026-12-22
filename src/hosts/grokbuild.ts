@@ -3,7 +3,7 @@
 // Grok Bot installs from the same marketplace (cursor.com/marketplace, checked
 // 2026-12-17), so one accepted plugin serves both apps.
 //
-// Search set: the /claude tools plus search_google. The marketplace lists web-search
+// Search set: the minimal tools plus search_google. The marketplace lists web-search
 // and page-reading plugins (Firecrawl, Exa, Apify), so search is in scope, but Cursor
 // sent only the first 40 MCP tools to its agent and Grok Build documents no higher cap,
 // so the 344-tool broad set would be cut. Change the set only as a new plugin version.

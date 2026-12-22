@@ -415,6 +415,9 @@ export function applyShared(name: string, tool: RegisteredTool, notAuthorized: s
   for (const [param, schema] of Object.entries(shape)) {
     if (schema.description) shape[param] = schema.describe(scrubPricing(schema.description));
   }
+  // A page reader outside the core set (screenshot_url) must not bring 'ultra' back.
+  const modes = (z.toJSONSchema(z.object(shape), { unrepresentable: "any", io: "input" }).properties?.mode as { enum?: unknown[] } | undefined)?.enum;
+  if (modes?.includes("ultra")) shape.mode = MODE;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   tool.update({ description: scrubPricing(tool.description ?? ""), paramsSchema: shape as any, callback: wrap(name, tool, notAuthorized) as any });
 }
