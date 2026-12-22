@@ -1,127 +1,66 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ScavioClient } from "../lib/client.js";
-import { handleApiError } from "../lib/tool-error.js";
-import { trimResponse } from "../lib/trim-response.js";
-
-/**
- * The handle surcharge. A username has to be resolved through people search first — a second lookup, and
- * 2 extra credits. user_id is always the cheap path.
- */
-const usernameField = z.string().min(1).max(60).optional()
-  .describe("Handle without @. Costs 2 EXTRA credits (4 vs 2) due to handle resolution. Prefer user_id. Either username or user_id required.");
-
-const userIdField = z.string().min(1).optional()
-  .describe("Numeric user id from get_threads_profile or search_threads_users. Cheap path: 2 credits. Either username or user_id required.");
-
-const cursorField = z.string().optional()
-  .describe("Cursor from data.next_cursor.");
+import { cursor, postTo } from "../lib/endpoint.js";
 
 export function registerThreadsTools(server: McpServer, getClient: () => ScavioClient) {
+  const v2 = postTo(getClient, "/api/v2/threads/");
+
   server.tool(
     "get_threads_profile",
-    `Get a Threads user profile. 2 credits by user_id, 4 by username (handle resolution surcharge). Pass one of username or user_id.`,
+    "Get a Threads user's profile. 4 credits.",
     {
-      username: usernameField,
-      user_id: userIdField,
+      username: z.string().min(1).max(60).describe("Threads handle, with or without the @."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/threads/profile", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("profile"),
   );
 
   server.tool(
     "get_threads_user_posts",
-    `List a Threads user's posts. Cursor-paginated. 2 credits/page by user_id, 4 by username.`,
+    "List a Threads user's posts, 10 per page. 4 credits per page.",
     {
-      username: usernameField,
-      user_id: userIdField,
-      cursor: cursorField,
+      username: z.string().min(1).max(60).describe("Threads handle, with or without the @."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/threads/user/posts", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("user/posts"),
   );
 
   server.tool(
     "get_threads_user_replies",
-    `List replies a Threads user wrote to others (the Replies tab, not their own posts). Cursor-paginated. 2 credits/page by user_id, 4 by username.`,
+    "List replies a Threads user wrote, each after the post it answers. 4 credits per page.",
     {
-      username: usernameField,
-      user_id: userIdField,
-      cursor: cursorField,
+      username: z.string().min(1).max(60).describe("Threads handle, with or without the @."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/threads/user/replies", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("user/replies"),
   );
 
   server.tool(
     "get_threads_post",
-    `Get a Threads post by id or URL. Does NOT return replies (use get_threads_post_comments). Pass post_id or url. 2 credits.`,
+    "Get one Threads post by post_id or url. Replies are in get_threads_post_comments. 2 credits.",
     {
-      post_id: z.string().min(1).optional()
-        .describe("Post id. Either this or url required."),
-      url: z.string().url().optional()
-        .describe("threads.net post URL. Either this or post_id required."),
+      post_id: z.string().min(1).optional().describe("Numeric post id, or the shortcode from the post link. Either this or url."),
+      url: z.string().url().optional().describe("Threads post link, instead of post_id."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/threads/post", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("post"),
   );
 
   server.tool(
     "get_threads_post_comments",
-    `List replies to a Threads post. Cursor-paginated. Takes post_id only (no URL form). 2 credits/page.`,
+    "List replies to a Threads post, including replies to replies, 10 per page. 2 credits per page.",
     {
-      post_id: z.string().min(1)
-        .describe("Post id (no URL form on this endpoint)."),
-      cursor: cursorField,
+      post_id: z.string().min(1).describe("Numeric post id, or the shortcode from the post link."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/threads/post/comments", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("post/comments"),
   );
 
   server.tool(
     "search_threads_users",
-    `Search Threads profiles by name/handle. People search ONLY (no post/content search on Threads). Use to resolve a handle to user_id for cheaper calls. 2 credits.`,
+    "Search Threads profiles by name or handle. There is no search of posts. 2 credits.",
     {
-      query: z.string().min(1).max(200)
-        .describe("Name or handle to search for."),
+      query: z.string().min(1).max(200).describe("Name or handle to search for."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/threads/search/users", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("search/users"),
   );
 }

@@ -1,14 +1,9 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ScavioClient } from "../lib/client.js";
+import { cursor, postTo } from "../lib/endpoint.js";
 import { handleApiError } from "../lib/tool-error.js";
 import { trimResponse } from "../lib/trim-response.js";
-
-// Kuaishou is priced PER ENDPOINT at four price points, so every tool
-// carries its own cost line. A single platform-wide "costs N credits" claim is
-// wrong by up to 40x, which is why this sentence is appended everywhere rather
-// than stated once.
-const PRICING = "";
 
 // This is CHINA Kuaishou (kuaishou.com). Kwai international (kwai.com) is not
 // served: a real kwai.com id returns an empty envelope and
@@ -25,9 +20,11 @@ const KEYWORD_DESC =
   "Search keyword. Chinese keywords recommended (Chinese-language platform).";
 
 export function registerKuaishouTools(server: McpServer, getClient: () => ScavioClient) {
+  const v2 = postTo(getClient, "/api/v2/kuaishou/");
+
   server.tool(
     "get_kuaishou_profile",
-    `Get a Kuaishou creator profile. 10 credits (resolve_kuaishou_user is 1cr, get_kuaishou_video is 2cr and includes follower count). ${NOT_KWAI}`,
+    `Get a Kuaishou creator profile. 10 credits (resolve_kuaishou_user is 1cr). ${NOT_KWAI}`,
     {
       user_id: z.string().min(1)
         .describe("User id (numeric or alphanumeric form both work)."),
@@ -44,38 +41,21 @@ export function registerKuaishouTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "get_kuaishou_user_posts",
-    `List a Kuaishou creator's posts. photo_id in feeds is rounded (>2^53); use share_info for exact ids. 1 credit/page. ${NOT_KWAI}`,
+    "List a Kuaishou creator's videos, newest first, 20 per page and up to 90 in total: link, description, time, duration, view and like counts, cover, play link and author. Comment and share counts are in get_kuaishou_video only. Takes 10 to 40 seconds. 1 credit per page. China kuaishou.com only, not Kwai international.",
     {
-      user_id: z.string().min(1)
-        .describe("User id."),
-      cursor: z.string().optional()
-        .describe(CURSOR_DESC),
+      user_id: z.string().min(1).describe("User id: the 3x... id or the numeric id."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/kuaishou/user/posts", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("user/posts"),
   );
 
   server.tool(
     "get_kuaishou_user_live",
-    `Check if a Kuaishou creator is live. Offline = absent liveStream (still billed). 1 credit. ${NOT_KWAI}`,
+    "Check whether a Kuaishou creator is live now (is_live), and whether it is a shopping stream. 1 credit. China kuaishou.com only, not Kwai international.",
     {
-      user_id: z.string().min(1)
-        .describe("User id."),
+      user_id: z.string().regex(/^\d{3,20}$/, "must be the numeric Kuaishou user id").describe("Numeric user id, from search_kuaishou_users or get_kuaishou_trending."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/kuaishou/user/live", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("user/live"),
   );
 
   server.tool(
@@ -97,21 +77,12 @@ export function registerKuaishouTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "get_kuaishou_video",
-    `Get a Kuaishou video by photo_id or URL. Includes author follower count (saves 10cr profile call). camelCase fields (unlike feed endpoints). Pass photo_id or url. 2 credits. ${NOT_KWAI}`,
+    "Get one Kuaishou video by photo_id or url: description, time, duration, view, like, comment and share counts, cover, play link (it expires) and author. 2 credits. China kuaishou.com only, not Kwai international.",
     {
-      photo_id: z.string().min(1).optional()
-        .describe("Photo/video id (numeric or alphanumeric). Use share_info from feeds, not rounded photo_id. Either this or url required."),
-      url: z.string().url().optional()
-        .describe("kuaishou.com video URL. Either this or photo_id required."),
+      photo_id: z.string().min(1).optional().describe("Video id: 3x... (video_id in our lists) or numeric. Either this or url."),
+      url: z.string().url().optional().describe("kuaishou.com video link, instead of photo_id."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/kuaishou/video", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("video"),
   );
 
   server.tool(
@@ -119,7 +90,7 @@ export function registerKuaishouTools(server: McpServer, getClient: () => Scavio
     `Get comments on a Kuaishou video. Check data.subCommentsMap first (free pre-loaded replies) before calling get_kuaishou_comment_replies. 1 credit/page. ${NOT_KWAI}`,
     {
       photo_id: z.string().min(1)
-        .describe("Photo id (no URL form). Use exact id from share_info, not rounded photo_id."),
+        .describe("Photo id (no URL form). Use video_id from the other Kuaishou tools."),
       cursor: z.string().optional()
         .describe(CURSOR_DESC),
     },
@@ -175,59 +146,32 @@ export function registerKuaishouTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "search_kuaishou",
-    `Mixed search on Kuaishou (videos, users, live, promos). Filter on itemType: 5=video, 4=user, 6=live, 9=related, 25=ad. Slow (~20s); prefer search_kuaishou_videos/users/live for speed. 10 credits/page. ${NOT_KWAI}`,
+    "Search Kuaishou videos by keyword, up to 20 per page: link, description, time, duration, view and like counts, cover, play link and author. Comment and share counts are in get_kuaishou_video only. It returns no accounts or live streams. 10 credits per page; nothing found is free. China kuaishou.com only, not Kwai international.",
     {
-      keyword: z.string().min(1).max(200)
-        .describe(KEYWORD_DESC),
-      cursor: z.string().optional()
-        .describe(SEARCH_CURSOR_DESC),
+      keyword: z.string().min(1).max(200).describe(KEYWORD_DESC),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/kuaishou/search", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("search"),
   );
 
   server.tool(
     "search_kuaishou_videos",
-    `Search Kuaishou videos by keyword. Filter on itemType=5 (item.feed). Use share_info for exact ids. Faster than search_kuaishou. 10 credits/page. ${NOT_KWAI}`,
+    "Search Kuaishou videos by keyword, up to 20 per page: link, description, time, duration, view and like counts, cover, play link and author. Comment and share counts are in get_kuaishou_video only. 10 credits per page; nothing found is free. China kuaishou.com only, not Kwai international.",
     {
-      keyword: z.string().min(1).max(200)
-        .describe(KEYWORD_DESC),
-      cursor: z.string().optional()
-        .describe(SEARCH_CURSOR_DESC),
+      keyword: z.string().min(1).max(200).describe(KEYWORD_DESC),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/kuaishou/search/videos", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("search/videos"),
   );
 
   server.tool(
     "search_kuaishou_users",
-    `Search Kuaishou users/creators. Returns user_id needed for profile/posts/live endpoints. Filter on itemType=4. No server-side follower/verified filter. 10 credits/page. ${NOT_KWAI}`,
+    "Search Kuaishou creators by keyword, up to 30 per page: numeric user_id, name, bio, verified flag and follower count. 10 credits per page; nothing found is free. China kuaishou.com only, not Kwai international.",
     {
-      keyword: z.string().min(1).max(200)
-        .describe(KEYWORD_DESC),
-      cursor: z.string().optional()
-        .describe(SEARCH_CURSOR_DESC),
+      keyword: z.string().min(1).max(200).describe(KEYWORD_DESC),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/kuaishou/search/users", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("search/users"),
   );
 
   server.tool(
@@ -270,18 +214,10 @@ export function registerKuaishouTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "get_kuaishou_trending",
-    `Get a Kuaishou trending leaderboard. Each board has a different response shape. Non-empty ksOrderId = promoted slot. 1 credit. ${NOT_KWAI}`,
+    "Get a Kuaishou leaderboard, about 50 rows: hot (topics with heat), live (streamers), shopping (selling streamers) or brand (brand accounts). 1 credit. China kuaishou.com only, not Kwai international.",
     {
-      board: z.enum(["hot", "live", "shopping", "brand", "music"]).optional()
-        .describe("Board: 'hot' (default), 'live', 'shopping', 'brand', 'music'."),
+      board: z.enum(["hot", "live", "shopping", "brand"]).optional().describe("Which leaderboard. Default hot."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/kuaishou/trending", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("trending"),
   );
 }

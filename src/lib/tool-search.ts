@@ -70,7 +70,7 @@ const TOPICS: readonly { words: string; platforms: string; strong?: boolean }[] 
 
 /** Site names that are also everyday words: a mention is a hint, not proof. */
 const COMMON_WORD_SITES = new Set(
-  "target gap action coach canon brother x metro natura jumbo scan boots marks compass supreme goat reverb sec batch extract company otto next dell lg argos coles gemini discogs shopify scheels crocs revolve".split(" "),
+  "target gap action coach canon brother x metro natura jumbo scan boots marks compass supreme goat reverb sec batch extract company otto next dell lg argos coles gemini discogs shopify scheels crocs revolve medium discourse gab".split(" "),
 );
 
 export function stem(word: string): string {

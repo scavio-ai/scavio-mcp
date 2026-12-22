@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ScavioClient } from "../lib/client.js";
+import { cursor, postTo } from "../lib/endpoint.js";
 import { handleApiError } from "../lib/tool-error.js";
 // ApiError is imported here (and nowhere else in tools/) because get_tiktok_shop_product
 // has to special-case a 404 before falling through to the shared handler.
@@ -8,26 +9,20 @@ import { ApiError } from "../lib/errors.js";
 import { trimResponse } from "../lib/trim-response.js";
 
 const REGIONS_FULL = ["US", "GB", "SG", "MY", "PH", "TH", "VN", "ID"] as const;
-const REGIONS_LISTING = ["US", "GB"] as const;
+/** The v2 endpoints do not serve GB. */
+const REGIONS = ["US", "SG", "MY", "PH", "TH", "VN", "ID"] as const;
 
 export function registerTiktokShopTools(server: McpServer, getClient: () => ScavioClient) {
+  const v2 = postTo(getClient, "/api/v2/tiktok-shop/");
+
   server.tool(
     "search_tiktok_shop",
-    `Search TikTok Shop products (US only). Has exact prices. ~44% of IDs resolve on get_tiktok_shop_product. Paginate with next_cursor/has_more. 1 credit.`,
+    "Search TikTok Shop products by keyword (US catalog), up to 30 per page with price, rating, units sold and shop. Pages can repeat a product, so remove duplicates by product_id. 1 credit per page.",
     {
-      search: z.string().min(1).max(200)
-        .describe("Product keyword, e.g. 'phone case'."),
-      cursor: z.string().optional()
-        .describe("Pagination cursor from previous response."),
+      search: z.string().min(1).max(200).describe("Product keyword, e.g. 'phone case'."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/tiktok-shop/search", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("search"),
   );
 
   server.tool(
@@ -90,105 +85,51 @@ export function registerTiktokShopTools(server: McpServer, getClient: () => Scav
 
   server.tool(
     "get_tiktok_shop_product_reviews",
-    `Get TikTok Shop product reviews. Works for most IDs even when get_tiktok_shop_product returns 404. Paginate with has_more. 1 credit.`,
+    "Get TikTok Shop product reviews, 20 per page up to page 5, with text, stars, images, variant bought and verified-purchase flag. Works for most ids, also when get_tiktok_shop_product has no data. 1 credit per page.",
     {
-      product_id: z.string().regex(/^\d{6,25}$/)
-        .describe("Product ID."),
-      page: z.number().int().min(1).max(500).optional()
-        .describe("1-based page number."),
-      page_size: z.number().int().min(1).max(200).optional()
-        .describe("Reviews per page (default 20)."),
-      sort: z.enum(["relevant", "recent"]).optional()
-        .describe("'relevant' (default) or 'recent'."),
-      rating: z.number().int().min(1).max(5).optional()
-        .describe("Filter by star rating."),
-      has_media: z.boolean().optional()
-        .describe("Only reviews with media."),
-      verified_only: z.boolean().optional()
-        .describe("Only verified purchases."),
-      region: z.enum(REGIONS_FULL).optional()
-        .describe("Region: US (default), GB, SG, MY, PH, TH, VN, ID."),
+      product_id: z.string().regex(/^\d{6,25}$/).describe("Product id, e.g. '1732293553906094315'."),
+      page: z.number().int().min(1).max(5).optional().describe("Page number, 1 to 5: the first 100 reviews can be read."),
+      sort: z.enum(["relevant", "recent"]).optional().describe("'relevant' (default) or 'recent'. The two can come back in the same order."),
+      rating: z.number().int().min(1).max(5).optional().describe("Only reviews with this star rating."),
+      region: z.enum(REGIONS).optional().describe("Marketplace: US (default), SG, MY, PH, TH, VN or ID."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/tiktok-shop/product/reviews", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("product/reviews"),
   );
 
   server.tool(
     "get_tiktok_shop_categories",
-    `Get the TikTok Shop category tree. Use IDs with get_tiktok_shop_category_products. 1 credit.`,
+    "Get the TikTok Shop category tree: about 240 categories with id, name and level. Category ids work with get_tiktok_shop_category_products. 1 credit.",
     {},
-    async () => {
-      try {
-        const data = await getClient().post("/api/v1/tiktok-shop/categories", {});
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("categories", { dropKeys: ["image"] }),
   );
 
   server.tool(
     "get_tiktok_shop_category_products",
-    `List TikTok Shop products by category with exact prices. Paginate with next_cursor/has_more. 1 credit.`,
+    "List TikTok Shop products in a category (US), about 15 to 20 per page, with price. 1 credit per page.",
     {
-      category_id: z.string().regex(/^\d{4,20}$/)
-        .describe("Category ID from get_tiktok_shop_categories."),
-      cursor: z.string().optional()
-        .describe("Pagination cursor from previous response."),
-      region: z.enum(REGIONS_LISTING).optional()
-        .describe("US (default) or GB only."),
+      category_id: z.string().regex(/^\d{4,20}$/).describe("Category id from get_tiktok_shop_categories; any level works."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/tiktok-shop/category/products", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("category/products"),
   );
 
   server.tool(
     "get_tiktok_shop_shop_products",
-    `List a TikTok Shop seller's products with exact prices. Paginate with next_cursor/has_more. 1 credit.`,
+    "List a TikTok Shop seller's products with price, 30 per page and up to 90 in total. 1 credit per page.",
     {
-      shop_id: z.string().regex(/^\d{6,25}$/)
-        .describe("Shop/seller ID."),
-      cursor: z.string().optional()
-        .describe("Pagination cursor from previous response."),
-      region: z.enum(REGIONS_FULL).optional()
-        .describe("Region: US (default), GB, SG, MY, PH, TH, VN, ID."),
+      shop_id: z.string().regex(/^\d{6,25}$/).describe("Shop (seller) id."),
+      cursor: cursor(),
+      region: z.enum(REGIONS).optional().describe("Marketplace: US (default), SG, MY, PH, TH, VN or ID."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/tiktok-shop/shop/products", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("shop/products"),
   );
 
   server.tool(
     "resolve_tiktok_shop_url",
-    `Resolve a TikTok Shop URL or share link to product_id or shop_id. 1 credit.`,
+    "Resolve a TikTok Shop product page, store page or short link to a product_id or shop_id. Product share links (affiliate-*.tiktok.com) do not work. 1 credit.",
     {
-      url: z.string().url().max(2000)
-        .describe("TikTok Shop URL or share link."),
+      url: z.string().url().max(2000).describe("TikTok Shop page URL or short link."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/tiktok-shop/resolve", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("resolve"),
   );
 }

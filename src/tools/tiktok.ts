@@ -1,206 +1,117 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ScavioClient } from "../lib/client.js";
+import { cursor, postTo } from "../lib/endpoint.js";
 import { handleApiError } from "../lib/tool-error.js";
 import { trimResponse } from "../lib/trim-response.js";
 
-/**
- * Result lists that `count` caps in the MCP output. The source site often returns
- * more than was asked for (a count=3 search returned full pages), and each
- * TikTok record is large, so the requested count is enforced here. Records are
- * also projected to agent-useful fields (see src/lib/trim-platforms.ts); the
- * REST API response is unchanged.
- */
-const TT_LISTS = ["aweme_list", "search_item_list", "comments", "user_list", "followers", "followings"];
+/** Result lists of the v2 endpoints that `count` caps in the MCP output. */
+const TT_LISTS = ["videos", "comments", "replies", "users", "sounds"];
+/** Video lists: the author's avatar link comes with every row and is left out. */
+const TT_VIDEOS = { listKeys: TT_LISTS, dropKeys: ["avatar_url"] };
+
+const numericId = () => z.string().regex(/^\d{1,25}$/, "must be a numeric id");
+const secUserId = () => z.string().regex(/^[A-Za-z0-9_=-]{20,150}$/, "must be a sec_user_id")
+  .describe("sec_user_id from search_tiktok_users or get_tiktok_user_playlists.");
+const username = () => z.string().trim().regex(/^@*[A-Za-z0-9._]{1,50}$/, "must be a TikTok username")
+  .describe("TikTok username, with or without the @, e.g. 'mrbeast'.");
 
 export function registerTiktokTools(server: McpServer, getClient: () => ScavioClient) {
+  const v2 = postTo(getClient, "/api/v2/tiktok/");
+
   server.tool(
     "get_tiktok_profile",
-    `Get a TikTok user's profile. Returns sec_user_id needed by the user_posts/followers/followings/similar/playlists tools. 1 credit.`,
+    "Get a TikTok account by username: name, bio, link in bio, follower, following, like and video counts, verified and private flags, creation date. sec_user_id is null here: search_tiktok_users returns it. 1 credit.",
     {
-      username: z.string().optional()
-        .describe("TikTok handle without @, e.g. 'charlidamelio'."),
-      sec_user_id: z.string().optional()
-        .describe("Secure user ID from a previous request."),
+      username: username(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/tiktok/profile", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("profile"),
   );
 
   server.tool(
     "get_tiktok_user_posts",
-    `List a TikTok user's videos. Requires sec_user_id. Paginate with max_cursor/has_more. 1 credit.`,
+    "List a TikTok account's videos by username, about 30 per page, newest or most popular first. Only the newest order has further pages. 1 credit per page.",
     {
-      sec_user_id: z.string()
-        .describe("From get_tiktok_profile."),
-      cursor: z.string().default("0")
-        .describe("Use data.max_cursor from previous response."),
-      count: z.number().int().min(1).max(30).default(20)
-        .describe("Max videos returned (1-30). Pages return up to ~10 videos whatever you request, so page with max_cursor for more."),
-      sort_type: z.enum(["0", "1"]).default("0")
-        .describe("'0' = latest, '1' = popular."),
+      username: username(),
+      cursor: cursor(),
+      count: z.number().int().min(1).max(30).optional().describe("Max videos shown to you (default: the whole page). The next page starts after the whole page."),
+      sort_type: z.enum(["0", "1"]).optional().describe("'0' = latest (default), '1' = popular."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/tiktok/user/posts", params);
-        return trimResponse(data, { platform: "tiktok", limit: params.count, listKeys: TT_LISTS });
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("user/posts", TT_VIDEOS),
   );
 
   server.tool(
     "get_tiktok_video",
-    `Get TikTok video details: caption, stats, play URLs, author, music. 1 credit.`,
+    "Get one TikTok video: description, time, duration, view, like, comment, share and save counts, hashtags, sound, play link and author. 1 credit.",
     {
-      video_id: z.string()
-        .describe("TikTok video ID."),
+      video_id: z.string().min(1).describe("TikTok video id."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/tiktok/video", params);
-        return trimResponse(data, { platform: "tiktok" });
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("video"),
   );
 
   server.tool(
     "get_tiktok_video_comments",
-    `Get comments on a TikTok video. Paginate with data.cursor/has_more. 1 credit.`,
+    "Get comments on a TikTok video, up to 20 per page, with text, time, likes, reply count and author. 1 credit per page.",
     {
-      video_id: z.string()
-        .describe("TikTok video ID."),
-      cursor: z.string().default("0")
-        .describe("From data.cursor of previous response."),
-      count: z.number().int().min(1).max(50).default(20)
-        .describe("Max comments returned."),
+      video_id: z.string().min(1).describe("TikTok video id."),
+      cursor: cursor(),
+      count: z.number().int().min(1).max(50).optional().describe("Max comments shown to you (default: the whole page). The next page starts after the whole page."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/tiktok/video/comments", params);
-        return trimResponse(data, { platform: "tiktok", limit: params.count, listKeys: TT_LISTS });
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("video/comments", { listKeys: TT_LISTS }),
   );
 
   server.tool(
     "get_tiktok_comment_replies",
-    `Get replies to a TikTok comment. Paginate with data.cursor/has_more. 1 credit.`,
+    "Get replies to a TikTok comment, up to 20 per page. 1 credit per page.",
     {
-      video_id: z.string()
-        .describe("TikTok video ID."),
-      comment_id: z.string()
-        .describe("Comment ID from get_tiktok_video_comments."),
-      cursor: z.string().default("0")
-        .describe("From data.cursor of previous response."),
-      count: z.number().int().min(1).max(50).default(20)
-        .describe("Max replies returned."),
+      video_id: z.string().min(1).describe("TikTok video id."),
+      comment_id: z.string().min(1).describe("comment_id from get_tiktok_video_comments."),
+      cursor: cursor(),
+      count: z.number().int().min(1).max(50).optional().describe("Max replies shown to you (default: the whole page). The next page starts after the whole page."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/tiktok/video/comments/replies", params);
-        return trimResponse(data, { platform: "tiktok", limit: params.count, listKeys: TT_LISTS });
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("video/comments/replies", { listKeys: TT_LISTS }),
   );
 
   server.tool(
     "search_tiktok_videos",
-    `Search TikTok videos by keyword. Paginate with data.cursor/has_more. 1 credit.`,
+    "Search TikTok videos by keyword, about 10 to 20 per page, in TikTok's order: there is no sort or date filter. 1 credit per page.",
     {
-      keyword: z.string().min(1).max(500)
-        .describe("Search query."),
-      cursor: z.string().default("0")
-        .describe("From data.cursor of previous response."),
-      count: z.number().int().min(1).max(30).default(20)
-        .describe("Max results returned."),
-      sort_type: z.enum(["0", "1"]).default("0")
-        .describe("'0' = relevance, '1' = most likes."),
-      publish_time: z.enum(["0", "1", "7", "30", "90", "180"]).default("0")
-        .describe("'0'=all, '1'=day, '7'=week, '30'=month, '90'=3mo, '180'=6mo."),
+      keyword: z.string().min(1).max(500).describe("Search words, e.g. 'fitness'."),
+      cursor: cursor(),
+      count: z.number().int().min(1).max(30).optional().describe("Max videos shown to you (default: the whole page). The next page starts after the whole page."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/tiktok/search/videos", params);
-        return trimResponse(data, { platform: "tiktok", limit: params.count, listKeys: TT_LISTS });
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("search/videos", TT_VIDEOS),
   );
 
   server.tool(
     "search_tiktok_users",
-    `Search TikTok users by keyword. Paginate with data.cursor/has_more. 1 credit.`,
+    "Search TikTok accounts by keyword, 10 to 20 per page, with sec_user_id, bio and counts. 1 credit per page.",
     {
-      keyword: z.string().min(1).max(500)
-        .describe("Search query."),
-      cursor: z.string().default("0")
-        .describe("From data.cursor of previous response."),
-      count: z.number().int().min(1).max(30).default(20)
-        .describe("Max results returned."),
+      keyword: z.string().min(1).max(500).describe("Search words, e.g. 'cooking'."),
+      cursor: cursor(),
+      count: z.number().int().min(1).max(30).optional().describe("Max accounts shown to you (default: the whole page). The next page starts after the whole page."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/tiktok/search/users", params);
-        return trimResponse(data, { platform: "tiktok", limit: params.count, listKeys: TT_LISTS });
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("search/users", { listKeys: TT_LISTS }),
   );
 
   server.tool(
     "get_tiktok_hashtag",
-    `Get TikTok hashtag stats. Returns ID for use with get_tiktok_hashtag_videos. 1 credit.`,
+    "Get a TikTok hashtag by name or id: description, video count and view count. 1 credit.",
     {
-      hashtag_name: z.string().optional()
-        .describe("Hashtag without #, e.g. 'fyp'."),
-      hashtag_id: z.string().optional()
-        .describe("Numeric hashtag ID from a previous request."),
+      hashtag_name: z.string().min(1).optional().describe("Hashtag, with or without #, e.g. 'fyp'. Either this or hashtag_id."),
+      hashtag_id: z.string().min(1).optional().describe("Numeric hashtag id."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/tiktok/hashtag", params);
-        return trimResponse(data, { platform: "tiktok" });
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("hashtag"),
   );
 
   server.tool(
     "get_tiktok_hashtag_videos",
-    `List TikTok videos for a hashtag. Requires hashtag_id from get_tiktok_hashtag. 1 credit.`,
+    "Get about 10 videos for a TikTok hashtag, by name or id. One page only. 1 credit.",
     {
-      hashtag_id: z.string()
-        .describe("From get_tiktok_hashtag."),
-      cursor: z.string().default("0")
-        .describe("From data.cursor of previous response."),
-      count: z.number().int().min(1).max(30).default(20)
-        .describe("Max results returned."),
+      hashtag_name: z.string().min(1).optional().describe("Hashtag, with or without #. Faster than hashtag_id."),
+      hashtag_id: z.string().min(1).optional().describe("hashtag_id from get_tiktok_hashtag."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/tiktok/hashtag/videos", params);
-        return trimResponse(data, { platform: "tiktok", limit: params.count, listKeys: TT_LISTS });
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("hashtag/videos", TT_VIDEOS),
   );
 
   server.tool(
@@ -208,7 +119,7 @@ export function registerTiktokTools(server: McpServer, getClient: () => ScavioCl
     `Get a TikTok user's followers. Pass both page_token and min_time together for next page. 1 credit.`,
     {
       sec_user_id: z.string()
-        .describe("From get_tiktok_profile."),
+        .describe("sec_user_id from search_tiktok_users or get_tiktok_user_playlists."),
       count: z.number().int().min(1).max(20).default(20)
         .describe("Max results returned."),
       page_token: z.string().optional()
@@ -219,7 +130,7 @@ export function registerTiktokTools(server: McpServer, getClient: () => ScavioCl
     async (params) => {
       try {
         const data = await getClient().post("/api/v1/tiktok/user/followers", params);
-        return trimResponse(data, { platform: "tiktok", limit: params.count, listKeys: TT_LISTS });
+        return trimResponse(data, { platform: "tiktok", limit: params.count, listKeys: ["followers"] });
       } catch (err) {
         return handleApiError(err);
       }
@@ -228,37 +139,17 @@ export function registerTiktokTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_tiktok_user_followings",
-    `Get accounts a TikTok user follows. Pass both page_token and min_time together for next page. 1 credit.`,
+    "Get the accounts a TikTok user follows, up to 20 per page, with bio and counts. 1 credit per page.",
     {
-      sec_user_id: z.string()
-        .describe("From get_tiktok_profile."),
-      count: z.number().int().min(1).max(20).default(20)
-        .describe("Max results returned."),
-      page_token: z.string().optional()
-        .describe("From previous response."),
-      min_time: z.number().optional()
-        .describe("From previous response, must accompany page_token."),
+      username: username().optional(),
+      sec_user_id: secUserId().optional(),
+      page_token: z.string().min(1).optional().describe("next_cursor from the previous response, sent with the same inputs within 24 hours."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/tiktok/user/followings", params);
-        return trimResponse(data, { platform: "tiktok", limit: params.count, listKeys: TT_LISTS });
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("user/followings"),
   );
 
-  // --- Depth tools (trending, sounds, playlists, live, region) ---
-  //
-  // Shapes mirror backend/src/routes/tiktok.ts field for field (names, enums,
-  // regexes, min/max). No zod `.default()` here: the MCP SDK applies a default
-  // before the handler runs, so a defaulted field would be posted on every call.
-  // Defaults are stated in the describe text and left to the backend.
-  //
-  // These endpoints return TikTok's raw payload. Large numeric ids can lose
-  // precision when parsed as JSON numbers, so descriptions point at the string
-  // forms (id_str, sec_uid / sec_user_id).
+  // The endpoints without a v2 twin. They return TikTok's raw payload: large numeric ids lose precision
+  // as JSON numbers, so the texts name the string forms (id_str, sec_uid). No zod `.default()`: it would be posted.
 
   const depth = (path: string, listKeys: string[] = [], dropKeys: string[] = []) => async (params: Record<string, unknown>) => {
     try {
@@ -270,13 +161,6 @@ export function registerTiktokTools(server: McpServer, getClient: () => ScavioCl
     }
   };
 
-  const numericId = () => z.string().regex(/^\d{1,25}$/, "must be a numeric id");
-  const secUserId = () => z.string().regex(/^[A-Za-z0-9_=-]{20,150}$/, "must be a sec_user_id")
-    .describe("sec_user_id from get_tiktok_profile, get_tiktok_user_region or a user record's sec_uid.");
-  const username = () => z.string().trim().regex(/^@*[A-Za-z0-9._]{1,50}$/, "must be a TikTok username")
-    .describe("TikTok username, with or without the @, e.g. 'mrbeast'.");
-  const cursor = () => z.string().optional()
-    .describe("data.cursor from the previous response (default '0').");
 
   server.tool(
     "get_tiktok_trending_searches",
@@ -297,62 +181,51 @@ export function registerTiktokTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_tiktok_search_suggestions",
-    `Get TikTok search autocomplete suggestions for a keyword (data.data[].word). Long-tail keywords can return none; that is still a billed answer. 1 credit.`,
+    "Get the related searches TikTok shows for a keyword. Long-tail keywords can return none. 1 credit.",
     {
-      keyword: z.string().min(1).max(500)
-        .describe("Seed keyword, e.g. 'cooking'."),
+      keyword: z.string().min(1).max(500).describe("Search words, e.g. 'cooking'."),
     },
-    depth("search/suggestions"),
+    v2("search/suggestions"),
   );
 
   server.tool(
     "get_tiktok_music",
-    `Get a TikTok sound by id (data.music_info): title, artist, album, duration, how many videos use it (user_count), original vs commercial, play URL, cover, and chart rank when charting. 1 credit.`,
+    "Get a TikTok sound by id: title, artist, album, duration, how many videos use it, original and commercial flags, play link and cover. 1 credit.",
     {
-      music_id: numericId()
-        .describe("The sound's numeric id (music id_str from a video, search_tiktok_music or get_tiktok_music_chart)."),
+      music_id: numericId().describe("The sound's numeric id: music_id from search_tiktok_music, get_tiktok_music_chart or a video."),
     },
-    depth("music"),
+    v2("music"),
   );
 
   server.tool(
     "get_tiktok_music_videos",
-    `List videos that use a TikTok sound (data.aweme_list). About 14 per page whatever count is set; paginate with data.cursor/has_more. 1 credit.`,
+    "List videos that use a TikTok sound, up to 20 per page. A short page is not the last one: has_more says when it is. 1 credit per page.",
     {
-      music_id: numericId()
-        .describe("The sound's numeric id."),
+      music_id: numericId().describe("The sound's numeric id."),
       cursor: cursor(),
-      count: z.number().min(1).max(30).optional()
-        .describe("Videos per page, 1-30 (default 10). Ignored by the source site; pages hold about 14."),
+      count: z.number().int().min(1).max(30).optional().describe("Max videos shown to you (default: the whole page). The next page starts after the whole page."),
     },
-    depth("music/videos", ["aweme_list"]),
+    v2("music/videos", TT_VIDEOS),
   );
 
   server.tool(
     "search_tiktok_music",
-    `Search TikTok sounds by keyword (data.music): id_str, title, artist, duration, usage count and play URL. Paginate with data.cursor/has_more. 1 credit.`,
+    "Search TikTok sounds by song, artist or sound name: title, artist, album, duration, usage count, release date and play link. 1 credit per page.",
     {
-      keyword: z.string().min(1).max(500)
-        .describe("Search query, e.g. 'espresso'."),
+      keyword: z.string().min(1).max(500).describe("Search words, e.g. 'taylor swift'."),
       cursor: cursor(),
-      count: z.number().min(1).max(20).optional()
-        .describe("Sounds per page, 1-20 (default 20)."),
+      count: z.number().int().min(1).max(30).optional().describe("Max sounds shown to you (default: the whole page). The next page starts after the whole page."),
     },
-    // music_info_list repeats every sound in data.music plus sample videos.
-    depth("search/music", ["music"], ["music_info_list"]),
+    v2("search/music", { listKeys: TT_LISTS }),
   );
 
   server.tool(
     "get_tiktok_music_chart",
-    `Get TikTok's Top 50 or Viral 50 sound chart (data.music_list) with each sound's details and trend. One global chart, no region filter. Paginate with data.cursor/has_more. 1 credit.`,
+    "Get the top 10 of TikTok's Top 50 or Viral 50 sound chart, with rank and sound details. One global chart, no further pages. 1 credit.",
     {
-      chart: z.enum(["top", "viral"]).optional()
-        .describe("'top' = Top 50 (default), 'viral' = Viral 50."),
-      cursor: cursor(),
-      count: z.number().min(1).max(50).optional()
-        .describe("Sounds per page, 1-50 (default 50)."),
+      chart: z.enum(["top", "viral"]).optional().describe("'top' = Top 50 (default), 'viral' = Viral 50."),
     },
-    depth("music/chart", ["music_list"]),
+    v2("music/chart"),
   );
 
   server.tool(
@@ -368,37 +241,33 @@ export function registerTiktokTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_tiktok_user_playlists",
-    `List a TikTok user's playlists (series) in data.playList: mixId, name, video count, cover. Accounts without playlists return an empty list. Paginate with data.cursor/hasMore. 1 credit.`,
+    "List a TikTok account's playlists, up to 30 per page: playlist_id, title, video count and cover. Accounts without playlists return an empty list. 1 credit per page.",
     {
-      sec_user_id: secUserId(),
+      username: username().optional(),
+      sec_user_id: secUserId().optional(),
       cursor: cursor(),
-      count: z.number().min(1).max(30).optional()
-        .describe("Playlists per page, 1-30 (default 30)."),
     },
-    depth("user/playlists", ["playList"]),
+    v2("user/playlists"),
   );
 
   server.tool(
     "get_tiktok_playlist_videos",
-    `List the videos in a TikTok playlist (data.itemList). Paginate with data.cursor/hasMore. 1 credit.`,
+    "List the videos in a TikTok playlist, in its order, up to 30 per page. Deleted or private videos are left out. 1 credit per page.",
     {
-      playlist_id: numericId()
-        .describe("The playlist's numeric id (mixId from get_tiktok_user_playlists)."),
+      playlist_id: numericId().describe("playlist_id from get_tiktok_user_playlists."),
       cursor: cursor(),
-      count: z.number().min(1).max(30).optional()
-        .describe("Videos per page, 1-30 (default 30)."),
+      count: z.number().int().min(1).max(30).optional().describe("Max videos shown to you (default: the whole page). The next page starts after the whole page."),
     },
-    depth("playlist/videos", ["itemList"]),
+    v2("playlist/videos", TT_VIDEOS),
   );
 
   server.tool(
     "get_tiktok_user_live",
-    `Check whether a TikTok user is live now: user, live room status (2 = live, 4 = not live), title, start time and current viewer counts. An unknown username is a billed 404. 1 credit.`,
+    "Check whether a TikTok account is live now (is_live). When it is: title, start time, current, peak and total viewers, likes and stream link. An account that has never gone live, or does not exist, is not found. 1 credit.",
     {
       username: username(),
     },
-    // hevcStreamData is the same stream ladder as streamData in another codec.
-    depth("user/live", [], ["hevcStreamData"]),
+    v2("user/live"),
   );
 
   server.tool(
@@ -460,42 +329,22 @@ export function registerTiktokTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_tiktok_top_ads",
-    "Get the top-performing ads on TikTok, optionally filtered by industry and country. Returns each ad's click-through rate, likes, a performance highlight and cover, with pagination. 1 credit.",
+    "Get the top ads on TikTok in one country over 7, 30 or 180 days, about 20 per page: title, brand, industry, objective, budget level, click-through rank, likes, cover and video link. There is no industry filter. 1 credit per page.",
     {
-      industry: z.string().min(1).max(100).optional()
-        .describe("Restrict results to a single industry."),
-      country: z.string().optional()
-        .describe("Two-letter country the ad ran in."),
-      page: z.number().int().min(1).max(100).optional()
-        .describe("Page number"),
-      limit: z.number().int().min(1).max(50).optional()
-        .describe("Results per page"),
+      country: z.enum(["AE", "AR", "AU", "BR", "CA", "CO", "DE", "ES", "FR", "GB", "ID", "IT", "JP", "KR", "MX", "MY", "NL", "PH", "PK", "RO", "SA", "SE", "SG", "TH", "TR", "US", "VN", "ZA"]).optional().describe("Two-letter country the ads ran in. Default US."),
+      period: z.union([z.literal(7), z.literal(30), z.literal(180)]).optional().describe("Days to rank over: 7, 30 (default) or 180."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        return trimResponse(await getClient().post("/api/v1/tiktok/ads/top", params));
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("ads/top", { dropKeys: ["video_urls"] }),
   );
 
   server.tool(
     "get_tiktok_video_transcript",
-    "Get the spoken-word transcript of a TikTok video as timestamped segments and full text. Returns available:false for videos with no spoken captions (music, dance, or muted clips). 1 credit.",
+    "Get the spoken words of a TikTok video as timed segments and full text, in the language it was spoken. has_transcript is false for videos without captions (music, dance or muted clips). 1 credit.",
     {
-      video_id: z.string().optional(),
-      url: z.string().max(2000).optional()
-        .describe("A TikTok video URL or share link (alternative to video_id)"),
-      language: z.string().optional()
-        .describe("Preferred transcript language (2-letter code); defaults to the original spoken language"),
+      video_id: z.string().min(1).optional().describe("TikTok video id. Either this or url."),
+      url: z.string().min(1).max(2000).optional().describe("A TikTok video link, instead of video_id."),
     },
-    async (params) => {
-      try {
-        return trimResponse(await getClient().post("/api/v1/tiktok/video/transcript", params));
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("video/transcript"),
   );
 }

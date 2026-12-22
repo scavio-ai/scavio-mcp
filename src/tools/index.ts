@@ -338,6 +338,40 @@ import { registerGoogleAdsTools } from "./googleads.js";
 import { registerMetaAdsTools } from "./metaads.js";
 import { registerSecTools } from "./sec.js";
 import { registerCompaniesHouseTools } from "./companieshouse.js";
+import { registerBlueskyTools } from "./bluesky.js";
+import { registerLobstersTools } from "./lobsters.js";
+import { registerLowendtalkTools } from "./lowendtalk.js";
+import { registerV2exTools } from "./v2ex.js";
+import { registerJuejinTools } from "./juejin.js";
+import { registerSspaiTools } from "./sspai.js";
+import { registerNodeseekTools } from "./nodeseek.js";
+import { registerPttTools } from "./ptt.js";
+import { registerLemmyTools } from "./lemmy.js";
+import { registerHackernewsTools } from "./hackernews.js";
+import { registerStackoverflowTools } from "./stackoverflow.js";
+import { registerDeviantartTools } from "./deviantart.js";
+import { registerBehanceTools } from "./behance.js";
+import { registerDribbbleTools } from "./dribbble.js";
+import { registerDiscourseTools } from "./discourse.js";
+import { registerTelegramTools } from "./telegram.js";
+import { registerZhihuTools } from "./zhihu.js";
+import { registerTruthsocialTools } from "./truthsocial.js";
+import { registerSnapchatTools } from "./snapchat.js";
+import { registerDiscordTools } from "./discord.js";
+import { registerSubstackTools } from "./substack.js";
+import { registerMediumTools } from "./medium.js";
+import { registerPatreonTools } from "./patreon.js";
+import { registerXiaohongshuTools } from "./xiaohongshu.js";
+import { registerWechatTools } from "./wechat.js";
+import { registerWechatChannelsTools } from "./wechat-channels.js";
+import { registerTumblrTools } from "./tumblr.js";
+import { registerGabTools } from "./gab.js";
+import { registerMastodonTools } from "./mastodon.js";
+import { registerNextdoorTools } from "./nextdoor.js";
+import { registerVkTools } from "./vk.js";
+import { registerProducthuntTools } from "./producthunt.js";
+import { registerToutiaoTools } from "./toutiao.js";
+import { registerDoubanTools } from "./douban.js";
 import { registerUsageTool } from "./usage.js";
 import { applyChatgptProfile, CHATGPT_ADDED, CHATGPT_ADDED_PLATFORMS, CHATGPT_BROAD_PLATFORMS, CHATGPT_PLATFORMS, type CoreTool } from "./chatgpt-app.js";
 import { applyClaudeProfile, CLAUDE_PLATFORMS, MINIMAL_TOOLS, SEARCH_PLATFORMS, SEARCH_TOOLS } from "./claude-directory.js";
@@ -711,6 +745,41 @@ const PLATFORMS: Record<string, RegisterFn> = {
   // Company and financial filings
   sec: registerSecTools,
   companieshouse: registerCompaniesHouseTools,
+  // Social networks, communities and publishing
+  bluesky: registerBlueskyTools,
+  lobsters: registerLobstersTools,
+  lowendtalk: registerLowendtalkTools,
+  v2ex: registerV2exTools,
+  juejin: registerJuejinTools,
+  sspai: registerSspaiTools,
+  nodeseek: registerNodeseekTools,
+  ptt: registerPttTools,
+  lemmy: registerLemmyTools,
+  hackernews: registerHackernewsTools,
+  stackoverflow: registerStackoverflowTools,
+  deviantart: registerDeviantartTools,
+  behance: registerBehanceTools,
+  dribbble: registerDribbbleTools,
+  discourse: registerDiscourseTools,
+  telegram: registerTelegramTools,
+  zhihu: registerZhihuTools,
+  truthsocial: registerTruthsocialTools,
+  snapchat: registerSnapchatTools,
+  discord: registerDiscordTools,
+  substack: registerSubstackTools,
+  medium: registerMediumTools,
+  patreon: registerPatreonTools,
+  xiaohongshu: registerXiaohongshuTools,
+  wechat: registerWechatTools,
+  wechatchannels: registerWechatChannelsTools,
+  tumblr: registerTumblrTools,
+  gab: registerGabTools,
+  mastodon: registerMastodonTools,
+  nextdoor: registerNextdoorTools,
+  vk: registerVkTools,
+  producthunt: registerProducthuntTools,
+  toutiao: registerToutiaoTools,
+  douban: registerDoubanTools,
 };
 
 export const PLATFORM_KEYS = Object.keys(PLATFORMS);
@@ -785,7 +854,7 @@ function warnOnce(message: string): void {
  * Turn a SCAVIO_PLATFORMS value into the canonical platform keys to register.
  *
  * Accepts a comma-separated list of platform keys, plus three keywords:
- *   all      — every platform (2425 tools)
+ *   all      — every platform (2612 tools)
  *   default  — expands to DEFAULT_PLATFORMS, so `default,sec,g2` is additive
  *   none     — no platform tools at all, leaving only get_usage
  *
@@ -1003,6 +1072,19 @@ export const TITLE_WORDS: Record<string, string> = {
   pinterest: "Pinterest",
   twitch: "Twitch",
   ads: "Ads",
+  lowendtalk: "LowEndTalk",
+  v2ex: "V2EX",
+  sspai: "SSPAI",
+  nodeseek: "NodeSeek",
+  ptt: "PTT",
+  hackernews: "Hacker News",
+  stackoverflow: "Stack Overflow",
+  deviantart: "DeviantArt",
+  truthsocial: "Truth Social",
+  wechat: "WeChat",
+  wechatchannels: "WeChat Channels",
+  vk: "VK",
+  producthunt: "Product Hunt",
 };
 
 /** `get_tiktok_user_posts` -> `Get TikTok User Posts`. */

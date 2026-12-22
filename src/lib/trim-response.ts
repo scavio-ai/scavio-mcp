@@ -45,6 +45,8 @@ export interface TrimOptions {
   platform?: Platform;
   /** Extra keys dropped wherever they appear, for one tool's known noise. */
   dropKeys?: string[];
+  /** Longest text kept per key, for lists whose rows carry whole articles. A cut row gets `<key>_clipped: true`. */
+  clip?: Record<string, number>;
 }
 
 /**
@@ -171,6 +173,18 @@ function applyLimit(root: JsonValue, keys: string[], limit: number): Record<stri
   return notes;
 }
 
+/** Cut the texts named in `clip`, anywhere in the tree, and mark the rows that were cut. */
+function applyClip(node: JsonValue, clip: Record<string, number>): void {
+  if (Array.isArray(node)) return node.forEach((v) => applyClip(v, clip));
+  if (!isPlainObject(node)) return;
+  for (const [k, v] of Object.entries(node)) {
+    if (typeof v === "string" && v.length > clip[k]) {
+      node[k] = v.slice(0, clip[k]);
+      node[`${k}_clipped`] = true;
+    } else applyClip(v, clip);
+  }
+}
+
 /** Shape a parsed API response for the model. Exported for scripts/trim-check.mjs. */
 export function shapeResponse(data: unknown, opts: TrimOptions = {}): JsonValue {
   // Work on a copy: limit and the platform prepare step mutate.
@@ -179,6 +193,8 @@ export function shapeResponse(data: unknown, opts: TrimOptions = {}): JsonValue 
   let notes: Record<string, string> = {};
   if (opts.platform) root = PLATFORM_PREPARE[opts.platform]?.(root) ?? root;
   if (opts.limit !== undefined && opts.listKeys?.length) notes = applyLimit(root, opts.listKeys, opts.limit);
+
+  if (opts.clip) applyClip(root, opts.clip);
 
   const drop = opts.dropKeys?.length ? new Set([...GLOBAL_DROP_KEYS, ...opts.dropKeys]) : GLOBAL_DROP_KEYS;
   const project = opts.platform ? PLATFORM_PROJECTORS[opts.platform] : undefined;

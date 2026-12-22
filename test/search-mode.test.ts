@@ -113,7 +113,7 @@ test("list_tools names every tool of a site, or all of them, and every name can 
   for (const n of names) assert.ok(byName.has(n), n);
   assert.ok(all.length < 70_000, `${all.length}`);
 
-  const unknown = await run("list_tools", { site: "hackernews" });
+  const unknown = await run("list_tools", { site: "craigslist" });
   assert.equal(unknown.isError, true);
   assert.match(text(unknown), /Sites: extract, /);
   assert.equal(text(await run("list_tools", {}, ctx(searchScope("costco")))).split("\n").length, 2);

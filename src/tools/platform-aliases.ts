@@ -5,6 +5,13 @@ import type { PlatformInfo } from "../lib/tool-search.js";
 const EXTRA: Record<string, readonly string[]> = {
   x: ["Twitter", "X.com"],
   weibo: ["Sina Weibo"],
+  xiaohongshu: ["RedNote", "Red Note", "XHS"],
+  wechat: ["Weixin", "WeChat Official Accounts"],
+  stackoverflow: ["Stack Exchange"],
+  hackernews: ["HN"],
+  vk: ["VKontakte"],
+  toutiao: ["Jinri Toutiao"],
+  wechatchannels: ["Weixin Channels"],
   tiktok: ["TikTok Ads", "TikTok Ad Library"],
   facebook: ["FB", "facebook.com"],
   github: ["github.com"],

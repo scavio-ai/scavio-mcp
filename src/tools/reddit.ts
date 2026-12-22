@@ -1,181 +1,100 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ScavioClient } from "../lib/client.js";
+import { cursor, postTo } from "../lib/endpoint.js";
 import { handleApiError } from "../lib/tool-error.js";
 import { trimResponse } from "../lib/trim-response.js";
 
 export function registerRedditTools(server: McpServer, getClient: () => ScavioClient) {
+  const v2 = postTo(getClient, "/api/v2/reddit/");
+
   server.tool(
     "search_reddit",
-    `Search Reddit posts. Relevance order only, no sort/filter. Paginate with next_cursor. Slow (5-15s). 1 credit.`,
+    "Search Reddit posts, with each post's text, by relevance: no sort or filter. 1 credit per page.",
     {
-      query: z.string().min(1).max(500)
-        .describe("Search query."),
-      cursor: z.string().optional()
-        .describe("Pagination cursor from data.next_cursor."),
+      query: z.string().min(1).max(500).describe("Search words."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/reddit/search", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("search"),
   );
 
   server.tool(
     "get_reddit_post",
-    `Get a Reddit post by URL or post id. Does NOT return comments (use get_reddit_post_comments). Slow (5-15s). 1 credit.`,
+    "Get one Reddit post by id, link or share link: title, text, score, comment count, author and date. Comments are in get_reddit_post_comments. 1 credit.",
     {
-      post_id: z.string().min(1).optional()
-        .describe("Post fullname (t3_...) or bare id. Either this or url required."),
-      url: z.string().url().optional()
-        .describe("Full Reddit post URL. Either this or post_id required."),
+      post_id: z.string().min(1).optional().describe("Post fullname (t3_...) or bare id. Either this or url."),
+      url: z.string().url().optional().describe("Post link or share link, instead of post_id."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/reddit/post", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("post"),
   );
 
   server.tool(
     "get_reddit_search_suggestions",
-    `Get Reddit search autocomplete suggestions. 1 credit.`,
+    "Get Reddit search autocomplete suggestions. 1 credit.",
     {
-      query: z.string().min(1).max(500)
-        .describe("Seed query to autocomplete."),
+      query: z.string().min(1).max(500).describe("Start of a search."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/reddit/search/suggestions", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("search/suggestions"),
   );
 
   server.tool(
     "get_reddit_post_comments",
-    `Get top-level comments for a Reddit post. Paginate with next_cursor. 1 credit.`,
+    "Get comments on a Reddit post, in Reddit's own order. Each carries a reply_cursor for get_reddit_comment_replies. 1 credit per page.",
     {
-      post_id: z.string().min(1)
-        .describe("Post fullname, e.g. 't3_1v6ngaf'."),
-      sort: z.enum(["HOT", "NEW", "TOP", "BEST", "CONTROVERSIAL"]).default("TOP")
-        .describe("Sort order."),
-      cursor: z.string().optional()
-        .describe("Cursor from data.next_cursor."),
+      post_id: z.string().min(1).describe("Post fullname, e.g. 't3_1v6ngaf', or the bare id."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/reddit/post/comments", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("post/comments"),
   );
 
   server.tool(
     "get_reddit_comment_replies",
-    `Get replies to a Reddit comment. Requires post_id and reply_cursor from get_reddit_post_comments. 1 credit.`,
+    "Get replies to a Reddit comment, including replies to replies, in one batch. 1 credit.",
     {
-      post_id: z.string().min(1)
-        .describe("Post fullname, e.g. 't3_1v6ngaf'."),
-      cursor: z.string().min(1)
-        .describe("reply_cursor from a comment in get_reddit_post_comments."),
-      sort: z.enum(["HOT", "NEW", "TOP", "BEST", "CONTROVERSIAL"]).default("TOP")
-        .describe("Sort order."),
+      post_id: z.string().min(1).describe("Post fullname, e.g. 't3_1v6ngaf', or the bare id."),
+      cursor: z.string().min(1).describe("reply_cursor of a comment from get_reddit_post_comments, sent with the same post_id within 24 hours."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/reddit/post/comments/replies", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("post/comments/replies"),
   );
 
   server.tool(
     "get_reddit_subreddit",
-    `Get subreddit metadata (description, subscribers, type, etc). 1 credit.`,
+    "Get a subreddit: members, weekly visitors, description, type and creation date. 1 credit.",
     {
-      subreddit: z.string().min(1).max(100)
-        .describe("Subreddit name without r/."),
+      subreddit: z.string().min(1).max(100).describe("Subreddit name without r/."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/reddit/subreddit", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("subreddit"),
   );
 
   server.tool(
     "get_reddit_subreddit_posts",
-    `List posts in a subreddit. Paginate with next_cursor. 1 credit.`,
+    "List posts in a subreddit. 1 credit per page.",
     {
-      subreddit: z.string().min(1).max(100)
-        .describe("Subreddit name without r/."),
-      sort: z.enum(["BEST", "HOT", "NEW", "TOP", "CONTROVERSIAL", "RISING"]).default("HOT")
-        .describe("Sort order."),
-      cursor: z.string().optional()
-        .describe("Cursor from data.next_cursor."),
+      subreddit: z.string().min(1).max(100).describe("Subreddit name without r/."),
+      sort: z.enum(["HOT", "NEW", "TOP", "BEST", "RISING"]).optional().describe("Order of the posts. Default HOT."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/reddit/subreddit/posts", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("subreddit/posts"),
   );
 
   server.tool(
     "get_reddit_user",
-    `Get a Reddit user's profile. 1 credit.`,
+    "Get a Reddit user's profile and karma. 1 credit.",
     {
-      username: z.string().min(1).max(100)
-        .describe("Username without u/."),
+      username: z.string().min(1).max(100).describe("Username without u/."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/reddit/user", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("user"),
   );
 
   server.tool(
     "get_reddit_user_posts",
-    `List a Reddit user's submitted posts. Paginate with next_cursor. 1 credit.`,
+    "List the posts a Reddit user submitted. 1 credit per page.",
     {
-      username: z.string().min(1).max(100)
-        .describe("Username without u/."),
-      sort: z.enum(["HOT", "NEW", "TOP", "BEST", "CONTROVERSIAL"]).default("NEW")
-        .describe("Sort order."),
-      cursor: z.string().optional()
-        .describe("Cursor from data.next_cursor."),
+      username: z.string().min(1).max(100).describe("Username without u/."),
+      sort: z.enum(["NEW", "HOT", "TOP", "BEST"]).optional().describe("Order of the posts. Default NEW."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/reddit/user/posts", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("user/posts"),
   );
 
   server.tool(
@@ -201,33 +120,18 @@ export function registerRedditTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_reddit_popular",
-    `Get Reddit's site-wide popular feed. Paginate with next_cursor. 1 credit.`,
+    "Get Reddit's site-wide popular feed. 1 credit per page.",
     {
-      cursor: z.string().optional()
-        .describe("Cursor from data.next_cursor."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/reddit/popular", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("popular"),
   );
 
   server.tool(
     "get_reddit_trending",
-    `Get Reddit's current trending search queries. 1 credit.`,
+    "Get Reddit's trending searches now. 1 credit.",
     {},
-    async () => {
-      try {
-        const data = await getClient().post("/api/v1/reddit/trending", {});
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("trending"),
   );
 
   // Shapes mirror backend/src/routes/reddit.ts. No zod `.default()`: the MCP

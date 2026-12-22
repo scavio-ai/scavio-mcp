@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2425 tools across 337 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2612 tools across 371 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**You do not load 2425 tools.** The remote server lists 5 tools, about 1,200 tokens, and the agent finds the rest when it needs them: see [How tools load](#how-tools-load). Registering all 2425 would put ~5396KB of tool definitions, over a million tokens, into every session. Running locally, the default is 146 tools on the most used platforms.
+**You do not load 2612 tools.** The remote server lists 5 tools, about 1,200 tokens, and the agent finds the rest when it needs them: see [How tools load](#how-tools-load). Registering all 2612 would put ~5544KB of tool definitions, over a million tokens, into every session. Running locally, the default is 162 tools on the most used platforms.
 
 ## Remote MCP Server
 
@@ -209,13 +209,13 @@ Add to settings (`Cmd+,`):
 
 ### Remote server: every platform through 5 tools
 
-`https://mcp.scavio.dev/mcp` lists 5 tools, about 5KB, and reaches all 2425 with
+`https://mcp.scavio.dev/mcp` lists 5 tools, about 5KB, and reaches all 2612 with
 them:
 
 | Tool | What it does |
 |------|--------------|
 | `search_tools` | Finds tools from a plain request, e.g. `walmart product reviews`. Free. |
-| `list_tools` | Names of every tool on one or more sites, e.g. `youtube`, or of all tools (about 50KB). Free. |
+| `list_tools` | Names of every tool on one or more sites, e.g. `youtube`, or of all tools (about 55KB). Free. |
 | `get_tool_details` | Full description and input schema of up to 5 tools. Free. |
 | `call_tool` | Runs a tool by name. Read-only tools only. Costs that tool's credits. |
 | `call_job_tool` | Starts or cancels a crawl or an API batch: `crawl_website`, `cancel_crawl`, `create_api_batch`, `cancel_api_batch`. |
@@ -226,8 +226,8 @@ listed. To limit what can be found and run, add `?mode=search&platforms=costco,k
 
 ### Choosing which tools load
 
-To list tools in full instead, name the platforms you need. Scavio exposes 2425
-tools, and loading all of them costs ~5396KB of `tools/list`: over a million tokens
+To list tools in full instead, name the platforms you need. Scavio exposes 2612
+tools, and loading all of them costs ~5544KB of `tools/list`: over a million tokens
 of context in every session, and more tools than some clients accept. The sizes
 below are measured, not estimated: `npm run toolslist` reproduces them.
 
@@ -235,11 +235,11 @@ below are measured, not estimated: `npm run toolslist` reproduces them.
 
 | Value | Registers |
 |-------|-----------|
-| `default`, or *(unset)* when running locally | Every platform 0.12.x had, plus `extract` and `company` — **146 tools, 119KB** |
-| `all` | every platform — **2425 tools, ~5396KB** |
-| `extract,sec,g2` | just those platforms — 18 tools, 21KB |
-| `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
-| `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
+| `default`, or *(unset)* when running locally | Every platform 0.12.x had, plus `extract` and `company` — **162 tools, 139KB** |
+| `all` | every platform — **2612 tools, ~5544KB** |
+| `extract,sec,g2` | just those platforms — 19 tools, 22KB |
+| `default,zillow,metaads` | the default set plus two more — 168 tools, 146KB |
+| `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 164 tools, 141KB |
 | `none` | no platform tools, only `get_usage` |
 
 Keys are matched case- and punctuation-insensitively, so `meta-ads`, `metaads`
@@ -251,7 +251,7 @@ is logged to stderr and skipped rather than failing the server.
 tells you to call to check the server works.
 
 **Platform keys:** `extract`, `company`, `google`, `chatgpt`, `gemini`, `youtube`, `tiktok`, `instagram`,
-`reddit`, `x`, `linkedin`, `threads`, `kuaishou`, `amazon`, `walmart`, `ebay`,
+`reddit`, `x`, `linkedin`, `threads`, `kuaishou`, `bluesky`, `lobsters`, `lowendtalk`, `v2ex`, `juejin`, `sspai`, `nodeseek`, `ptt`, `lemmy`, `hackernews`, `stackoverflow`, `deviantart`, `behance`, `dribbble`, `discourse`, `telegram`, `zhihu`, `truthsocial`, `snapchat`, `discord`, `substack`, `medium`, `patreon`, `xiaohongshu`, `wechat`, `wechatchannels`, `tumblr`, `gab`, `mastodon`, `nextdoor`, `vk`, `producthunt`, `toutiao`, `douban`, `amazon`, `walmart`, `ebay`,
 `target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `pacsun`, `rackroomshoes`, `scheels`, `farmandfleet`, `tackledirect`, `adidas`, `coach`, `crocs`, `onrunning`, `underarmour`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`, `harleydavidson`, `yeti`, `sharkninja`, `titleist`, `taylormade`, `stoneisland`, `louisvuitton`, `supreme`, `hersheys`, `asics`, `pokemoncenter`, `subito`, `wallapop`, `victoriassecret`, `microsoftstore`, `playstationdirect`, `bhphoto`, `adorama`, `dyson`, `lenovo`, `msi`, `overclockers`, `michaelkors`, `jellycat`, `americaneagle`, `scan`, `lg`, `lululemon`, `woot`, `ugg`, `revolve`, `asus`, `dell`, `corsair`, `canadacomputers`, `ubiquiti`, `sparkfun`, `pishop`, `hpstore`, `verizon`, `canon`, `brother`, `antonline`, `canakit`, `samsung`, `razer`, `onbuy`, `waterstones`, `theworks`, `vidaxl`, `hmv`, `costway`, `overstock`, `kleinanzeigen`, `tradera`, `dhgate`, `londondrugs`, `trademe`, `shoppersdrugmart`, `similarweb`, `shopee`,
 `tripadvisor`, `yelp`, `zillow`, `redfin`, `realtor`, `rightmove`, `rentcom`, `trulia`, `streeteasy`, `rentcafe`, `movoto`, `hotpads`, `apartmentlist`, `compass`, `affordablehousing`, `lennar`, `extraspace`, `publicstorage`, `uhaul`, `indeed`, `glassdoor`,
 `appstore`, `googleplay`, `g2`, `capterra`, `trustpilot`, `goodreads`, `googleads`, `metaads`, `sec`, `companieshouse`
@@ -303,6 +303,14 @@ example because your code picks tools by name from `tools/list`, connect to:
 ```
 https://mcp.scavio.dev/mcp?platforms=default
 ```
+
+### Social tools now use API v2
+
+From 0.144.0 the YouTube, TikTok, TikTok Shop, Instagram, Reddit, X, Threads, Kuaishou and
+Douyin tools call `/api/v2/`. Tool names are the same; some inputs and response fields
+changed, and cursors from older versions do not work. Tools whose endpoint has no v2 stay on
+v1. Older versions of this package call v1, which works until SUNSET_DATE. Field by field:
+[v1 to v2 migration](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
 
 ### Upgrading from 0.12.x
 
@@ -456,10 +464,10 @@ Docs: [ChatGPT](https://scavio.dev/docs/chatgpt-api?utm_source=npm-mcp&utm_mediu
 
 | Tool | Description |
 |------|-------------|
-| `search_youtube` | Search videos, channels, and playlists |
+| `search_youtube` | Search videos, or channels with `type: "channel"` |
 | `search_youtube_shorts` | Search short-form videos |
 | `youtube_search_suggestions` | Get search autocomplete suggestions |
-| `get_youtube_video` | Get full video details, chapters, and captions |
+| `get_youtube_video` | Get video details: title, channel, date, description, length, views |
 | `get_youtube_metadata` | Deprecated alias of `get_youtube_video` |
 | `get_youtube_comments` | Get comments on a video with pagination |
 | `get_youtube_comment_replies` | Get replies to a specific comment |
@@ -467,8 +475,8 @@ Docs: [ChatGPT](https://scavio.dev/docs/chatgpt-api?utm_source=npm-mcp&utm_mediu
 | `get_youtube_related` | Get videos related to a video |
 | `search_youtube_channels` | Search channels by keyword |
 | `get_youtube_channel` | Get channel profile by ID, handle, or URL |
-| `get_youtube_channel_videos` | List a channel's videos |
-| `get_youtube_channel_shorts` | List a channel's Shorts |
+| `get_youtube_channel_videos` | List a channel's uploaded videos, 100 per page |
+| `get_youtube_channel_shorts` | List a channel's newest Shorts (up to 40 by handle) |
 | `get_youtube_channel_community` | List a channel's community posts |
 | `resolve_youtube_channel` | Resolve a handle or URL to a channel ID |
 | `get_youtube_streams` | Get direct media stream URLs for a video |
@@ -477,8 +485,8 @@ Docs: [ChatGPT](https://scavio.dev/docs/chatgpt-api?utm_source=npm-mcp&utm_mediu
 
 Credit cost varies: `get_youtube_transcript` costs 5, `get_youtube_streams` 3,
 `search_youtube` and `search_youtube_shorts` 2, and every other YouTube tool 1.
-`get_youtube_related` accepts a cursor but never returns one, so treat it as a
-single page.
+`get_youtube_related` and `get_youtube_channel_shorts` are a single page. `sort_by`
+cannot be combined with `upload_date` or `type: "channel"`.
 
 ### [Amazon Product API](https://scavio.dev/docs/amazon-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -534,36 +542,34 @@ seller tools need the NUMERIC
 | Tool | Description |
 |------|-------------|
 | `get_tiktok_profile` | Get user profile (bio, follower/following counts, likes) |
-| `get_tiktok_user_posts` | List a user's videos with stats |
+| `get_tiktok_user_posts` | List a user's videos by `username`, about 30 per page |
 | `get_tiktok_video` | Get detailed info for a single video |
 | `get_tiktok_video_comments` | Get comments on a video |
 | `get_tiktok_comment_replies` | Get replies to a specific comment |
 | `search_tiktok_videos` | Search videos by keyword |
 | `search_tiktok_users` | Search users by keyword |
 | `get_tiktok_hashtag` | Get hashtag details and stats |
-| `get_tiktok_hashtag_videos` | List videos for a hashtag |
+| `get_tiktok_hashtag_videos` | About 10 videos for a hashtag, by name or id (one page) |
 | `get_tiktok_user_followers` | Get a user's follower list |
 | `get_tiktok_user_followings` | Get a user's following list |
 | `get_tiktok_trending_searches` | Search terms trending now (about 90, no region filter) |
 | `get_tiktok_trending_videos` | A sample of trending videos (about 6 per call) |
-| `get_tiktok_search_suggestions` | Search autocomplete suggestions for a keyword |
-| `get_tiktok_music` | Get a sound: artist, album, duration, videos using it, chart rank |
-| `get_tiktok_music_videos` | List videos that use a sound (about 14 per page) |
+| `get_tiktok_search_suggestions` | Related searches TikTok shows for a keyword |
+| `get_tiktok_music` | Get a sound: artist, album, duration, videos using it |
+| `get_tiktok_music_videos` | List videos that use a sound (up to 20 per page) |
 | `search_tiktok_music` | Search sounds by keyword |
-| `get_tiktok_music_chart` | Top 50 or Viral 50 sound chart (global) |
+| `get_tiktok_music_chart` | Top 10 of the Top 50 or Viral 50 sound chart (global) |
 | `get_tiktok_user_similar` | Creators similar to a user (about 30 per page) |
 | `get_tiktok_user_playlists` | List a user's playlists (series) |
 | `get_tiktok_playlist_videos` | List the videos in a playlist |
-| `get_tiktok_user_live` | Is a user live now: room status, title, viewers |
+| `get_tiktok_user_live` | Is a user live now: title, start time, viewers |
 | `get_tiktok_user_region` | The region an account is registered in, plus sec_user_id |
 
-Every TikTok tool costs 1 credit. The trending, sound, playlist, similar-creator, live
-and region tools return TikTok's own payload shape, trimmed for context: large numeric
-ids can lose precision as JSON numbers, so use the string forms (`id_str`, `sec_uid`,
-`sec_user_id`). `get_tiktok_trending_videos` returns about 6 videos per call whatever
-`count` says, and `get_tiktok_music_videos` ignores `count` (about 14 per page). Search
-suggestions can be empty for long-tail keywords and still bill. An unknown username is
-a billed 404 on `get_tiktok_user_live` and an unbilled 404 on `get_tiktok_user_region`.
+Every TikTok tool costs 1 credit. Address accounts by `username`; `get_tiktok_user_followers`
+and `get_tiktok_user_similar` need a `sec_user_id`, which `search_tiktok_users` returns.
+Page with `next_cursor`, sent back as `cursor` with the same inputs within 24 hours. `count`
+only caps how many rows the agent sees. The followers, similar, region, trending and ad search
+tools return TikTok's own payload shape: use the string forms of large ids (`id_str`, `sec_uid`).
 
 ### [Instagram API](https://scavio.dev/docs/instagram-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -578,24 +584,23 @@ a billed 404 on `get_tiktok_user_live` and an unbilled 404 on `get_tiktok_user_r
 | `get_instagram_post_comments` | Get comments on a post |
 | `get_instagram_comment_replies` | Get replies to a specific comment |
 | `search_instagram_users` | Search users by keyword |
-| `search_instagram_hashtags` | Search hashtags by keyword |
+| `search_instagram_hashtags` | Hashtags suggested for a keyword, up to about 15 |
 | `get_instagram_user_followers` | Get a user's follower list |
 | `get_instagram_user_followings` | Get a user's following list |
-| `get_instagram_user_highlights` | List a user's story highlights (id, title, cover, item count) |
+| `get_instagram_user_highlights` | List a user's story highlights (id, title, cover) |
 | `get_instagram_highlight_stories` | Get every story in one highlight, with media URLs |
 | `search_instagram_reels` | Search Reels by keyword with pagination |
 | `search_instagram_music` | Search audio tracks by song or artist |
 | `get_instagram_music_posts` | List the Reels that use an audio track, plus its total reel count |
 | `search_instagram_locations` | Search places by name (id, address, coordinates) |
 | `get_instagram_user_similar` | Get accounts similar to a creator |
-| `get_instagram_post_likers` | Get accounts that liked a post, plus its total like count |
+| `get_instagram_post_likers` | Get accounts that liked a post (about 100), plus its total like count |
 
 Instagram is priced per endpoint: `get_instagram_profile`, `get_instagram_user_reels`,
-`get_instagram_user_tagged` and `get_instagram_music_posts` cost 1 credit (reels and
-tagged cost 2 the first time a username is looked up), and the other tools cost 2.
-`search_instagram_users` and `search_instagram_hashtags` cost 8 when you pass a
-`cursor` for the next page. Any request can cost up to 10 when it needs extra work;
-`credits_used` in the response is always the exact charge.
+`get_instagram_user_tagged` and `get_instagram_music_posts` cost 1 credit (tagged costs 2 the
+first time a username is looked up), and the other tools cost 2. `search_instagram_users`
+costs 8 when you pass a `cursor` for the next page. `credits_used` in the response is always
+the exact charge.
 
 ### [Reddit API](https://scavio.dev/docs/reddit-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -604,7 +609,7 @@ tagged cost 2 the first time a username is looked up), and the other tools cost 
 | `search_reddit` | Search Reddit posts by query, relevance order, cursor pagination |
 | `get_reddit_post` | Get a single post by URL or id (no comments; see below) |
 | `get_reddit_search_suggestions` | Get search autocomplete suggestions |
-| `get_reddit_post_comments` | Get a post's top-level comments with pagination |
+| `get_reddit_post_comments` | Get a post's comments in Reddit's own order, with pagination |
 | `get_reddit_comment_replies` | Get replies to a specific comment |
 | `get_reddit_subreddit` | Get subreddit metadata and subscriber count |
 | `get_reddit_subreddit_posts` | List a subreddit's post feed |
@@ -628,18 +633,18 @@ platform here, typically 5-15 seconds per call.
 |------|-------------|
 | `search_x` | Search tweets and people by keyword |
 | `get_tweet` | Get full details for a single tweet |
-| `get_tweet_comments` | Get replies to a tweet (ranked or chronological) |
+| `get_tweet_comments` | Get replies to a tweet in X's own order |
 | `get_tweet_retweeters` | List users who retweeted a tweet |
 | `get_x_user` | Get a user's profile by handle |
 | `get_x_user_tweets` | List a user's tweets |
-| `get_x_user_replies` | List a user's tweets and replies |
+| `get_x_user_replies` | List a user's replies |
 | `get_x_user_media` | List a user's media tweets |
 | `get_x_user_followers` | List a user's followers |
 | `get_x_user_followings` | List accounts a user follows |
 | `get_x_trending` | Get trending topics for a country |
 | `search_x_communities` | Find X Communities by keyword, with member counts |
 | `get_x_community` | Get a Community's description, member count, topic and rules |
-| `get_x_community_tweets` | List a Community's posts by relevance or recency |
+| `get_x_community_tweets` | List a Community's posts, newest first |
 
 `get_x_user_tweets`, `get_x_user_replies` and `get_x_user_media` return a
 `next_cursor` but no `has_more`, so page until the cursor is absent or the timeline
@@ -675,13 +680,13 @@ name substitutes for per-company listings.
 
 | Tool | Description |
 |------|-------------|
-| `search_tiktok_shop` | Search TikTok Shop products by keyword (US catalog, exact prices) |
+| `search_tiktok_shop` | Search TikTok Shop products by keyword (US catalog, with prices) |
 | `get_tiktok_shop_search_suggestions` | Keyword autocomplete for a partial query, 8 regions |
 | `get_tiktok_shop_product` | Full product detail (no price; ~44% of search IDs resolve) |
-| `get_tiktok_shop_product_reviews` | Paginated product reviews, up to 200 per call |
+| `get_tiktok_shop_product_reviews` | Product reviews, 20 per page, the first 100 |
 | `get_tiktok_shop_categories` | The global category tree (28 top-level, 240 nodes) |
 | `get_tiktok_shop_category_products` | List products under a category ID, with exact prices |
-| `get_tiktok_shop_shop_products` | List a seller's catalog, 30 per page, with exact prices |
+| `get_tiktok_shop_shop_products` | List a seller's catalog, 30 per page, up to 90 products |
 | `resolve_tiktok_shop_url` | Resolve a TikTok Shop URL or share link to a product/shop ID |
 
 Two things to know: `get_tiktok_shop_product` does not return a price (TikTok masks it on the
@@ -699,35 +704,460 @@ at least one review.
 
 | Tool | Description |
 |------|-------------|
-| `get_threads_profile` | Profile details for a Threads user, by `user_id` or `username` |
+| `get_threads_profile` | Profile details for a Threads user, by `username` |
 | `get_threads_user_posts` | A user's Threads posts, cursor-paginated |
 | `get_threads_user_replies` | A user's replies, cursor-paginated |
 | `get_threads_post` | A single post by id or threads.net URL |
 | `get_threads_post_comments` | Replies to a post, cursor-paginated |
 | `search_threads_users` | Profiles matching a name or handle - the only search Threads exposes |
 
-Threads is priced by how you address a user, not per endpoint: 2 credits when you pass `user_id`, 4 credits when you pass `username`. Only `get_threads_profile`, `get_threads_user_posts` and `get_threads_user_replies` accept a username; the other three are always 2. Prefer `user_id` - a handle costs a second lookup.
+`get_threads_profile`, `get_threads_user_posts` and `get_threads_user_replies` take a `username` and cost 4 credits per call; the other three cost 2. Lists hold 10 rows per page.
 
 ### [Kuaishou (China)](https://scavio.dev/docs/kuaishou-profile?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
 | Tool | Description |
 |------|-------------|
 | `get_kuaishou_profile` | Profile details for a Kuaishou user (10 credits) |
-| `get_kuaishou_user_posts` | A user's top posts, cursor-paginated |
+| `get_kuaishou_user_posts` | A user's videos, newest first, up to 90 |
 | `get_kuaishou_user_live` | A user's current live-stream status |
 | `resolve_kuaishou_user` | Turn a Kuaishou share link into a user id |
 | `get_kuaishou_video` | A single video by photo id or URL (2 credits) |
 | `get_kuaishou_video_comments` | Comments on a video, cursor-paginated |
 | `get_kuaishou_comment_replies` | Replies under a root comment |
 | `get_kuaishou_videos_batch` | Up to 20 videos in one call (40 credits) |
-| `search_kuaishou` | Mixed-result search across Kuaishou (10 credits) |
+| `search_kuaishou` | Video search across Kuaishou (10 credits) |
 | `search_kuaishou_videos` | Video search results (10 credits) |
 | `search_kuaishou_users` | User search results (10 credits) |
 | `search_kuaishou_live` | Live-stream search results (10 credits) |
 | `get_kuaishou_tag_feed` | Posts under a hashtag, cursor-paginated |
-| `get_kuaishou_trending` | Hot, live, shopping, brand and music leaderboards |
+| `get_kuaishou_trending` | Hot, live, shopping and brand leaderboards |
 
 Kuaishou is priced per endpoint, not at a flat rate: `get_kuaishou_profile` and all four search tools cost 10, `get_kuaishou_video` 2, `get_kuaishou_videos_batch` 40, and every other tool 1.
+
+### [Bluesky](https://scavio.dev/bluesky-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_bluesky_profile` | A Bluesky account: name, bio, avatar, banner, follower, following and post counts, and when it joined |
+| `get_bluesky_user_posts` | An account's posts and reposts, newest first, 20 a page, with like, repost, reply, quote and bookmark counts |
+| `get_bluesky_user_followers` | Accounts that follow an account, 30 a page |
+| `get_bluesky_user_following` | Accounts an account follows, 30 a page |
+| `search_bluesky_users` | Accounts that match a keyword, 20 a page |
+| `get_bluesky_post_thread` | A post and its replies |
+
+Platform key `bluesky`. Every tool costs 1 credit per call.
+
+### [Lobsters](https://scavio.dev/lobsters-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_lobsters_trending` | The hottest stories on Lobsters in the site's order, 25 a page, with the submitted link, tags, score and comment count |
+| `get_lobsters_latest` | The newest stories on Lobsters, 25 a page, with the submitted link, tags, score and comment count |
+| `get_lobsters_tag_posts` | Stories under one Lobsters tag, 25 a page |
+| `get_lobsters_tags` | Every tag on Lobsters in one answer: name, description, category, and whether it is active, for media, or limited to privileged users |
+| `get_lobsters_post` | One Lobsters story: title, text, submitted link, tags, score (upvotes minus downvotes), comment count, author and date |
+| `get_lobsters_post_comments` | Every comment on a Lobsters story in one answer, in page order |
+| `get_lobsters_profile` | A Lobsters user: name, avatar and profile link |
+
+Platform key `lobsters`. Credits per call: `get_lobsters_tags` 2; every other tool 1.
+
+### [LowEndTalk](https://scavio.dev/lowendtalk-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_lowendtalk_latest` | Recent discussions across LowEndTalk in the site's order, 20 a page and up to 100 in total, with title, category, author, date and the first 300 or so characters of the opening post |
+| `get_lowendtalk_category_posts` | Recent discussions in one LowEndTalk category, 20 a page and up to 100 in total, with the first 300 or so characters of the opening post |
+| `get_lowendtalk_post_comments` | Replies in a LowEndTalk discussion, oldest first, up to 30 a page, with the full text |
+
+Platform key `lowendtalk`. Every tool costs 1 credit per call.
+
+### [V2EX](https://scavio.dev/v2ex-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_v2ex_trending` | Today's hot topics on V2EX, about 10 in one answer, with the full text, node, author and reply count |
+| `get_v2ex_node_posts` | The newest topics in one V2EX node (its name for a board), about 10 in one answer, with the full text, author and reply count |
+| `get_v2ex_post` | One V2EX topic: title, full text, node, author, reply count, and when it was posted and last edited |
+| `get_v2ex_profile` | A V2EX member: member number, avatar and join date |
+
+Platform key `v2ex`. Credits per call: `get_v2ex_post` 1; `get_v2ex_profile` 4; `get_v2ex_node_posts` 6; every other tool 5.
+
+### [Juejin](https://scavio.dev/juejin-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_juejin_recommended` | Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 a page: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts |
+
+Platform key `juejin`. Every tool costs 10 credits per call.
+
+### [SSPAI](https://scavio.dev/sspai-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_sspai_recommended` | Articles recommended on the front page of SSPAI, a Chinese site about apps, devices and productivity, about 10 a page: title, excerpt, author, cover, like and comment counts, and whether the article is free to read |
+
+Platform key `sspai`. Every tool costs 6 credits per call.
+
+### [NodeSeek](https://scavio.dev/nodeseek-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_nodeseek_latest` | The newest posts across NodeSeek, a Chinese forum about servers and hosting, 20 a page and up to 100 in total, with title, excerpt, category, author and date |
+| `get_nodeseek_category_posts` | Posts in one NodeSeek category in the site's order, about 100 a page, pinned posts first |
+| `get_nodeseek_post` | One NodeSeek post: title, full text, category, author, date, and view and like counts |
+| `get_nodeseek_post_comments` | Replies to a NodeSeek post in floor order, up to 10 a page, with the text, like count and author |
+| `get_nodeseek_profile` | A NodeSeek user by number: name, bio, level, coin and stardust balances, post, comment, follower and following counts, roles and join date |
+
+Platform key `nodeseek`. Credits per call: `get_nodeseek_profile` 4; every other tool 1.
+
+### [PTT](https://scavio.dev/ptt-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_ptt_board_posts` | Posts on one board of PTT, Taiwan's largest bulletin board, newest first, about 20 a page |
+| `search_ptt` | Posts on one PTT board whose title matches a keyword, newest first, 20 a page |
+| `get_ptt_post` | One PTT post with its full text, links, images and every comment in one answer, plus its push, boo and neutral (arrow) counts |
+| `get_ptt_post_comments` | Comments on a PTT post in floor order, 50 a page, optionally only pushes, boos or arrows, or only one user's |
+| `get_ptt_trending_boards` | PTT's busiest boards right now, up to 128 in one answer, by the number of people online |
+| `get_ptt_board_directory` | One level of PTT's board directory |
+
+Platform key `ptt`. Credits per call: `get_ptt_post`, `get_ptt_post_comments` 1; `get_ptt_trending_boards`, `get_ptt_board_directory` 2; every other tool 9.
+
+### [Lemmy](https://scavio.dev/lemmy-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `search_lemmy` | Posts that match a keyword, as seen from one Lemmy server, 20 a page, with score, votes and comment count |
+| `get_lemmy_feed` | Posts from all communities a Lemmy server knows, 20 a page |
+| `get_lemmy_community_posts` | Posts of one community, 20 a page, with score, votes and comment count |
+| `get_lemmy_community_comments` | Comments on the posts of one community, 10 a page |
+
+Platform key `lemmy`. Every tool costs 1 credit per call.
+
+### [Hacker News](https://scavio.dev/hackernews-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `search_hackernews` | Stories that match a keyword, 20 a page, by relevance or newest first, with points and comment count |
+| `get_hackernews_front_page` | The stories on the Hacker News front page now, up to 30, in the order of the page |
+| `get_hackernews_ask_hn` | Ask HN posts, newest first, 20 a page, with the text of the question |
+| `get_hackernews_show_hn` | Show HN posts, newest first, 20 a page, with the link that was submitted |
+| `get_hackernews_post_comments` | The comments of a story in thread order, 100 a page |
+| `get_hackernews_profile` | A Hacker News user: karma and the text of the profile |
+
+Platform key `hackernews`. Credits per call: `get_hackernews_profile` 1; `get_hackernews_front_page` 4; `get_hackernews_post_comments` 10; every other tool 3.
+
+### [Stack Overflow](https://scavio.dev/stackoverflow-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `search_stackoverflow` | Questions that match a keyword, 20 a page, with score, answer count, views and tags |
+| `get_stackoverflow_trending` | Questions that are hot now, or the top voted, newest, recently active, or hot this week or month, 20 a page |
+| `get_stackoverflow_post` | One question with its full text, score, views, tags and the id of the accepted answer |
+| `get_stackoverflow_post_answers` | The answers to a question with their full text, 20 a page, highest score first unless sort says otherwise |
+| `get_stackoverflow_profile` | A user: reputation, gold, silver and bronze badges, location, website and when the account was created |
+
+Platform key `stackoverflow`. Credits per call: `get_stackoverflow_post` 1; `get_stackoverflow_profile` 4; `get_stackoverflow_post_answers` 9; every other tool 3.
+
+### [DeviantArt](https://scavio.dev/deviantart-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `search_deviantart` | Works that match a keyword, 30 a page, with title, description, image links and the artist |
+| `get_deviantart_popular` | Popular works on DeviantArt, up to 30 a page |
+| `get_deviantart_user_posts` | The works in an artist's gallery, 30 a page |
+| `get_deviantart_post` | One work: image links, size, tags, content rating, and view, favorite, comment and download counts |
+| `get_deviantart_profile` | An artist or group: tagline, avatar, watcher, watching and work counts, page views, favorites and when the account was created |
+
+Platform key `deviantart`. Credits per call: `get_deviantart_post`, `get_deviantart_profile` 2; every other tool 1.
+
+### [Behance](https://scavio.dev/behance-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `search_behance_users` | Designers, studios and other creatives that match a keyword (a name or a field of work), 20 a page, with location, company, social links, and follower, appreciation and view counts |
+
+Platform key `behance`. Every tool costs 1 credit per call.
+
+### [Dribbble](https://scavio.dev/dribbble-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `search_dribbble` | Shots (design works) that match a keyword, 24 a page, with image, tags, views, likes and the designer |
+| `search_dribbble_designers` | Designers and studios for hire, up to 30 a page, by specialty, location, rating and budget, with rating, review count, starting price and response time |
+| `get_dribbble_profile` | A designer or studio: name, bio, avatar, location, follower count and rating, where the profile shows them |
+
+Platform key `dribbble`. Credits per call: `get_dribbble_profile` 3; every other tool 1.
+
+### [Discourse](https://scavio.dev/discourse-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_discourse_latest` | The topics with the latest activity on the Hugging Face, PyTorch, OpenAI or Cursor forum, 30 a page, with view, reply and like counts |
+| `search_discourse` | Posts and replies that match a keyword on one of the four forums, 50 a page, with the matching excerpt and the topic each belongs to |
+| `get_discourse_topic` | A topic with its view, reply and like counts and its first posts in full text, up to 20 |
+
+Platform key `discourse`. Credits per call: `get_discourse_topic` 3; `search_discourse` 6; every other tool 7.
+
+### [Telegram](https://scavio.dev/telegram-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_telegram_channel` | A public Telegram channel: name, description, avatar, subscriber count, how many photos, videos and links it has posted, and whether it is verified |
+| `get_telegram_channel_posts` | The 20 newest posts of a public Telegram channel, newest first, with text, view count, media and link preview |
+| `search_telegram_channel` | Posts of one public Telegram channel that contain a keyword, across its whole history, newest first, 20 a page |
+| `search_telegram` | Posts of public Telegram channels that match a keyword, 20 a page, with view count and reactions |
+| `get_telegram_post` | One post of a public Telegram channel: text, view count, date, media, link preview, reactions, author signature and where it was forwarded from |
+| `get_telegram_post_comments` | Comments under a post of a public Telegram channel, newest first, up to 50 a page, with reactions, and the total number of comments |
+| `get_telegram_group` | A public Telegram group or channel: numeric id, type, title, description, member count, members online, creation date, and the verified, scam and fake marks |
+| `get_telegram_user` | The public profile of a Telegram bot or account: name, bio, avatar, links in the bio, and the verified, scam and fake marks |
+
+Platform key `telegram`. Every tool costs 1 credit per call.
+
+### [Zhihu](https://scavio.dev/zhihu-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `search_zhihu` | Zhihu answers and articles that match a keyword, up to 20 a page, with like, comment and collect counts and the author |
+| `search_zhihu_users` | Zhihu accounts that match a name or keyword, 20 a page, with bio, follower, answer and article counts and likes received |
+| `search_zhihu_columns` | Zhihu columns (blogs run by one author) that match a keyword, 20 a page, with follower, like and article counts |
+| `search_zhihu_topics` | Up to 20 Zhihu topics that match a keyword, with follower, question and visit counts |
+| `search_zhihu_papers` | Chinese journal papers listed on Zhihu that match a keyword, with abstract, authors, keywords, journal, year, volume and issue |
+| `search_zhihu_ebooks` | Ebooks on Zhihu, and chapters inside them, that match a keyword, about 20 a page, with an extract |
+| `search_zhihu_premium` | Zhihu's paid stories and columns that match a keyword, 20 a page: title, opening lines, the series it belongs to, likes and comments |
+| `get_zhihu_search_suggestions` | Up to 10 searches Zhihu suggests while a keyword is typed, in Zhihu's order |
+| `get_zhihu_trending_searches` | About 30 searches Zhihu rotates in its search box now, in Zhihu's order, with its hot or new label |
+| `get_zhihu_discover_searches` | About 12 searches from the discover box of Zhihu's search page, in Zhihu's order, with its hot or new label |
+| `get_zhihu_trending` | The 30 questions on Zhihu's hot list now, in rank order, with the heat score Zhihu shows and answer and follower counts |
+| `get_zhihu_profile` | A Zhihu account: name, bio, avatar, follower, answer and article counts and likes received |
+| `get_zhihu_user_answers` | Answers a Zhihu account has written, newest first, 20 a page, with the question title, full text and like and comment counts |
+| `get_zhihu_user_articles` | Up to 20 articles a Zhihu account has published, with text and like and comment counts |
+| `get_zhihu_user_pins` | Ideas (pins, Zhihu's short posts) of an account, newest first, 20 a page, with images and like, comment, repost and collect counts |
+| `get_zhihu_post` | One Zhihu answer or article with its full text, date, like, comment and collect counts and author |
+| `get_zhihu_post_comments` | The first 20 comments on a Zhihu answer or article, in Zhihu's order, with like and reply counts |
+| `get_zhihu_comment_replies` | Replies to one comment on a Zhihu answer or article, 20 a page, with likes and who is answered |
+| `get_zhihu_question` | A Zhihu question: title, description, topics, answer, follower, visit, comment and like counts, dates and who asked it |
+| `get_zhihu_question_answers` | Top answers to a Zhihu question with full text, likes, comments, collects and thanks |
+| `get_zhihu_question_comments` | Comments on a Zhihu question itself, not on its answers, 10 a page, in Zhihu's order |
+| `get_zhihu_question_related` | Up to 5 questions Zhihu shows beside a question, with answer, follower and comment counts |
+| `get_zhihu_column_posts` | The 10 newest articles, answers and ideas of a Zhihu column |
+| `get_zhihu_article_related` | Articles Zhihu recommends under an article, up to 12 a page, with text and like counts |
+| `get_zhihu_article_endorsement` | The line Zhihu shows under an article about who endorsed it, such as how many people liked it, and what kind of line it is |
+| `get_zhihu_pin` | One Zhihu idea (pin, a short post): text, images, dates, like, comment, repost and collect counts and author |
+| `get_zhihu_pin_comments` | The first 20 comments on a Zhihu idea, in Zhihu's order, with like and reply counts |
+
+Platform key `zhihu`. Every tool costs 1 credit per call.
+
+### [Truth Social](https://scavio.dev/truthsocial-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_truthsocial_profile` | A Truth Social account: name, bio, website, location, verification, follower, following and post counts, and when it joined |
+| `get_truthsocial_user_posts` | An account's posts, newest first, 20 a page, with like, repost and reply counts, hashtags and media links |
+| `get_truthsocial_user_replies` | Replies an account wrote, up to 20 a page, each with the id of the post it answers |
+| `get_truthsocial_post` | One post by link: text, author, like, repost and reply counts, hashtags and media links |
+| `get_truthsocial_trending` | Posts trending on Truth Social now, 20 a page, with their authors and like, repost and reply counts |
+
+Platform key `truthsocial`. Every tool costs 1 credit per call.
+
+### [Snapchat](https://scavio.dev/snapchat-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_snapchat_profile` | A public Snapchat profile: name, bio, subscriber count, verification, category, website, images, related accounts, and how many lenses, highlights and Spotlight videos it shows |
+| `get_snapchat_user_stories` | The snaps in a profile's current public story, with media and thumbnail links |
+| `get_snapchat_user_posts` | The latest Spotlight videos on a profile in one answer, newest first, with description, date, media links and view counts where Snapchat shows them |
+| `get_snapchat_post` | One Spotlight video by link: text, hashtags, view and share counts, duration, date, author and media links |
+
+Platform key `snapchat`. Every tool costs 1 credit per call.
+
+### [Discord](https://scavio.dev/discord-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_discord_servers` | Servers in Discord's public directory, 20 a page, with member and online counts |
+| `get_discord_server` | One public server by invite code or invite link: member and online counts, description, boosts, feature flags, images and the channel the invite opens |
+| `get_discord_server_widget` | The public widget of a server by its id: how many members are online, the public voice channels and an instant invite link |
+
+Platform key `discord`. Credits per call: `get_discord_server_widget` 3; every other tool 1.
+
+### [Substack](https://scavio.dev/substack-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `search_substack` | Substack publications and writers that match a keyword, 10 a page, with description, author and subscriber count where Substack shows it |
+| `search_substack_posts` | Posts across all of Substack that match a keyword, up to 12 a page, with an excerpt, like, comment and restack counts, word count and the publication's subscriber count |
+| `get_substack_publication` | One Substack publication by link: name, description, language, own domain, author, images and whether it sells paid subscriptions |
+| `get_substack_publication_posts` | Posts of a publication, newest first, 10 a page, with preview text, audience, like, comment and restack counts and word count |
+| `get_substack_post` | One Substack post by link: title, subtitle, preview text, audience, tags, like, comment and restack counts, word count, author and publication |
+| `get_substack_post_comments` | Comments and replies on a post, 20 a page |
+| `get_substack_user_notes` | A writer's Notes feed, newest first, 25 a page: their short notes and the posts they restacked |
+
+Platform key `substack`. Credits per call: `search_substack_posts` 2; every other tool 1.
+
+### [Medium](https://scavio.dev/medium-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_medium_profile` | A Medium author: name, bio, follower and following counts, avatar, and whether they are in the Partner Program |
+| `get_medium_user_posts` | An author's stories, newest first, 10 a page, with text, tags, clap and response counts and reading time |
+| `get_medium_publication` | A Medium publication: name, tagline, description, subscriber count, its own domain and who created it |
+| `get_medium_publication_posts` | Stories of a Medium publication, newest first, 10 a page, with text, tags, clap and response counts and reading time |
+| `get_medium_tag_posts` | The latest stories under a Medium tag, 10 a page, with text, tags, clap and response counts and reading time |
+| `search_medium_tags` | Medium tags that match a keyword, 10 a page, with follower and story counts |
+| `get_medium_post` | One Medium story by link: full text, tags, clap, clapper and response counts, word count, author and publication |
+
+Platform key `medium`. Credits per call: `get_medium_user_posts`, `get_medium_publication_posts`, `get_medium_tag_posts` 1; `get_medium_publication` 4; every other tool 2.
+
+### [Patreon](https://scavio.dev/patreon-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_patreon_profile` | A creator's page: what they make, about text, post count, currency, images and launch date |
+| `get_patreon_user_posts` | A creator's posts, newest first, 20 a page: title, type, like and comment counts, date and link |
+| `get_patreon_top_creators` | The creators with the most patrons in a category, or across Patreon with top-1000, 20 a page: rank, patron count, tagline and launch date |
+
+Platform key `patreon`. Every tool costs 1 credit per call.
+
+### [Xiaohongshu](https://scavio.dev/xiaohongshu-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `search_xiaohongshu` | Xiaohongshu (RedNote) notes that match a keyword, up to 20 a page, with like, collect, comment and share counts, images and author |
+| `search_xiaohongshu_users` | Accounts that match a keyword, up to 20 a page, with their verification |
+| `get_xiaohongshu_search_suggestions` | What the Xiaohongshu search box suggests for a text, usually 12 to 15 rows |
+| `search_xiaohongshu_products` | Products in the Xiaohongshu shop that match a keyword, up to 20 a page, with price, stock, units sold and shop |
+| `get_xiaohongshu_profile` | An account: name, bio, avatar, region, follower, following and post counts, and the likes and collects its notes received |
+| `get_xiaohongshu_user_posts` | An account's notes, pinned ones first, 20 or more a page, with title, cover, date and like count |
+| `get_xiaohongshu_user_followers` | Accounts that follow an account, up to 20 a page |
+| `get_xiaohongshu_user_following` | Accounts an account follows, up to 20 a page, with bio and verification |
+| `get_xiaohongshu_post` | One note in full: text, images, topics, like, collect, comment and share counts, and author |
+| `get_xiaohongshu_post_video` | The video file of a video note, with its length and size |
+| `get_xiaohongshu_post_comments` | Top-level comments on a note, up to 15 a page, with like and reply counts, region, images and the first replies |
+| `get_xiaohongshu_comment_replies` | Replies to one comment on a note, up to 10 a page |
+| `get_xiaohongshu_hashtag` | A hashtag topic: name, description, view count and how many notes discuss it |
+| `get_xiaohongshu_hashtag_posts` | Notes under a hashtag topic, up to 20 a page, with title, images, date and like count |
+| `get_xiaohongshu_trending` | Notes Xiaohongshu recommends on its explore page right now, about 20 a page, with title, cover and author name |
+| `get_xiaohongshu_trending_searches` | The Xiaohongshu hot search list: usually 20 terms in rank order, with the heat figure the site shows |
+| `get_xiaohongshu_product` | One product in the Xiaohongshu shop: price, stock, units sold, category, images, attributes, and the shop with its rating and sales |
+| `get_xiaohongshu_product_reviews` | Buyer reviews of a product, 20 a page, with product, service and delivery ratings, text, images, tags and the variant bought |
+
+Platform key `xiaohongshu`. Every tool costs 4 credits per call.
+
+### [WeChat Official Accounts](https://scavio.dev/wechat-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `search_wechat` | Articles by WeChat official accounts that match a keyword, up to 20, with title, summary, cover, account name and date |
+| `get_wechat_account` | An official account: name, original ID, description, avatar and whether it is a subscription or a service account |
+| `get_wechat_account_articles` | The latest articles of an official account, newest first, up to 30 a page |
+| `get_wechat_account_articles_today` | Articles an official account published today, China time |
+| `get_wechat_article` | One article in full: text, images, author, account, hashtags, date and the region it was published from |
+| `get_wechat_article_metrics` | Read, like, recommend (Wow), share, favorite and comment counts of an article |
+| `get_wechat_article_comments` | The comments shown under an article, up to 260 in one answer, with like and reply counts, date and the commenter's country and province |
+| `get_wechat_comment_replies` | Replies to one comment under an article, with like count, date and the author's country and province |
+
+Platform key `wechat`. Credits per call: `get_wechat_article`, `get_wechat_article_metrics` 4; `get_wechat_article_comments`, `get_wechat_comment_replies` 5; every other tool 6.
+
+### [WeChat Channels](https://scavio.dev/wechat-channels-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_wechat_channels_profile` | A WeChat Channels account: name, bio, avatar, region, verification, video and collection counts, live hours and linked WeChat accounts |
+| `get_wechat_channels_video` | One WeChat Channels video: title, description, cover, length, size, author, and like, favorite, share and comment counts |
+| `get_wechat_channels_video_comments` | Top-level comments on a WeChat Channels video, up to 25 a page, with like count, date and the commenter's region |
+
+Platform key `wechatchannels`. Credits per call: `get_wechat_channels_video` 5; every other tool 6.
+
+### [Tumblr](https://scavio.dev/tumblr-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_tumblr_profile` | A Tumblr blog: name, description, link and the time of its latest post |
+| `get_tumblr_user_posts` | A blog's posts, newest first, up to 20 a page, with full text, tags, type and note count |
+| `get_tumblr_tag_posts` | Public posts that carry a tag, newest first, up to 20 a page, with full text, tags, type and note count |
+
+Platform key `tumblr`. Credits per call: `get_tumblr_profile` 1; every other tool 9.
+
+### [Gab](https://scavio.dev/gab-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_gab_profile` | A Gab account: name, bio, avatar, follower, following and post counts, and when it joined |
+| `get_gab_user_posts` | An account's latest posts, usually 8, with like, repost and reply counts |
+| `get_gab_post` | One Gab post: text, media, author, and like, repost and reply counts |
+| `get_gab_post_comments` | Replies to a Gab post, up to 20, with their like, repost and reply counts |
+
+Platform key `gab`. Every tool costs 1 credit per call.
+
+### [Mastodon](https://scavio.dev/mastodon-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_mastodon_profile` | Looks up a Mastodon account: display name, full handle, server and profile link |
+| `get_mastodon_user_posts` | An account's posts, newest first, 20 a page, with like, reblog and reply counts |
+| `get_mastodon_trending` | Posts trending on a Mastodon server now, up to 20 a page, with like, reblog and reply counts |
+| `get_mastodon_timeline` | The newest public posts a server sees, its own and those of other servers, 20 a page |
+
+Platform key `mastodon`. Every tool costs 1 credit per call.
+
+### [Nextdoor](https://scavio.dev/nextdoor-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_nextdoor_profile` | A public Nextdoor page of a city, a neighborhood or a public agency such as a police department |
+| `get_nextdoor_city_neighborhoods` | The neighborhoods of a city on Nextdoor with their page links, in alphabetical order, 25 a page |
+
+Platform key `nextdoor`. Every tool costs 1 credit per call.
+
+### [VK](https://scavio.dev/vk-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_vk_user_posts` | Posts on the public wall of a VK community or user, up to 20 a page, with like, comment, repost and view counts |
+| `get_vk_community` | A public VK community: name, description, subscriber count, avatar and cover image |
+
+Platform key `vk`. Credits per call: `get_vk_community` 1; every other tool 4.
+
+### [Product Hunt](https://scavio.dev/producthunt-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_producthunt_trending` | Products launching on Product Hunt today, 20 a page, in the site's order: name, tagline and link |
+| `get_producthunt_product` | A Product Hunt product: name, tagline, description, website, topics, rating, review and follower counts, and its latest launch |
+| `get_producthunt_product_reviews` | Up to 20 reviews of a product as shown on its page: star ratings out of 5, what the reviewer likes and dislikes, tagged pros and cons, votes and author |
+| `get_producthunt_launch` | One Product Hunt launch by its number: name, tagline, current vote count, whether it was featured, and its rank of the day when it placed |
+
+Platform key `producthunt`. Credits per call: `get_producthunt_product` 2; every other tool 1.
+
+### [Toutiao](https://scavio.dev/toutiao-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `get_toutiao_profile` | A Toutiao account: name, bio, avatar, verification, location, and follower, following and like counts |
+| `get_toutiao_user_posts` | An account's articles, videos and short posts, newest first, 20 a page, with read, play, like, comment and share counts |
+| `search_toutiao_user_posts` | Posts of one account that match a keyword, 20 a page |
+| `get_toutiao_article` | One Toutiao article with its full text, author, region, and read, like, comment, share and impression counts |
+| `get_toutiao_video` | One Toutiao video: title, duration, cover, a temporary video file link, author with follower count, and play, like, comment, share, save and impression counts |
+| `get_toutiao_post_comments` | Comments on a Toutiao article or video, 20 a page, with like and reply counts, author and location |
+| `get_toutiao_trending` | The Toutiao hot list now, about 50 topics in one call: title, link, rank, heat score, label and categories |
+
+Platform key `toutiao`. Credits per call: `get_toutiao_trending` 5; every other tool 1.
+
+### [Douban](https://scavio.dev/douban-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+| Tool | Description |
+|------|-------------|
+| `search_douban` | Movies, series, books and albums on Douban that match a title or keyword, up to 20 a page, with rating out of 10, rating count, year and makers |
+| `get_douban_subject` | One Douban entry in full: titles, rating out of 10 and rating count, synopsis, genres, countries, release dates, comment and review counts and honors |
+| `get_douban_subject_comments` | Short comments on a movie, series, book or album, most popular first, 20 a page, with the commenter's rating of 1 to 5 stars, like count and location |
+| `get_douban_chart` | An official Douban chart or list in order, 20 a page: the Top 250 movies, movies in theaters, popular movies and series, bestselling and new books, popular albums |
+| `get_douban_person` | An actor, director or other film person on Douban: names, photo, short bio, gender, birth date and place, and follower count, as Douban writes them |
+| `get_douban_profile` | A Douban user's public profile: name, bio, location, follower and following counts, how many books, movies and albums they have marked, post and review counts, and when they joined |
+| `get_douban_group` | A Douban group: name, description, tags, member and post counts, and when it was created |
+| `get_douban_group_topic` | A topic in a Douban group with its full text, group, author and up to 100 replies |
+
+Platform key `douban`. Credits per call: `get_douban_subject_comments`, `get_douban_person` 3; `get_douban_profile` 4; `get_douban_chart` 6; every other tool 1.
 
 ### [eBay](https://scavio.dev/docs/ebay-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -1056,7 +1486,7 @@ Staples Canada, CAD) on `search_staples` and `get_staples_product`; `language`
 is `en` (default) or `fr` (with `ca` only). Every other tool is US only. Prices
 are national: the ZIP changes delivery availability and dates, the store
 changes pickup units, neither changes the price. The HP 64XL Black High Yield
-cartridge (item 2724258, "Prints Up to 600 Pages") carried Staples' own "$0.10
+cartridge (item 2726128, "Prints Up to 600 Pages") carried Staples' own "$0.10
 Cost Per Page"; Hammermill Copy Plus (item 122374, 10 reams) was $49.99 at
 "$5.00/Ream". Store stock lists only the stores that have the item: the same
 HP 64XL showed 7 stores near ZIP 60540 with 63 units in all (12 at store 1633,

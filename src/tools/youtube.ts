@@ -1,321 +1,162 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ScavioClient } from "../lib/client.js";
+import { cursor, postTo } from "../lib/endpoint.js";
 import { handleApiError } from "../lib/tool-error.js";
 import { trimResponse } from "../lib/trim-response.js";
 
 export function registerYoutubeTools(server: McpServer, getClient: () => ScavioClient) {
+  const v2 = postTo(getClient, "/api/v2/youtube/");
+
   server.tool(
     "search_youtube",
-    `Search YouTube videos. Paginate with next_cursor/has_more. 2 credits.`,
+    "Search YouTube videos, or channels with type channel, 20 per page. 2 credits per page.",
     {
-      search: z.string().min(1).max(500)
-        .describe("YouTube search query."),
-      sort_by: z.enum(["relevance", "date", "view_count", "rating"]).default("relevance")
-        .describe("Sort order."),
-      type: z.enum(["video", "channel", "playlist", "movie"]).optional()
-        .describe("Restrict to one type."),
-      upload_date: z.enum(["last_hour", "today", "this_week", "this_month", "this_year"]).optional()
-        .describe("Upload date filter."),
-      duration: z.enum(["short", "medium", "long"]).optional()
-        .describe("short <4min, medium 4-20min, long >20min."),
-      features: z.array(z.enum(["hd", "4k", "subtitles", "creative_commons", "live", "360", "3d", "hdr", "vr180"])).optional()
-        .describe("Feature filters, e.g. ['hd','subtitles']."),
-      cursor: z.string().optional()
-        .describe("Pagination cursor from previous response."),
-      hd: z.boolean().optional()
-        .describe("Deprecated, use features."),
-      "4k": z.boolean().optional()
-        .describe("Deprecated, use features."),
-      subtitles: z.boolean().optional()
-        .describe("Deprecated, use features."),
-      creative_commons: z.boolean().optional()
-        .describe("Deprecated, use features."),
-      live: z.boolean().optional()
-        .describe("Deprecated, use features."),
-      "360": z.boolean().optional()
-        .describe("Deprecated, use features."),
-      "3d": z.boolean().optional()
-        .describe("Deprecated, use features."),
-      hdr: z.boolean().optional()
-        .describe("Deprecated, use features."),
-      vr180: z.boolean().optional()
-        .describe("Deprecated, use features."),
+      search: z.string().min(1).max(500).describe("Search words."),
+      type: z.enum(["video", "channel"]).optional().describe("video (default) or channel."),
+      sort_by: z.enum(["relevance", "date", "view_count", "rating"]).optional().describe("Order of the videos. Default relevance. Not with upload_date or type channel."),
+      upload_date: z.enum(["last_hour", "today", "this_week", "this_month", "this_year"]).optional().describe("Only videos uploaded in this period. Not with sort_by or type channel."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/youtube/search", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("search"),
   );
 
   server.tool(
     "search_youtube_shorts",
-    `Search YouTube Shorts. Paginate with next_cursor/has_more. 2 credits.`,
+    "Search YouTube Shorts. 2 credits per page.",
     {
-      search: z.string().min(1).max(500)
-        .describe("Search query."),
-      sort_by: z.enum(["relevance", "date", "view_count", "rating"]).default("relevance")
-        .describe("Sort order."),
-      cursor: z.string().optional()
-        .describe("Pagination cursor from previous response."),
+      search: z.string().min(1).max(500).describe("Search words."),
+      sort_by: z.enum(["relevance", "date", "view_count", "rating"]).optional().describe("Order of the Shorts. Default relevance."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/youtube/shorts", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("shorts"),
   );
 
   server.tool(
     "youtube_search_suggestions",
-    `YouTube search autocomplete suggestions for a query. 1 credit.`,
+    "YouTube search autocomplete suggestions for a query. 1 credit.",
     {
-      search: z.string().min(1).max(500)
-        .describe("Partial search query."),
-      language: z.string().default("en")
-        .describe("Language, e.g. 'en'."),
-      region: z.string().default("US")
-        .describe("Region, e.g. 'US'."),
+      search: z.string().min(1).max(500).describe("Start of a search."),
+      language: z.string().min(1).optional().describe("Language, e.g. 'en'."),
+      region: z.string().min(1).optional().describe("Region, e.g. 'US'."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/youtube/suggestions", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("suggestions"),
   );
 
   server.tool(
     "get_youtube_video",
-    `Get YouTube video details: title, channel, stats, description, chapters, captions. 1 credit.`,
+    "Get one YouTube video: title, channel, publish date, description, length and view count. 1 credit.",
     {
-      video_id: z.string()
-        .describe("Video ID or watch URL, e.g. 'dQw4w9WgXcQ'."),
+      video_id: z.string().min(1).describe("Video id or watch URL, e.g. 'dQw4w9WgXcQ'."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/youtube/video", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("video"),
   );
 
   server.tool(
     "get_youtube_metadata",
-    `Deprecated alias of get_youtube_video. 1 credit.`,
+    "Deprecated alias of get_youtube_video. 1 credit.",
     {
-      video_id: z.string()
-        .describe("Video ID or watch URL."),
+      video_id: z.string().min(1).describe("Video id or watch URL, e.g. 'dQw4w9WgXcQ'."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/youtube/video", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("video"),
   );
 
   server.tool(
     "get_youtube_comments",
-    `Get comments on a YouTube video. Each has a reply_cursor for get_youtube_comment_replies. Paginate with next_cursor/has_more. 1 credit.`,
+    "Get comments on a YouTube video. Each comment with replies has a reply_cursor for get_youtube_comment_replies. 1 credit per page.",
     {
-      video_id: z.string()
-        .describe("Video ID, e.g. 'dQw4w9WgXcQ'."),
-      cursor: z.string().optional()
-        .describe("Pagination cursor from previous response."),
+      video_id: z.string().min(1).describe("Video id or watch URL, e.g. 'dQw4w9WgXcQ'."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/youtube/comments", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("comments"),
   );
 
   server.tool(
     "get_youtube_comment_replies",
-    `Get replies to a YouTube comment. Requires reply_cursor from get_youtube_comments. 1 credit.`,
+    "Get replies to a YouTube comment. 1 credit per page.",
     {
-      video_id: z.string()
-        .describe("Video ID."),
-      reply_cursor: z.string()
-        .describe("reply_cursor from get_youtube_comments."),
-      cursor: z.string().optional()
-        .describe("Pagination cursor from previous response."),
+      video_id: z.string().min(1).describe("The video the comment is on; for a community post comment, the post id."),
+      reply_cursor: z.string().min(1).describe("reply_cursor of the comment, from get_youtube_comments or get_youtube_community_post_comments."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/youtube/comments/replies", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("comments/replies"),
   );
 
   server.tool(
     "get_youtube_transcript",
-    `Get a YouTube video's transcript/captions. 5 credits.`,
+    "Get a YouTube video's transcript. 5 credits; a video without one is free.",
     {
-      video_id: z.string()
-        .describe("Video ID or watch URL."),
-      language: z.string().default("en")
-        .describe("Language, e.g. 'en'."),
-      format: z.enum(["text", "srt"]).default("text")
-        .describe("'text' = plain, 'srt' = timed subtitles."),
+      video_id: z.string().min(1).describe("Video id or watch URL, e.g. 'dQw4w9WgXcQ'."),
+      language: z.string().min(1).optional().describe("Caption language, default en."),
+      format: z.enum(["text", "srt"]).optional().describe("'text' = plain (default), 'srt' = timed subtitles."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/youtube/transcript", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("transcript"),
   );
 
   server.tool(
     "get_youtube_related",
-    `Get related/recommended videos for a YouTube video. Single page, no pagination. 1 credit.`,
+    "Get about 20 videos related to a YouTube video. No further pages. 1 credit.",
     {
-      video_id: z.string()
-        .describe("Video ID."),
-      cursor: z.string().optional()
-        .describe("Pagination cursor (endpoint accepts but never returns one)."),
+      video_id: z.string().min(1).describe("Video id or watch URL, e.g. 'dQw4w9WgXcQ'."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/youtube/related", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("related"),
   );
 
   server.tool(
     "search_youtube_channels",
-    `Search YouTube channels by keyword. Paginate with next_cursor/has_more. 1 credit.`,
+    "Search YouTube channels by name. 1 credit per page.",
     {
-      search: z.string().min(1).max(500)
-        .describe("Search query."),
-      cursor: z.string().optional()
-        .describe("Pagination cursor from previous response."),
+      search: z.string().min(1).max(500).describe("Search words."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/youtube/channel/search", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("channel/search"),
   );
 
   server.tool(
     "get_youtube_channel",
-    `Get a YouTube channel's profile. 1 credit.`,
+    "Get a YouTube channel's profile. 1 credit.",
     {
-      channel_id: z.string()
-        .describe("Channel ID, @handle, or channel URL."),
+      channel_id: z.string().min(1).describe("Channel id, @handle, or channel URL."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/youtube/channel", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("channel"),
   );
 
   server.tool(
     "get_youtube_channel_videos",
-    `List a YouTube channel's videos. Paginate with next_cursor/has_more. 1 credit.`,
+    "List a YouTube channel's uploaded videos, newest first, 100 per page. Shorts are in get_youtube_channel_shorts. 1 credit per page.",
     {
-      channel_id: z.string()
-        .describe("Channel ID, @handle, or channel URL."),
-      cursor: z.string().optional()
-        .describe("Pagination cursor from previous response."),
+      channel_id: z.string().min(1).describe("Channel id, @handle, or channel URL."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/youtube/channel/videos", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("channel/videos"),
   );
 
   server.tool(
     "get_youtube_channel_shorts",
-    `List a YouTube channel's Shorts. No view count available. Paginate with next_cursor/has_more. 1 credit.`,
+    "List a YouTube channel's newest Shorts: up to 40 by @handle, up to 20 by channel id. No further pages. 1 credit.",
     {
-      channel_id: z.string()
-        .describe("Channel ID, @handle, or channel URL."),
-      cursor: z.string().optional()
-        .describe("Pagination cursor from previous response."),
+      channel_id: z.string().min(1).describe("Channel id, @handle, or channel URL."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/youtube/channel/shorts", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("channel/shorts"),
   );
 
   server.tool(
     "get_youtube_channel_community",
-    `List a YouTube channel's community posts (data.posts). Paginate with next_cursor/has_more. 1 credit.`,
+    "List a YouTube channel's community posts. 1 credit per page.",
     {
-      channel_id: z.string()
-        .describe("Channel ID, @handle, or channel URL."),
-      cursor: z.string().optional()
-        .describe("Pagination cursor from previous response."),
+      channel_id: z.string().min(1).describe("Channel id, @handle, or channel URL."),
+      cursor: cursor(),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/youtube/channel/community", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("channel/community"),
   );
 
   server.tool(
     "resolve_youtube_channel",
-    `Resolve a YouTube @handle or URL to its canonical channel ID. Other channel tools accept handles directly. 1 credit.`,
+    "Resolve a YouTube @handle or URL to its channel id. Other channel tools accept handles directly. 1 credit.",
     {
-      channel: z.string()
-        .describe("@handle or channel URL."),
+      channel: z.string().min(1).describe("@handle or channel URL."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/youtube/channel/resolve", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("channel/resolve"),
   );
 
   server.tool(
@@ -335,41 +176,22 @@ export function registerYoutubeTools(server: McpServer, getClient: () => ScavioC
     },
   );
 
-  // Shapes mirror backend/src/routes/youtube.ts. No zod `.default()`: the MCP
-  // SDK would post a defaulted field on every call.
   server.tool(
     "get_youtube_community_post",
-    `Get a single YouTube community post: text, author and channel id, likes (vote_count), comment count, attachment type and images, and comments_cursor for get_youtube_community_post_comments. 1 credit.`,
+    "Get one YouTube community post: text, author, likes, comment count, images, and comments_cursor for get_youtube_community_post_comments. 1 credit.",
     {
-      post_id: z.string().min(1).max(300)
-        .describe("Community post id or post URL, e.g. 'Ugkx_PqHZYEoCCP7e8WIOrh-1HCvtKoFMzVp'."),
+      post_id: z.string().min(1).max(300).describe("Community post id or post URL, e.g. 'Ugkx_PqHZYEoCCP7e8WIOrh-1HCvtKoFMzVp'."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/youtube/community/post", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("community/post"),
   );
 
   server.tool(
     "get_youtube_community_post_comments",
-    `Get comments on a YouTube community post (data.comments) with likes, reply counts and author. Paginate with next_cursor/has_more. 1 credit.`,
+    "Get comments on a YouTube community post, with likes, reply counts and author. 1 credit per page.",
     {
-      post_id: z.string().min(1).max(300)
-        .describe("Community post id or post URL."),
-      cursor: z.string().optional()
-        .describe("next_cursor from a previous page, or comments_cursor from get_youtube_community_post."),
+      post_id: z.string().min(1).max(300).describe("Community post id or post URL, e.g. 'Ugkx_PqHZYEoCCP7e8WIOrh-1HCvtKoFMzVp'."),
+      cursor: z.string().min(1).optional().describe("next_cursor from the previous response, or comments_cursor from get_youtube_community_post, sent within 24 hours."),
     },
-    async (params) => {
-      try {
-        const data = await getClient().post("/api/v1/youtube/community/post/comments", params);
-        return trimResponse(data);
-      } catch (err) {
-        return handleApiError(err);
-      }
-    },
+    v2("community/post/comments"),
   );
 }
