@@ -11,6 +11,7 @@ import {
   MCP_RESULTS_DEFAULT_LIMIT,
   POLL_INTERVAL_MS,
   TERMINAL_STATUSES,
+  createdButUnread,
   shapeJobStatus,
   shapeMap,
 } from "../lib/web-jobs.js";
@@ -105,11 +106,16 @@ async function startJob(
   const created = await client.post<{ data: { id: string; webhook_secret?: string } }>(`/api/v1/extract/${type}`, body, headers);
   const id = created.data.id;
   const wait = wait_seconds ?? defaultWait;
-  const waited = wait > 0 ? await waitFor(client, type, id, wait) : null;
-  if (waited?.done) {
-    const status = await client.get(statusPath(type, id, {}));
-    const shaped = shapeJobStatus(status, { type, maxContentChars: max_content_chars }) as Record<string, unknown>;
-    return text(created.data.webhook_secret ? { ...shaped, webhook_secret: created.data.webhook_secret } : shaped);
+  let waited: Awaited<ReturnType<typeof waitFor>> | null;
+  try {
+    waited = wait > 0 ? await waitFor(client, type, id, wait) : null;
+    if (waited?.done) {
+      const status = await client.get(statusPath(type, id, {}));
+      const shaped = shapeJobStatus(status, { type, maxContentChars: max_content_chars }) as Record<string, unknown>;
+      return text(created.data.webhook_secret ? { ...shaped, webhook_secret: created.data.webhook_secret } : shaped);
+    }
+  } catch (err) {
+    return text(createdButUnread(created, id, `get_${type}_status`, err));
   }
   return text({
     ...(shapeResponse(created) as Record<string, unknown>),

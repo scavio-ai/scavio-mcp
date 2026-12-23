@@ -149,3 +149,10 @@ test("call_job_tool runs exactly the job tools, and call_tool runs everything el
   const usage = JSON.parse(text(await run("search_tools", { query: "credit balance usage" })));
   assert.ok(usage.tools.some((t: { name: string }) => t.name === "get_usage"));
 });
+
+test("words that are also built-in object properties can be searched", async () => {
+  const { search } = await loadCatalog();
+  for (const w of ["constructor", "constructors", "toString", "valueOf", "hasOwnProperty", "__proto__"]) {
+    assert.ok(search.search(`${w} jobs on linkedin`, 5).hits.some((h) => h.platform === "linkedin"), w);
+  }
+});

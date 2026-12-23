@@ -25,7 +25,7 @@ const STOPWORDS = new Set(
 );
 
 /** Words that mean the same thing in a request and in our tool names. Keys and values are stems. */
-const SYNONYMS: Record<string, readonly string[]> = {
+const SYNONYMS = new Map<string, readonly string[]>(Object.entries({
   transcribe: ["transcript"], transcription: ["transcript"], caption: ["transcript"], subtitle: ["transcript"],
   stock: ["availability"], availability: ["stock"], available: ["availability", "stock"], inventory: ["stock", "availability"], pickup: ["availability", "stock"],
   cost: ["price"], pricing: ["price"], price: ["product"], spec: ["product"], asin: ["product"], item: ["product"], listing: ["item", "product"],
@@ -38,7 +38,7 @@ const SYNONYMS: Record<string, readonly string[]> = {
   interest: ["trend"], popularity: ["trend"], opinion: ["comment", "review"], saying: ["comment"], newest: ["post"],
   webpage: ["url", "extract"], page: ["url"], article: ["url", "extract"], markdown: ["url", "extract"], read: ["extract"], website: ["url"], sitemap: ["map"],
   serp: ["google"], ranking: ["google"], filing: ["sec"], worth: ["value"], history: ["price"], value: ["worth"], leaderboard: ["best"], bestseller: ["best"],
-};
+}));
 
 /** Subjects people ask for without naming a site, and the sites that answer them. */
 const TOPICS: readonly { words: string; platforms: string; strong?: boolean }[] = [
@@ -171,9 +171,9 @@ export class ToolSearch {
       for (const p of this.strongTopics.get(t) ?? []) strong.add(p);
       for (const [p, w] of this.topics.get(t) ?? []) topics.set(p, Math.max(topics.get(p) ?? 0, w));
     }
-    for (const t of asked) for (const s of SYNONYMS[t] ?? []) if (!wanted.has(s)) wanted.set(s, 0.5);
+    for (const t of asked) for (const s of SYNONYMS.get(t) ?? []) if (!wanted.has(s)) wanted.set(s, 0.5);
     // Words no tool is named after ("iphone", "sunscreen") are the thing to look for, so a search tool fits.
-    const subjects = asked.filter((t) => !this.nameWords.has(t) && !SYNONYMS[t]).length;
+    const subjects = asked.filter((t) => !this.nameWords.has(t) && !SYNONYMS.has(t)).length;
     const certain = keys.some((k) => !COMMON_WORD_SITES.has(k));
 
     const scored: { entry: SearchEntry; score: number }[] = [];

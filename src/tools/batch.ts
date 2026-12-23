@@ -3,7 +3,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ScavioClient } from "../lib/client.js";
 import { handleApiError } from "../lib/tool-error.js";
 import { shapeResponse, trimResponse } from "../lib/trim-response.js";
-import { MAX_WAIT_SECONDS, MCP_RESULTS_DEFAULT_LIMIT, POLL_INTERVAL_MS, TERMINAL_STATUSES } from "../lib/web-jobs.js";
+import { MAX_WAIT_SECONDS, MCP_RESULTS_DEFAULT_LIMIT, POLL_INTERVAL_MS, TERMINAL_STATUSES, createdButUnread } from "../lib/web-jobs.js";
 
 // The Batch API (backend/src/routes/batch.ts): many calls to any data endpoint
 // as one background job. Schemas mirror the route: same names and ranges, no
@@ -94,11 +94,16 @@ export function registerBatchTools(server: McpServer, getClient: () => ScavioCli
         const created = await client.post<{ data: { id: string; webhook_secret?: string } }>("/api/v1/batch", body, headers);
         const id = created.data.id;
         const wait = wait_seconds ?? DEFAULT_CREATE_WAIT;
-        const summary = wait > 0 ? await waitFor(client, id, wait) : undefined;
-        if (finished(summary)) {
-          const status = await client.get<StatusBody>(statusPath(id, {}));
-          const shaped = shapeStatus(status, max_response_chars) as Record<string, unknown>;
-          return text(created.data.webhook_secret ? { ...shaped, webhook_secret: created.data.webhook_secret } : shaped);
+        let summary: Summary | undefined;
+        try {
+          summary = wait > 0 ? await waitFor(client, id, wait) : undefined;
+          if (finished(summary)) {
+            const status = await client.get<StatusBody>(statusPath(id, {}));
+            const shaped = shapeStatus(status, max_response_chars) as Record<string, unknown>;
+            return text(created.data.webhook_secret ? { ...shaped, webhook_secret: created.data.webhook_secret } : shaped);
+          }
+        } catch (err) {
+          return text(createdButUnread(created, id, "get_api_batch", err));
         }
         return text({
           ...(shapeResponse(created) as Record<string, unknown>),

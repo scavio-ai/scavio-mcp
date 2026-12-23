@@ -23,6 +23,18 @@ export const MAX_WAIT_SECONDS = 50;
 export const CRAWL_DEFAULT_WAIT_SECONDS = 30;
 export const POLL_INTERVAL_MS = 3000;
 
+/**
+ * The answer when a job was created but reading it back failed: the id and the
+ * webhook secret, which the API shows only once, must still reach the caller.
+ */
+export function createdButUnread(created: unknown, id: string, statusTool: string, err: unknown): JsonObject {
+  return {
+    ...(shapeResponse(created) as JsonObject),
+    status_error: err instanceof Error ? err.message : String(err),
+    _hint: `Job ${id} was created, but reading its status failed. Do not start it again: call ${statusTool} with id="${id}" for progress and results.`,
+  };
+}
+
 export const TERMINAL_STATUSES = new Set(["completed", "failed", "cancelled"]);
 
 function isObject(v: unknown): v is JsonObject {
