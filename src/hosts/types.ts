@@ -18,9 +18,11 @@ export interface HostProfile {
   register: {
     (server: McpServer, getClient: () => ScavioClient): void;
     /** The HTTP server builds each named set once and shares it between hosts. */
-    readonly set: "chatgpt" | "broad" | "minimal" | "shopping" | "search";
+    readonly set: "chatgpt" | "chatgpt-v2" | "broad" | "minimal" | "shopping" | "search";
     /** Display name used in the reconnect message. */
     readonly app: string;
+    /** The set this app was served before; its inputs keep working (lib/previous-tools.ts). */
+    readonly previous?: HostProfile["register"];
   };
   /**
    * MCP server instructions returned by initialize (the host adds them to the model's

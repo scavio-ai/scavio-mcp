@@ -26,6 +26,7 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 import type { z } from "zod";
 import type { ScavioClient } from "./client.js";
+import { canRetryOnV1, route } from "./previous-tools.js";
 import { repairArgs, type ArgIssue } from "./repair-args.js";
 
 export type RegisterTools = (server: McpServer, getClient: () => ScavioClient) => void;
@@ -36,6 +37,8 @@ export interface ToolSet {
   readonly byName: ReadonlyMap<string, RegisteredTool>;
   /** Finds a tool that runs when called by name but is not in the list. */
   readonly unlisted?: (name: string) => Promise<RegisteredTool | undefined>;
+  /** The version of a tool that callers with an older copy of the list expect (lib/previous-tools.ts). */
+  readonly previous?: ReadonlyMap<string, RegisteredTool>;
 }
 
 export const INVALID_ARGUMENTS = "Input validation error: Invalid arguments for tool";
@@ -147,16 +150,26 @@ async function parseArgs(name: string, schema: z.ZodObject, args: unknown, ctx: 
   throw new McpError(ErrorCode.InvalidParams, `${INVALID_ARGUMENTS} ${name}: ${first.error.message}`);
 }
 
+async function runTool(tool: RegisteredTool, name: string, args: unknown, ctx: RequestContext, extra: unknown): Promise<CallToolResult> {
+  const handler = tool.handler as (...a: unknown[]) => Promise<CallToolResult>;
+  const schema = tool.inputSchema as z.ZodObject | undefined;
+  if (!schema) return requests.run(ctx, () => handler(extra));
+  const parsed = await parseArgs(name, schema, args, ctx);
+  return requests.run(ctx, () => handler(parsed, extra));
+}
+
 /** Run one tool for one request. Mirrors McpServer: a failure is a tool result the model can read. */
 export async function callTool(set: ToolSet, name: string, args: unknown, ctx: RequestContext, extra: unknown): Promise<CallToolResult> {
   try {
     const tool = set.byName.get(name) ?? (await requests.run(ctx, async () => set.unlisted?.(name)));
     if (!tool) throw new McpError(ErrorCode.InvalidParams, `Tool ${name} not found`);
-    const handler = tool.handler as (...a: unknown[]) => Promise<CallToolResult>;
-    const schema = tool.inputSchema as z.ZodObject | undefined;
-    if (!schema) return await requests.run(ctx, () => handler(extra));
-    const parsed = await parseArgs(name, schema, args, ctx);
-    return await requests.run(ctx, () => handler(parsed, extra));
+    const old = set.previous?.get(name);
+    if (!old) return await runTool(tool, name, args, ctx, extra);
+    const to = route(args, tool, old);
+    if (to.v1) return await runTool(old, name, args, ctx, extra);
+    const startedAt = Date.now();
+    const result = await runTool(tool, name, to.args, ctx, extra);
+    return canRetryOnV1(result, to.args, old, startedAt) ? await runTool(old, name, to.args, ctx, extra) : result;
   } catch (err) {
     return { isError: true, content: [{ type: "text", text: err instanceof Error ? err.message : String(err) }] };
   }

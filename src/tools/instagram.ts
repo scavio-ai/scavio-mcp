@@ -22,7 +22,8 @@ export function registerInstagramTools(server: McpServer, getClient: () => Scavi
       username: z.string().min(1).optional().describe("Instagram username, with or without @, or a profile link. Either this or user_id."),
       user_id: z.string().min(1).optional().describe("Numeric Instagram user id, instead of username."),
     },
-    v2("profile"),
+    // Whole posts, 40 KB of them: get_instagram_user_posts is the tool for that.
+    v2("profile", { dropKeys: ["recent_posts"] }),
   );
 
   server.tool(

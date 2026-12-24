@@ -6,7 +6,9 @@
  *  - reviewedBroad: the set OpenAI approved for /chatgpt on 2026-12-02: Google,
  *    page reading, company lookup, plus the broad retail, video and property tools.
  *  - chatgptPlugin: reviewedBroad with the changes made to /chatgpt since
- *    (CHATGPT_ADDED and CHATGPT_REMOVED in chatgpt-app.ts). For /chatgpt and /claude, which must match.
+ *    (CHATGPT_ADDED and CHATGPT_REMOVED in chatgpt-app.ts). For /claude.
+ *  - chatgptPluginV2: the same tools with TikTok, YouTube and Instagram on /api/v2. For /chatgpt.
+ *    /claude follows once its directory appeal is closed.
  *  - reviewedMinimal: the former /claude set (passed Anthropic's policy scan 2026-11-30):
  *    page reading and company lookup only, no named-platform tools.
  *  - reviewedSearch: reviewedMinimal plus search_google, with the /chatgpt
@@ -20,6 +22,7 @@ import type { HostProfile } from "./types.js";
 import {
   registerChatgptAppTools,
   registerChatgptPluginTools,
+  registerChatgptPluginV2Tools,
   registerClaudeDirectoryTools,
   registerSearchTools,
   registerShoppingDirectoryTools,
@@ -39,6 +42,9 @@ export const reviewedBroad = (app: string): Register =>
 
 export const chatgptPlugin = (app: string): Register =>
   forApp("chatgpt", app, registerChatgptPluginTools);
+
+export const chatgptPluginV2 = (app: string): Register =>
+  Object.assign(forApp("chatgpt-v2", app, registerChatgptPluginV2Tools), { previous: chatgptPlugin(app) });
 
 export const reviewedMinimal = (app: string): Register =>
   forApp("minimal", app, registerClaudeDirectoryTools);

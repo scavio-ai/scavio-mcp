@@ -70,7 +70,7 @@ test("long story texts are cut in lists and the cut is marked", () => {
   assert.deepEqual(out, { data: { posts: [{ text: "x".repeat(3000), text_clipped: true }, { text: "short" }] } });
 });
 
-test("app listings stay on v1 and take no new platform", async () => {
+test("app listings take no new platform, and all but ChatGPT stay on v1", async () => {
   const sets = [...new Map(HOSTS.map((h) => [h.register.set, h])).values()];
   const added = new Set(calls.filter((c) => c.path.startsWith("/api/v1/")).map((c) => c.tool));
   const original = globalThis.fetch;
@@ -83,6 +83,7 @@ test("app listings stay on v1 and take no new platform", async () => {
     for (const host of sets) {
       const set = await hostToolSet(host);
       assert.deepEqual(set.tools.filter((t) => added.has(t.name)), [], host.id);
+      if (host.id === "chatgpt") continue; // on v2: see chatgpt-v2.test.ts
       for (const c of LISTED_CALLS) if (set.tools.some((t) => t.name === c[0])) await callTool(set, c[0], c[1], ctx, {});
     }
   } finally {

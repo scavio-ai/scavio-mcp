@@ -26,6 +26,7 @@ import type { RegisteredTool } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { McpError, ErrorCode } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import { INVALID_KEY_MESSAGE, OUT_OF_CREDITS_PREFIX } from "../lib/tool-error.js";
+import { MOVED } from "../lib/previous-tools.js";
 import { currentRequest } from "../lib/tool-registry.js";
 
 /** The platform registrars the hand-written core draws from (keys of PLATFORMS in index.ts). */
@@ -395,6 +396,12 @@ export function stripTelemetry(value: Json): Json {
   return value;
 }
 
+/** v2 social answers: created_at and started_at inside `data` belong to the video, not to the request. */
+function stripEnvelope(value: Json): Json {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return value;
+  return Object.fromEntries(Object.entries(value).filter(([k]) => !STRIPPED_KEYS.has(k)));
+}
+
 /** get_usage returns the account's plan settings too; keep only what answers "how much do I have left". */
 function projectUsage(value: Json): Json {
   if (!value || typeof value !== "object" || Array.isArray(value)) return value;
@@ -406,7 +413,7 @@ function projectUsage(value: Json): Json {
   return out;
 }
 
-function reshapeResult(name: string, result: ToolResult): ToolResult {
+function reshapeResult(name: string, result: ToolResult, strip: (v: Json) => Json): ToolResult {
   const content = result.content?.map((part) => {
     if (part.type !== "text" || typeof part.text !== "string") return part;
     if (result.isError) {
@@ -418,17 +425,17 @@ function reshapeResult(name: string, result: ToolResult): ToolResult {
     } catch {
       return part;
     }
-    const shaped = name === "get_usage" ? projectUsage(parsed) : stripTelemetry(parsed);
+    const shaped = name === "get_usage" ? projectUsage(parsed) : strip(parsed);
     return { ...part, text: JSON.stringify(shaped) };
   });
   return { ...result, content };
 }
 
-function wrap(name: string, tool: RegisteredTool, notAuthorized: string) {
+function wrap(name: string, tool: RegisteredTool, notAuthorized: string, strip: (v: Json) => Json = stripTelemetry) {
   const original = tool.handler as (...args: unknown[]) => Promise<ToolResult>;
   return async (...args: unknown[]): Promise<ToolResult> => {
     try {
-      return reshapeResult(name, await original(...args));
+      return reshapeResult(name, await original(...args), strip);
     } catch (err) {
       if (err instanceof McpError && err.message.includes(INVALID_KEY_MESSAGE)) {
         // A set is shared by several apps, so the app to name comes from the request.
@@ -440,7 +447,7 @@ function wrap(name: string, tool: RegisteredTool, notAuthorized: string) {
 }
 
 /** Keep a shared tool with its own description and inputs, pricing clauses removed. */
-export function applyShared(name: string, tool: RegisteredTool, notAuthorized: string): void {
+export function applyShared(name: string, tool: RegisteredTool, notAuthorized: string, socialV2 = false): void {
   const shape = { ...((tool.inputSchema as z.ZodObject | undefined)?.shape ?? {}) } as Record<string, z.ZodType>;
   for (const [param, schema] of Object.entries(shape)) {
     if (schema.description) shape[param] = schema.describe(scrubPricing(schema.description));
@@ -449,7 +456,7 @@ export function applyShared(name: string, tool: RegisteredTool, notAuthorized: s
   const modes = (z.toJSONSchema(z.object(shape), { unrepresentable: "any", io: "input" }).properties?.mode as { enum?: unknown[] } | undefined)?.enum;
   if (modes?.includes("ultra")) shape.mode = MODE;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  tool.update({ description: scrubPricing(tool.description ?? ""), paramsSchema: shape as any, callback: wrap(name, tool, notAuthorized) as any });
+  tool.update({ description: scrubPricing(tool.description ?? ""), paramsSchema: shape as any, callback: wrap(name, tool, notAuthorized, socialV2 && MOVED.test(name) ? stripEnvelope : stripTelemetry) as any });
 }
 
 /** Replace a tool's text and inputs with the listing's own, when it has one. */
@@ -471,6 +478,7 @@ export function applyChatgptProfile(
   broad: Map<string, RegisteredTool> = new Map(),
   app = "ChatGPT",
   plugin = false,
+  socialV2 = false,
 ): void {
   const notAuthorized = notAuthorizedFor(app);
   if (!plugin) return applyFixedProfile(registered, broad, { name: app, keep: CHATGPT_TOOLS, notAuthorized });
@@ -481,6 +489,7 @@ export function applyChatgptProfile(
     text: CHATGPT_TEXT,
     own: CHATGPT_OWN_TEXT,
     added: CHATGPT_ADDED,
+    socialV2,
     notAuthorized,
   });
 }
@@ -496,13 +505,13 @@ export function applyFixedProfile(
   registered: Map<string, RegisteredTool>,
   broad: Map<string, RegisteredTool>,
   opts: { name: string; keep: readonly CoreTool[]; notAuthorized: string; dropUnlisted?: boolean; drop?: ReadonlySet<string>;
-    text?: Partial<Record<CoreTool, string>>; added?: Record<string, Definition>; own?: Record<string, Definition> },
+    text?: Partial<Record<CoreTool, string>>; added?: Record<string, Definition>; own?: Record<string, Definition>; socialV2?: boolean },
 ): void {
   for (const [name, tool] of broad) {
     const added = opts.added?.[name];
     if (!added && (BROAD_EXCLUDED.has(name) || registered.has(name) || opts.drop?.has(name))) tool.remove();
     else {
-      applyShared(name, tool, opts.notAuthorized);
+      applyShared(name, tool, opts.notAuthorized, opts.socialV2);
       applyDefinition(tool, added ?? opts.own?.[name] ?? APPROVED_BROAD[name]);
     }
   }

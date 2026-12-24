@@ -1190,27 +1190,33 @@ const LISTED: Record<string, RegisterFn> = {
  * SCAVIO_PLATFORMS and per-connection overrides: a directory listing is
  * reviewed against one tool set, so the endpoint always serves exactly that.
  */
-export function registerChatgptAppTools(server: McpServer, getClient: () => ScavioClient, app: string, plugin = false): void {
+export function registerChatgptAppTools(server: McpServer, getClient: () => ScavioClient, app: string, plugin = false, socialV2 = false): void {
+  const listed = socialV2 ? PLATFORMS : LISTED;
   const captured = new Map<string, RegisteredTool>();
   const annotated = annotating(server, captured);
-  for (const key of CHATGPT_PLATFORMS) LISTED[key](annotated, getClient);
+  for (const key of CHATGPT_PLATFORMS) listed[key](annotated, getClient);
   registerUsageTool(annotated, getClient);
   const broad = new Map<string, RegisteredTool>();
   const annotatedBroad = annotating(server, broad);
-  for (const key of CHATGPT_BROAD_PLATFORMS) LISTED[key](annotatedBroad, getClient);
+  for (const key of CHATGPT_BROAD_PLATFORMS) listed[key](annotatedBroad, getClient);
   if (plugin) {
     const extra = new Map<string, RegisteredTool>();
     const annotatedExtra = annotating(server, extra);
-    for (const key of CHATGPT_ADDED_PLATFORMS) LISTED[key](annotatedExtra, getClient);
+    for (const key of CHATGPT_ADDED_PLATFORMS) listed[key](annotatedExtra, getClient);
     for (const [name, tool] of extra) {
       if (name in CHATGPT_ADDED) broad.set(name, tool);
       else tool.remove();
     }
   }
-  applyChatgptProfile(captured, broad, app, plugin);
+  applyChatgptProfile(captured, broad, app, plugin, socialV2);
 }
 
-/** Register the set served at /chatgpt and /claude: the reviewed broad set plus CHATGPT_ADDED, minus CHATGPT_REMOVED. */
+/** /chatgpt: the same tools as registerChatgptPluginTools, with TikTok, YouTube and Instagram on /api/v2. */
+export function registerChatgptPluginV2Tools(server: McpServer, getClient: () => ScavioClient, app: string): void {
+  registerChatgptAppTools(server, getClient, app, true, true);
+}
+
+/** Register the set served at /claude: the reviewed broad set plus CHATGPT_ADDED, minus CHATGPT_REMOVED. */
 export function registerChatgptPluginTools(server: McpServer, getClient: () => ScavioClient, app: string): void {
   registerChatgptAppTools(server, getClient, app, true);
 }

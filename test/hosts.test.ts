@@ -7,6 +7,7 @@ import { HOSTS, validateHosts, type HostProfile } from "../src/hosts/index.js";
 import { chatgptPlugin, reviewedBroad, reviewedMinimal } from "../src/hosts/toolsets.js";
 import { hostToolSet } from "../src/tools/shared.js";
 import { ScavioClient } from "../src/lib/client.js";
+import { MOVED } from "../src/lib/previous-tools.js";
 import { CLAUDE_NOT_AUTHORIZED, MINIMAL_TOOLS, SEARCH_TOOLS } from "../src/tools/claude-directory.js";
 import { CHATGPT_ADDED, CHATGPT_NOT_AUTHORIZED, CHATGPT_OWN_TEXT, CHATGPT_REMOVED, DESCRIPTIONS, notAuthorizedFor } from "../src/tools/chatgpt-app.js";
 import { SHOPPING_TOOLS } from "../src/tools/shopping-directory.js";
@@ -36,10 +37,12 @@ test("reconnect wording is unchanged for the live listings", () => {
   assert.equal(notAuthorizedFor("Gemini"), "The Scavio connection is no longer authorized. Reconnect Scavio in Gemini and try again.");
 });
 
-test("/claude serves exactly what /chatgpt serves, down to the text", async () => {
+test("/claude serves what /chatgpt serves, but social tools stay on v1 there", async () => {
   const claude = HOSTS.find((h) => h.id === "claude")!;
   const chatgpt = HOSTS.find((h) => h.id === "chatgpt")!;
-  assert.deepEqual(await listTools(claude), await listTools(chatgpt));
+  const other = (tools: { name: string }[]) => tools.filter((t) => !MOVED.test(t.name));
+  assert.deepEqual(other(await listTools(claude)), other(await listTools(chatgpt)));
+  assert.deepEqual(await toolNames(claude), await toolNames(chatgpt));
   assert.ok(!/chatgpt|openai/i.test(JSON.stringify(await listTools(claude))), "a tool text names another assistant");
   for (const t of await listTools(claude)) assert.ok(!JSON.stringify(t.inputSchema).includes('"ultra"'), `${t.name} offers ultra`);
 });
