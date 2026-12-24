@@ -200,37 +200,13 @@ export const CHATGPT_ADDED: Record<string, Definition> = {
   },
 };
 
-/**
- * Tools whose shared text OpenAI's scan held (2026-12-21) for claiming more than the
- * tool does. Measured 2026-12-22: country changes nothing on either ads list, and top
- * ads is one fixed short list without further pages, so those inputs are not offered.
- */
+/** Tools whose shared text OpenAI's scan held (2026-12-21) for claiming more than the tool does. */
 export const CHATGPT_OWN_TEXT: Record<string, Definition> = {
   screenshot_url: {
     description: "Take a full-page screenshot of one public web page. Returns a PNG image as a base64 data URI, with its size in bytes.",
     params: {
       url: z.string().min(1).max(2048).describe("The public web page to capture, e.g. 'https://example.com'."),
     },
-  },
-  search_tiktok_ads: {
-    description:
-      "Search public TikTok ads by keyword. Returns each ad's ad_id, title, brand when shown, objective, click-through rate, likes and cover image. Results are not limited to one country.",
-    hide: ["industry", "country", "objective", "ad_format", "period", "order_by"],
-    params: {
-      keyword: z.string().min(1).max(200).describe("Search keyword, e.g. 'running shoes'."),
-      page: z.number().int().min(1).max(100).optional().describe("Page number (default 1)."),
-      limit: z.number().int().min(1).max(50).optional().describe("Ads per page (default 20)."),
-    },
-  },
-  get_tiktok_ad: {
-    description:
-      "Get one public TikTok ad by ad_id: title, brand, objective, click-through rate, likes, comments, shares, the countries it ran in, landing page and video.",
-    params: { ad_id: z.string().describe("The ad_id from search_tiktok_ads or get_tiktok_top_ads.") },
-  },
-  get_tiktok_top_ads: {
-    description:
-      "Get the short list of ads TikTok currently highlights as top performers, with ad_id, click-through rate, likes, a note on what works in the ad, and the video cover.",
-    hide: ["industry", "country", "page", "limit"],
   },
 };
 
@@ -254,8 +230,17 @@ export const CHATGPT_TOOLS = [
   "get_usage",
 ] as const;
 
-/** Core tools taken out of /chatgpt alone (owner, 2026-12-18); the other directories keep them. */
-export const CHATGPT_REMOVED: ReadonlySet<string> = new Set(["company_enrich"]);
+/**
+ * Taken out of /chatgpt and /claude (owner, 2026-12-18 and 2026-12-24); the other
+ * directories keep them. OpenAI's scan never published the four TikTok tools and gave no reason.
+ */
+export const CHATGPT_REMOVED: ReadonlySet<string> = new Set([
+  "company_enrich",
+  "get_tiktok_ad",
+  "search_tiktok_ads",
+  "get_tiktok_top_ads",
+  "get_tiktok_video_transcript",
+]);
 
 /** Core texts that name a removed tool, as served at /chatgpt. */
 const CHATGPT_TEXT: Partial<Record<CoreTool, string>> = {
@@ -515,7 +500,7 @@ export function applyFixedProfile(
 ): void {
   for (const [name, tool] of broad) {
     const added = opts.added?.[name];
-    if (!added && (BROAD_EXCLUDED.has(name) || registered.has(name))) tool.remove();
+    if (!added && (BROAD_EXCLUDED.has(name) || registered.has(name) || opts.drop?.has(name))) tool.remove();
     else {
       applyShared(name, tool, opts.notAuthorized);
       applyDefinition(tool, added ?? opts.own?.[name] ?? APPROVED_BROAD[name]);

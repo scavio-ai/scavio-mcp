@@ -190,13 +190,10 @@ test("/grokbuild serves the search set: the minimal tools plus search_google wit
   assert.ok(!/ultra|captcha|proxy|block|scrape|twitter|\bx\.com/i.test(grokbuild.instructions!));
 });
 
-test("/chatgpt serves its own text for the tools OpenAI held, without the inputs that do nothing", async () => {
+test("/chatgpt serves its own text for the tools OpenAI held", async () => {
   const { tools } = await hostToolSet(HOSTS.find((h) => h.id === "chatgpt")!);
   const inputs: Record<string, string[]> = {
     screenshot_url: ["mode", "url"],
-    search_tiktok_ads: ["keyword", "limit", "page"],
-    get_tiktok_ad: ["ad_id"],
-    get_tiktok_top_ads: [],
   };
   assert.deepEqual(Object.keys(CHATGPT_OWN_TEXT).sort(), Object.keys(inputs).sort());
   for (const [name, expected] of Object.entries(inputs)) {
