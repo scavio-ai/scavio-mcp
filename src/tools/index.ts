@@ -372,6 +372,7 @@ import { registerVkTools } from "./vk.js";
 import { registerProducthuntTools } from "./producthunt.js";
 import { registerToutiaoTools } from "./toutiao.js";
 import { registerDoubanTools } from "./douban.js";
+import { registerTemuTools } from "./temu.js";
 import { registerTiktokTools as registerTiktokV1Tools } from "./v1/tiktok.js";
 import { registerYoutubeTools as registerYoutubeV1Tools } from "./v1/youtube.js";
 import { registerInstagramTools as registerInstagramV1Tools } from "./v1/instagram.js";
@@ -783,6 +784,7 @@ const PLATFORMS: Record<string, RegisterFn> = {
   producthunt: registerProducthuntTools,
   toutiao: registerToutiaoTools,
   douban: registerDoubanTools,
+  temu: registerTemuTools,
 };
 
 export const PLATFORM_KEYS = Object.keys(PLATFORMS);
@@ -857,7 +859,7 @@ function warnOnce(message: string): void {
  * Turn a SCAVIO_PLATFORMS value into the canonical platform keys to register.
  *
  * Accepts a comma-separated list of platform keys, plus three keywords:
- *   all      — every platform (2612 tools)
+ *   all      — every platform (2614 tools)
  *   default  — expands to DEFAULT_PLATFORMS, so `default,sec,g2` is additive
  *   none     — no platform tools at all, leaving only get_usage
  *
@@ -1088,6 +1090,7 @@ export const TITLE_WORDS: Record<string, string> = {
   wechatchannels: "WeChat Channels",
   vk: "VK",
   producthunt: "Product Hunt",
+  temu: "Temu",
 };
 
 /** `get_tiktok_user_posts` -> `Get TikTok User Posts`. */
