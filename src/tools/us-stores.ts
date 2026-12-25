@@ -1,0 +1,201 @@
+import { z } from "zod";
+import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { ScavioClient } from "../lib/client.js";
+import { handleApiError } from "../lib/tool-error.js";
+import { trimResponse } from "../lib/trim-response.js";
+
+// Eight US stores on one API shape: search, category, product. Mirrors backend/src/routes/us-stores.ts. The backend,
+// not zod, checks that a product comes as url or product_id. No zod `.default()`: the MCP SDK would post it on every
+// call. An input the store cannot use (a second page, a sort it does not have) is left out and the description says so.
+
+interface Listing {
+  credits: number;
+  time: string;
+  /** What one page holds, as a phrase. */
+  size: string;
+  /** Sorts beyond relevance. */
+  sorts?: readonly [string, ...string[]];
+  /** Last page the API takes; left out when there is only one. */
+  maxPage?: number;
+  /** False when the list shows no ratings. */
+  rated?: false;
+  /** Extra whole sentences. */
+  note?: string;
+}
+
+interface UsStore {
+  name: string;
+  /** What the store sells. */
+  sells: string;
+  search: Listing;
+  category: Listing & { example: string };
+  product: { credits: number; time: string; url: string; id: string; rated?: false; note?: string };
+}
+
+const PRICE = "price is what the store charges now, price_max the top of a range, regular_price the struck price.";
+const FREE = "Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged.";
+const NM_PROMO = "promo_price is the price during the promotion named in badges, not the current price. The site shows no ratings.";
+const LE_PROMO = "promo_price is the price with the store's current promo code, not the current price.";
+
+export const US_STORES = {
+  worldmarket: {
+    name: "World Market", sells: "home decor, furniture, rugs, food and drink",
+    search: { credits: 1, time: "5 to 20 s", size: "60 products a page", maxPage: 100, sorts: ["top_sellers", "newest", "rating", "price_asc", "price_desc"] },
+    category: {
+      credits: 1, time: "5 to 20 s", size: "60 products a page", maxPage: 100, sorts: ["top_sellers", "newest", "rating", "price_asc", "price_desc"],
+      example: "c/rugs/rugs-by-style/wool-rugs", note: "A top category such as c/rugs lists its subcategories and no products.",
+    },
+    product: { credits: 1, time: "5 to 20 s", url: "https://www.worldmarket.com/p/bistro-distressed-wood-dining-chair-set-of-2-10360.html", id: "10360" },
+  },
+  skechers: {
+    name: "Skechers", sells: "shoes, clothing and accessories",
+    search: {
+      credits: 1, time: "3 to 14 s", size: "24 products a page", maxPage: 100, sorts: ["best_sellers", "newest", "biggest_discount", "price_asc", "price_desc"],
+      note: "Words that match nothing are answered with other products.",
+    },
+    category: {
+      credits: 1, time: "3 to 14 s", size: "24 products a page", maxPage: 100, sorts: ["best_sellers", "newest", "biggest_discount", "price_asc", "price_desc"],
+      example: "women/shoes",
+    },
+    product: {
+      credits: 1, time: "3 to 14 s", url: "https://www.skechers.com/go-walk-arch-fit-2.0-sandal---exhilarate/140876_NAT.html", id: "140876_NAT",
+      note: "product_id is the style and its color; variants are the sizes of that color.",
+    },
+  },
+  pandora: {
+    name: "Pandora", sells: "the jewelry store: jewelry and charms, not the music service",
+    search: {
+      credits: 1, time: "10 to 30 s", size: "28 products a page", maxPage: 100, sorts: ["best_sellers", "newest", "price_asc", "price_desc"],
+      note: "colors are the metals offered. Words that match nothing are answered with other products.",
+    },
+    category: {
+      credits: 1, time: "10 to 30 s", size: "28 products a page", maxPage: 100, sorts: ["best_sellers", "newest", "price_asc", "price_desc"],
+      example: "charms/clips", note: "colors are the metals offered.",
+    },
+    product: { credits: 1, time: "2 to 20 s", url: "https://us.pandora.net/en/bracelets/bangles/pave-flower-charm-bangle/594481C01.html", id: "594481C01" },
+  },
+  bose: {
+    name: "Bose", sells: "the bose.com store: headphones, speakers and soundbars; it does not control a speaker",
+    search: {
+      credits: 2, time: "3 to 27 s", size: "up to 46 products a page", maxPage: 50, sorts: ["name_asc", "name_desc"],
+      note: "total is given on page 1 only, and a later page can repeat an accessory. No price sort.",
+    },
+    category: { credits: 2, time: "3 to 27 s", size: "30 products a page", maxPage: 50, sorts: ["name_asc", "name_desc"], example: "c/headphones", note: "No price sort." },
+    product: {
+      credits: 2, time: "3 to 27 s", url: "https://www.bose.com/p/headphones/bose-quietcomfort-headphones-2nd-gen/QC2G-HEADPHONEARN.html", id: "QC2G-HEADPHONEARN",
+      note: "Only the color the page opens on has a price.",
+    },
+  },
+  landsend: {
+    name: "Lands' End", sells: "clothing, swimwear, outerwear and home",
+    search: {
+      credits: 1, time: "13 to 30 s", size: "the first 96 matches by relevance", rated: false,
+      note: "No second page and no other order: use get_landsend_category to page and sort. Ratings and promo_price come from category and product only. Words that match nothing are answered with other products.",
+    },
+    category: {
+      credits: 1, time: "10 to 60 s", size: "48 products a page", maxPage: 100, sorts: ["newest", "price_asc", "price_desc", "biggest_discount", "top_rated"],
+      example: "shop/new-arrivals/S-013-xec", note: LE_PROMO,
+    },
+    product: {
+      credits: 1, time: "10 to 60 s", url: "https://www.landsend.com/products/mens-super-t-long-sleeve-t-shirt/id_130670", id: "130670",
+      note: `${LE_PROMO} A product with nothing left to buy has no price and no variants.`,
+    },
+  },
+  neimanmarcus: {
+    name: "Neiman Marcus", sells: "designer clothing, shoes, handbags and beauty",
+    search: {
+      credits: 1, time: "7 to 47 s", size: "60 products a page", rated: false, maxPage: 200, sorts: ["best_sellers", "newest", "price_asc", "price_desc"],
+      note: `${NM_PROMO} Misspelled words are corrected.`,
+    },
+    category: {
+      credits: 1, time: "7 to 47 s", size: "120 products a page", rated: false, maxPage: 200, sorts: ["best_sellers", "newest", "price_asc", "price_desc"],
+      example: "c/sale-all-sale-cat56750744", note: NM_PROMO,
+    },
+    product: {
+      credits: 2, time: "2 to 12 s", url: "https://www.neimanmarcus.com/p/cinq-a-sept-emin-stripe-sleeveless-a-line-midi-dress-prod288030125", id: "prod288030125", rated: false,
+      note: "promo_price is the price during a running promotion, not the current price. The site shows no ratings.",
+    },
+  },
+  ralphlauren: {
+    name: "Ralph Lauren", sells: "clothing, shoes, accessories and home",
+    search: { credits: 2, time: "7 to 31 s", size: "30 products a page", maxPage: 100, sorts: ["best_sellers", "newest", "price_asc", "price_desc", "top_rated"] },
+    category: {
+      credits: 2, time: "8 to 31 s", size: "30 products a page", maxPage: 100, sorts: ["best_sellers", "newest", "price_asc", "price_desc", "top_rated"],
+      example: "men-clothing-hoodies-sweatshirts", note: "relevance is the store's top sellers here.",
+    },
+    product: {
+      credits: 2, time: "8 to 40 s", url: "https://www.ralphlauren.com/men-clothing-sweatshirts/luxury-jersey-quarter-zip-pullover/462516.html", id: "462516",
+      note: "variants are the sizes of the color the page opens on; colors lists all of them. A collection's price is the range over its pieces, and a piece made to order has no price or variants.",
+    },
+  },
+  columbia: {
+    name: "Columbia", sells: "Columbia Sportswear: outerwear, clothing and shoes",
+    search: {
+      credits: 2, time: "3 to 24 s", size: "the first 47 products of the chosen order", sorts: ["newest", "price_asc", "price_desc", "top_rated"],
+      note: "No second page: use sort_by or a category to reach others.",
+    },
+    category: {
+      credits: 2, time: "3 to 24 s", size: "the first 47 products of the chosen order", sorts: ["newest", "price_asc", "price_desc", "top_rated"],
+      example: "c/womens-jackets", note: "No second page: use sort_by or a subcategory to reach others.",
+    },
+    product: { credits: 2, time: "3 to 24 s", url: "https://www.columbia.com/p/womens-powder-lite-ii-hooded-jacket-2089391.html", id: "2089391" },
+  },
+} satisfies Record<string, UsStore>;
+
+export type UsStoreKey = keyof typeof US_STORES;
+
+const cost = (credits: number, time: string) => `${credits} ${credits === 1 ? "credit" : "credits"}. ${FREE} Usually ${time}; allow 100 s.`;
+const sentences = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(" ");
+
+const listFields = ({ sorts, maxPage }: Listing) => ({
+  ...(sorts ? { sort_by: z.enum(["relevance", ...sorts]).optional().describe("Sort order. Defaults to relevance.") } : {}),
+  ...(maxPage ? { page: z.number().int().min(1).max(maxPage).optional().describe(`Page, 1 to ${maxPage}. Defaults to 1.`) } : {}),
+});
+
+export const registerUsStoreTools = (key: UsStoreKey) => (server: McpServer, getClient: () => ScavioClient) => {
+  const { name, sells, search, category, product }: UsStore = US_STORES[key];
+  const post = (endpoint: string) => async (params: Record<string, unknown>) => {
+    try {
+      return trimResponse(await getClient().post(`/api/v1/${key}/${endpoint}`, params));
+    } catch (err) {
+      return handleApiError(err);
+    }
+  };
+
+  server.tool(
+    `search_${key}`,
+    sentences(
+      `Search the ${name} US store (${sells}). Returns ${search.size}, with the total: name, brand, prices in USD, colors, badges, image and link${search.rated === false ? "" : ", and rating where the list shows it"}.`,
+      PRICE, search.note, cost(search.credits, search.time),
+    ),
+    { query: z.string().min(1).max(100).describe("Search words."), ...listFields(search) },
+    post("search"),
+  );
+
+  server.tool(
+    `get_${key}_category`,
+    sentences(
+      `Products of one ${name} category (US store), by link or path. Returns ${category.size}, with the total, breadcrumb and subcategories; product fields as in search_${key}.`,
+      PRICE, category.note, cost(category.credits, category.time),
+    ),
+    {
+      category: z.string().min(1).max(500)
+        .describe(`Category link, or its path as subcategories[].path or breadcrumb[].path gives it, e.g. ${category.example}.`),
+      ...listFields(category),
+    },
+    post("category"),
+  );
+
+  server.tool(
+    `get_${key}_product`,
+    sentences(
+      `One ${name} product (US store) by link or id: prices in USD, availability, description, features, images, colors${product.rated === false ? "" : ", rating"} and every variant the page lists. Send url or product_id.`,
+      PRICE, product.note, "No review texts and no store stock.", cost(product.credits, product.time),
+    ),
+    {
+      url: z.string().min(1).max(2000).optional().describe(`Product link, e.g. ${product.url}.`),
+      product_id: z.string().min(1).max(80).optional().describe(`Instead of url: product_id from search or category, e.g. ${product.id}.`),
+    },
+    post("product"),
+  );
+};

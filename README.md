@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2614 tools across 372 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2638 tools across 380 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**You do not load 2614 tools.** The remote server lists 5 tools, about 1,200 tokens, and the agent finds the rest when it needs them: see [How tools load](#how-tools-load). Registering all 2614 would put ~5546KB of tool definitions, over a million tokens, into every session. Running locally, the default is 162 tools on the most used platforms.
+**You do not load 2638 tools.** The remote server lists 5 tools, about 1,200 tokens, and the agent finds the rest when it needs them: see [How tools load](#how-tools-load). Registering all 2638 would put ~5574KB of tool definitions, over a million tokens, into every session. Running locally, the default is 162 tools on the most used platforms.
 
 ## Remote MCP Server
 
@@ -209,7 +209,7 @@ Add to settings (`Cmd+,`):
 
 ### Remote server: every platform through 5 tools
 
-`https://mcp.scavio.dev/mcp` lists 5 tools, about 5KB, and reaches all 2614 with
+`https://mcp.scavio.dev/mcp` lists 5 tools, about 5KB, and reaches all 2638 with
 them:
 
 | Tool | What it does |
@@ -226,8 +226,8 @@ listed. To limit what can be found and run, add `?mode=search&platforms=costco,k
 
 ### Choosing which tools load
 
-To list tools in full instead, name the platforms you need. Scavio exposes 2614
-tools, and loading all of them costs ~5546KB of `tools/list`: over a million tokens
+To list tools in full instead, name the platforms you need. Scavio exposes 2638
+tools, and loading all of them costs ~5574KB of `tools/list`: over a million tokens
 of context in every session, and more tools than some clients accept. The sizes
 below are measured, not estimated: `npm run toolslist` reproduces them.
 
@@ -236,7 +236,7 @@ below are measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | `default`, or *(unset)* when running locally | Every platform 0.12.x had, plus `extract` and `company` — **162 tools, 139KB** |
-| `all` | every platform — **2614 tools, ~5546KB** |
+| `all` | every platform — **2638 tools, ~5574KB** |
 | `extract,sec,g2` | just those platforms — 19 tools, 22KB |
 | `default,zillow,metaads` | the default set plus two more — 168 tools, 146KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 164 tools, 141KB |
@@ -252,7 +252,7 @@ tells you to call to check the server works.
 
 **Platform keys:** `extract`, `company`, `google`, `chatgpt`, `gemini`, `youtube`, `tiktok`, `instagram`,
 `reddit`, `x`, `linkedin`, `threads`, `kuaishou`, `bluesky`, `lobsters`, `lowendtalk`, `v2ex`, `juejin`, `sspai`, `nodeseek`, `ptt`, `lemmy`, `hackernews`, `stackoverflow`, `deviantart`, `behance`, `dribbble`, `discourse`, `telegram`, `zhihu`, `truthsocial`, `snapchat`, `discord`, `substack`, `medium`, `patreon`, `xiaohongshu`, `wechat`, `wechatchannels`, `tumblr`, `gab`, `mastodon`, `nextdoor`, `vk`, `producthunt`, `toutiao`, `douban`, `amazon`, `walmart`, `ebay`,
-`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `pacsun`, `rackroomshoes`, `scheels`, `farmandfleet`, `tackledirect`, `adidas`, `coach`, `crocs`, `onrunning`, `underarmour`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`, `harleydavidson`, `yeti`, `sharkninja`, `titleist`, `taylormade`, `stoneisland`, `louisvuitton`, `supreme`, `hersheys`, `asics`, `pokemoncenter`, `subito`, `wallapop`, `victoriassecret`, `microsoftstore`, `playstationdirect`, `bhphoto`, `adorama`, `dyson`, `lenovo`, `msi`, `overclockers`, `michaelkors`, `jellycat`, `americaneagle`, `scan`, `lg`, `lululemon`, `woot`, `ugg`, `revolve`, `asus`, `dell`, `corsair`, `canadacomputers`, `ubiquiti`, `sparkfun`, `pishop`, `hpstore`, `verizon`, `canon`, `brother`, `antonline`, `canakit`, `samsung`, `razer`, `onbuy`, `waterstones`, `theworks`, `vidaxl`, `hmv`, `costway`, `overstock`, `kleinanzeigen`, `tradera`, `dhgate`, `londondrugs`, `trademe`, `shoppersdrugmart`, `similarweb`, `shopee`, `temu`,
+`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `pacsun`, `rackroomshoes`, `scheels`, `farmandfleet`, `tackledirect`, `adidas`, `coach`, `crocs`, `onrunning`, `underarmour`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`, `harleydavidson`, `yeti`, `sharkninja`, `titleist`, `taylormade`, `stoneisland`, `louisvuitton`, `supreme`, `hersheys`, `asics`, `pokemoncenter`, `subito`, `wallapop`, `victoriassecret`, `microsoftstore`, `playstationdirect`, `bhphoto`, `adorama`, `dyson`, `lenovo`, `msi`, `overclockers`, `michaelkors`, `jellycat`, `americaneagle`, `scan`, `lg`, `lululemon`, `woot`, `ugg`, `revolve`, `asus`, `dell`, `corsair`, `canadacomputers`, `ubiquiti`, `sparkfun`, `pishop`, `hpstore`, `verizon`, `canon`, `brother`, `antonline`, `canakit`, `samsung`, `razer`, `onbuy`, `waterstones`, `theworks`, `vidaxl`, `hmv`, `costway`, `overstock`, `kleinanzeigen`, `tradera`, `dhgate`, `londondrugs`, `trademe`, `shoppersdrugmart`, `similarweb`, `shopee`, `temu`, `worldmarket`, `skechers`, `pandora`, `bose`, `landsend`, `neimanmarcus`, `ralphlauren`, `columbia`,
 `tripadvisor`, `yelp`, `zillow`, `redfin`, `realtor`, `rightmove`, `rentcom`, `trulia`, `streeteasy`, `rentcafe`, `movoto`, `hotpads`, `apartmentlist`, `compass`, `affordablehousing`, `lennar`, `extraspace`, `publicstorage`, `uhaul`, `indeed`, `glassdoor`,
 `appstore`, `googleplay`, `g2`, `capterra`, `trustpilot`, `goodreads`, `googleads`, `metaads`, `sec`, `companieshouse`
 
@@ -9531,6 +9531,110 @@ Temu API for Temu's US store, prices in USD. See the [Temu API page](https://sca
 
 Platform key `temu`. `price` is the headline price Temu shows, and a variant can cost more. `sold_text` is what Temu shows ("200K+ sold"); `sold_count` is a number read from it and can differ. Nothing found, refused inputs and failed calls are free. A search usually takes 17 to 75 s and a product 5 to 25 s: set a client timeout of 100 s. Not offered: review texts, categories, shop product lists, other countries.
 Scavio is not affiliated with Temu.
+
+### [World Market](https://scavio.dev/docs/worldmarket-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+World Market API for the World Market US store: home decor, furniture, rugs, food and drink. Prices in USD. See the [World Market API page](https://scavio.dev/world-market-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_worldmarket` | Search products: name, brand, prices, colors, badges, image and link, with the total. 60 products a page. Sorts: relevance, top sellers, newest, rating, price. |
+| `get_worldmarket_category` | One category by link or path, with its breadcrumb and subcategories. 60 products a page, same sorts. A top category such as `c/rugs` lists its subcategories and no products. |
+| `get_worldmarket_product` | One product by link or id: prices, availability, description, features, images, colors, rating and the variants the page lists. |
+
+Platform key `worldmarket`. `price` is what the store charges now, `price_max` the top of a range, `regular_price` the struck price. 1 credit per call. Calls usually take 5 to 20 s. Set a client timeout of 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged. Not offered: review texts, store stock, other countries.
+Scavio is not affiliated with World Market.
+
+### [Skechers](https://scavio.dev/docs/skechers-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Skechers API for the Skechers US store: shoes, clothing and accessories. Prices in USD. See the [Skechers API page](https://scavio.dev/skechers-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_skechers` | Search products: name, brand, prices, colors, badges, image and link, with the total. 24 products a page. Sorts: relevance, best sellers, newest, biggest discount, price. Words that match nothing are answered with other products. |
+| `get_skechers_category` | One category by link or path, with its breadcrumb and subcategories. 24 products a page, same sorts. |
+| `get_skechers_product` | One product by link or id: prices, availability, description, features, images, colors, rating and the variants the page lists. `product_id` is the style and its color (`140876_NAT`); variants are the sizes of that color. |
+
+Platform key `skechers`. `price` is what the store charges now, `price_max` the top of a range, `regular_price` the struck price. 1 credit per call. Calls usually take 3 to 14 s. Set a client timeout of 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged. Not offered: review texts, store stock, other countries.
+Scavio is not affiliated with Skechers.
+
+### [Pandora](https://scavio.dev/docs/pandora-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Pandora API for the Pandora US store: jewelry and charms (the jewelry store, not the music service). Prices in USD. See the [Pandora API page](https://scavio.dev/pandora-jewelry-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_pandora` | Search products: name, brand, prices, colors, badges, image and link, with the total. 28 products a page. Sorts: relevance, best sellers, newest, price. `colors` are the metals offered. Words that match nothing are answered with other products. |
+| `get_pandora_category` | One category by link or path, with its breadcrumb and subcategories. 28 products a page, same sorts. |
+| `get_pandora_product` | One product by link or id: prices, availability, description, features, images, colors, rating and the variants the page lists. |
+
+Platform key `pandora`. `price` is what the store charges now, `price_max` the top of a range, `regular_price` the struck price. 1 credit per call. A search or category usually takes 10 to 30 s, a product 2 to 20 s. Set a client timeout of 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged. Not offered: review texts, store stock, other countries.
+Scavio is not affiliated with Pandora.
+
+### [Bose](https://scavio.dev/docs/bose-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Bose API for the Bose US store: headphones, speakers and soundbars (the bose.com store, not speaker control). Prices in USD. See the [Bose API page](https://scavio.dev/bose-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_bose` | Search products: name, brand, prices, colors, badges, image and link, with the total. Up to 46 products a page. Sorts: relevance, name. `total` is given on page 1 only, and a later page can repeat an accessory. |
+| `get_bose_category` | One category by link or path, with its breadcrumb and subcategories. 30 products a page, same sorts. |
+| `get_bose_product` | One product by link or id: prices, availability, description, features, images, colors, rating and the variants the page lists. Only the color the page opens on has a price. |
+
+Platform key `bose`. `price` is what the store charges now, `price_max` the top of a range, `regular_price` the struck price. 2 credits per call. Calls usually take 3 to 27 s. Set a client timeout of 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged. Not offered: review texts, store stock, other countries.
+Scavio is not affiliated with Bose.
+
+### [Lands' End](https://scavio.dev/docs/landsend-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Lands' End API for the Lands' End US store: clothing, swimwear, outerwear and home. Prices in USD. See the [Lands' End API page](https://scavio.dev/lands-end-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_landsend` | Search products: name, brand, prices, colors, badges, image and link, with the total. The first 96 matches by relevance, with no second page and no other order; ratings and `promo_price` come from category and product only. Words that match nothing are answered with other products. |
+| `get_landsend_category` | One category by link or path, with its breadcrumb and subcategories. 48 products a page. Sorts: relevance, newest, price, biggest discount, top rated. |
+| `get_landsend_product` | One product by link or id: prices, availability, description, features, images, colors, rating and the variants the page lists. A product with nothing left to buy has no price and no variants. |
+
+Platform key `landsend`. `price` is what the store charges now, `price_max` the top of a range, `regular_price` the struck price. `promo_price` is the price with the store's current promo code. 1 credit per call. A search usually takes 13 to 30 s, a category or product 10 to 60 s. Set a client timeout of 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged. Not offered: review texts, store stock, other countries.
+Scavio is not affiliated with Lands' End.
+
+### [Neiman Marcus](https://scavio.dev/docs/neimanmarcus-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Neiman Marcus API for the Neiman Marcus US store: designer clothing, shoes, handbags and beauty. Prices in USD. See the [Neiman Marcus API page](https://scavio.dev/neiman-marcus-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_neimanmarcus` | Search products: name, brand, prices, colors, badges, image and link, with the total. 60 products a page. Sorts: relevance, best sellers, newest, price. Misspelled words are corrected. |
+| `get_neimanmarcus_category` | One category by link or path, with its breadcrumb and subcategories. 120 products a page, same sorts. |
+| `get_neimanmarcus_product` | One product by link or id: prices, availability, description, features, images, colors and the variants the page lists. |
+
+Platform key `neimanmarcus`. `price` is what the store charges now, `price_max` the top of a range, `regular_price` the struck price. `promo_price` is the price during the promotion named in `badges`. The site shows no ratings. 1 credit per search or category call, 2 per product. A search or category usually takes 7 to 47 s, a product 2 to 12 s. Set a client timeout of 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged. Not offered: review texts, store stock, other countries.
+Scavio is not affiliated with Neiman Marcus.
+
+### [Ralph Lauren](https://scavio.dev/docs/ralphlauren-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Ralph Lauren API for the Ralph Lauren US store: clothing, shoes, accessories and home. Prices in USD. See the [Ralph Lauren API page](https://scavio.dev/ralph-lauren-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_ralphlauren` | Search products: name, brand, prices, colors, badges, image and link, with the total. 30 products a page. Sorts: relevance, best sellers, newest, price, top rated. |
+| `get_ralphlauren_category` | One category by link or path, with its breadcrumb and subcategories. 30 products a page, same sorts; relevance is the store's top sellers here. |
+| `get_ralphlauren_product` | One product by link or id: prices, availability, description, features, images, colors, rating and the variants the page lists. Variants are the sizes of the color the page opens on; `colors` lists all of them. A collection's price is the range over its pieces, and a piece made to order has no price or variants. |
+
+Platform key `ralphlauren`. `price` is what the store charges now, `price_max` the top of a range, `regular_price` the struck price. 2 credits per call. Calls usually take 7 to 40 s. Set a client timeout of 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged. Not offered: review texts, store stock, other countries.
+Scavio is not affiliated with Ralph Lauren.
+
+### [Columbia Sportswear](https://scavio.dev/docs/columbia-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Columbia Sportswear API for the Columbia Sportswear US store: outerwear, clothing and shoes. Prices in USD. See the [Columbia Sportswear API page](https://scavio.dev/columbia-sportswear-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `search_columbia` | Search products: name, brand, prices, colors, badges, image and link, with the total. The first 47 products of the chosen order, with no second page. Sorts: relevance, newest, price, top rated. |
+| `get_columbia_category` | One category by link or path, with its breadcrumb and subcategories. The first 47 products of the chosen order; use a sort or a subcategory to reach others. |
+| `get_columbia_product` | One product by link or id: prices, availability, description, features, images, colors, rating and the variants the page lists. |
+
+Platform key `columbia`. `price` is what the store charges now, `price_max` the top of a range, `regular_price` the struck price. 2 credits per call. Calls usually take 3 to 24 s. Set a client timeout of 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged. Not offered: review texts, store stock, other countries.
+Scavio is not affiliated with Columbia Sportswear.
 
 ### [Similarweb](https://scavio.dev/docs/similarweb-website?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
