@@ -4782,7 +4782,7 @@ not charged; a not-found is charged.
 
 ### [Kroger](https://scavio.dev/docs/kroger-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
-Kroger, QFC, Fred Meyer, Jay C Food Stores and Smith's grocery data: product search, product detail, store-level prices, stores, category listings, weekly digital deals, digital coupons and search suggestions.
+Kroger, QFC, Fred Meyer, Jay C Food Stores, Smith's, Ralphs and King Soopers grocery data: product search, product detail, store-level prices, stores, category listings, weekly digital deals, digital coupons and search suggestions.
 
 | Tool | Description |
 |------|-------------|
@@ -4792,28 +4792,31 @@ Kroger, QFC, Fred Meyer, Jay C Food Stores and Smith's grocery data: product sea
 | `find_kroger_stores` | Stores near a ZIP or city / address, or one by `store_id`: `location_id`, address, coordinates, hours, departments, pharmacy, fuel center, pickup, delivery, distance |
 | `get_kroger_category` | A category listing by `/pl/` URL or `taxonomy_id`, in the search item shape |
 | `get_kroger_deals` | This week's weekly digital deals (`deals_week` with its end date), in the search item shape |
-| `get_kroger_coupons` | Digital coupons at one store (`store_id` or `zip`), 24 per page, filter by department or text: savings (amount in cents or percent), terms, tags, valid_for, clip_by and expiry dates. Not available for Smith's |
+| `get_kroger_coupons` | Digital coupons at one store (`store_id` or `zip`), 24 per page, filter by department or text: savings (amount in cents or percent), terms, tags, valid_for, clip_by and expiry dates. Not available for Smith's and King Soopers |
 | `get_kroger_suggestions` | Search box suggestions for a partial query |
 
 Platform key `kroger`. 2 credits for `search_kroger` and `get_kroger_product`, 3
-for `get_kroger_prices`, 1 for the rest. Smith's: 2 for `search_kroger`,
+for `get_kroger_prices`, 1 for the rest. Smith's and King Soopers: 2 for `search_kroger`,
 `get_kroger_product`, `find_kroger_stores` and `get_kroger_category`, 4 for
 `get_kroger_prices`, `get_kroger_deals` and `get_kroger_suggestions`. Banners
 (`banner`): `kroger` (kroger.com, default), `qfc` (QFC, qfc.com: Washington and
 Oregon), `fred_meyer` (Fred Meyer, fredmeyer.com: the Pacific Northwest and
 Alaska, grocery plus general merchandise, apparel and home), `jaycfoods` (Jay C
-Food Stores, jaycfoods.com: southern Indiana) and `smiths` (Smith's,
-smithsfoodanddrug.com: Utah, Nevada, New Mexico and nearby states). Smith's
+Food Stores, jaycfoods.com: southern Indiana), `smiths` (Smith's,
+smithsfoodanddrug.com: Utah, Nevada, New Mexico and nearby states), `ralphs`
+(Ralphs, ralphs.com: Southern California) and `king_soopers` (King Soopers,
+kingsoopers.com: Colorado and Cheyenne, Wyoming). Smith's and King Soopers
 coupons are not available: that call is a 400 and is not charged. Other Kroger
-banners (Ralphs, King Soopers, Fry's, Harris Teeter...) are not supported yet.
+banners (Fry's, Dillons, Harris Teeter, City Market...) are not supported yet.
 Prices are integer cents (`price` 399 = $3.99) and differ by banner and by
 store. Search, product, category and deals return the prices of a store the
 site chooses for the request (shown in `store`, it can change between calls);
 for a specific store, get a `location_id` from `find_kroger_stores` and pass it
 as `store_id` to `get_kroger_prices`. QFC store ids start with 705, Fred Meyer
-ids with 701, Smith's ids with 706; 024 ids are Jay C Food Stores or Kroger
-stores, told apart by the store's own record. A QFC, Fred Meyer, Jay C or
-Smith's `store_id` works without `banner`.
+ids with 701, Smith's ids with 706, Ralphs ids with 703, King Soopers ids with
+620; 024 ids are Jay C Food Stores or Kroger stores, told apart by the store's
+own record. City Market ids also start with 620: they are refused, not charged.
+A store id of any of these banners works without `banner`.
 Search, category and deals serve the first page only (up to 24 products) with
 no sort; `page` above 1 is a 400 and is not charged. Ratings are average, count
 and star distribution; review text is not available. Fuel center locations are

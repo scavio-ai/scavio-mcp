@@ -27,7 +27,7 @@ const EXTRA: Record<string, readonly string[]> = {
   gap: ["Old Navy", "Banana Republic", "Athleta"],
   abercrombie: ["Hollister", "Abercrombie"],
   qvc: ["HSN"],
-  kroger: ["Fred Meyer", "QFC", "Smith's"],
+  kroger: ["Fred Meyer", "QFC", "Smith's", "Ralphs", "Ralph's", "King Soopers", "kingsoopers"],
   albertsons: ["Safeway", "Vons"],
   spencers: ["Spirit Halloween"],
   pcexpress: ["Loblaws", "No Frills"],
