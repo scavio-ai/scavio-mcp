@@ -94,6 +94,11 @@ test("platforms= limits what search mode finds and runs", async () => {
   assert.equal(searchScope(" "), undefined);
 });
 
+test("Smith's finds the Kroger tools", async () => {
+  assert.equal(JSON.parse(text(await run("search_tools", { query: "Smith's milk price" }))).tools[0].platform, "kroger");
+  assert.match(text(await run("list_tools", { site: "Smith's" })), /^kroger: /);
+});
+
 test("details return the schema of each tool asked for", async () => {
   const d = JSON.parse(text(await run("get_tool_details", { names: ["search_costco", "nope"] })));
   assert.equal(d.tools[0].input_schema.type, "object");

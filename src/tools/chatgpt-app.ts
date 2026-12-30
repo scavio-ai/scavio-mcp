@@ -110,11 +110,19 @@ interface Definition {
 
 const COSTCO_ITEM_ID = z.string().min(1).max(300).describe("Costco item number or product id, e.g. '100334960', or a costco.com product URL.");
 
+const KROGER_BANNERS = ["kroger", "qfc", "fred_meyer", "jaycfoods"] as const;
+const KROGER_BANNER_TEXT = "The store banner: kroger (kroger.com, default), qfc (QFC, qfc.com: Washington and Oregon), fred_meyer (Fred Meyer, fredmeyer.com: the Pacific Northwest and Alaska, grocery plus general merchandise, apparel and home) or jaycfoods (Jay C Food Stores, jaycfoods.com: southern Indiana).";
+const krogerBanner = () => z.enum(KROGER_BANNERS).optional()
+  .describe(`${KROGER_BANNER_TEXT} Defaults to kroger. Prices differ by banner and by store.`);
+const krogerStoreBanner = () => z.enum(KROGER_BANNERS).optional()
+  .describe(`${KROGER_BANNER_TEXT} Optional with store_id: QFC ids start with 705, Fred Meyer ids with 701; 024 ids are Jay C Food Stores or Kroger stores, told apart by the store's own record; anything else is kroger.`);
+
 /**
  * Broad tools served as OpenAI last approved them. Its daily scan held the later
  * versions for review (Costco include_purchasable, the Jay C banner on Kroger
  * categories; seen 2026-12-18) and kept these live, so serving anything else only
- * leaves a finding open. /mcp has the current versions.
+ * leaves a finding open. /mcp has the current versions. The other Kroger tools stay
+ * as published, without the Smith's banner (2026-12-30).
  */
 const APPROVED_BROAD: Record<string, Definition> = {
   get_costco_product: {
@@ -124,6 +132,57 @@ const APPROVED_BROAD: Record<string, Definition> = {
     params: {
       item_id: COSTCO_ITEM_ID.optional(),
       item_ids: z.array(COSTCO_ITEM_ID).min(1).max(20).optional().describe("Up to 20 ids in one call (us/ca only). Pass item_id or item_ids."),
+    },
+  },
+  search_kroger: {
+    description:
+      "Search Kroger, QFC, Fred Meyer or Jay C Food Stores products by keyword (banner). Returns banner, store, total (all matches, the site counts up to 1000), count and products with upc (for get_kroger_product and get_kroger_prices), name, brand, url, image, price, list_price, promo_price with promo_ends_at, price_display, unit_price_display, nfor / nfor_price (multi-buy), size, in_stock (null when the store has no stock record), stock_level, SNAP eligibility, dietary info, category and rating (average, count, star distribution; no review text). Only the first page (up to 24 products) is available and there is no sort: page above 1 is a 400, not charged. Prices, promotions, stock and aisle are those of the store returned in store (location_id, name, banner, division, store_number, address): a store the site chooses, which can change between calls and cannot be picked here. For one specific store use get_kroger_prices with a store_id from find_kroger_stores. Prices are integer cents (price 399 = $3.99). Failed calls are not charged (they are retried automatically); a not-found is charged.",
+    params: {
+      banner: krogerBanner(),
+    },
+  },
+  get_kroger_product: {
+    description:
+      "One Kroger, QFC, Fred Meyer or Jay C Food Stores product by product_url or upc: the search fields plus description, nutrition facts, ingredients, allergens, images, country of origin, dimensions, weight, dietary flags, the aisle at the store (store_location) and breadcrumbs. Prices, promotions, stock and aisle are those of the store returned in store (location_id, name, banner, division, store_number, address): a store the site chooses, which can change between calls and cannot be picked here. For one specific store use get_kroger_prices with a store_id from find_kroger_stores. Prices are integer cents (price 399 = $3.99). An unknown upc is a charged 404. Failed calls are not charged (they are retried automatically); a not-found is charged.",
+    params: {
+      product_url: z.string().min(1).max(500).optional()
+        .describe("Full or relative product URL on kroger.com, qfc.com, fredmeyer.com or jaycfoods.com (products[].url of search_kroger), e.g. An absolute URL sets the banner; a banner that contradicts its host is a 400."),
+      banner: krogerBanner(),
+    },
+  },
+  get_kroger_prices: {
+    description:
+      "Price, promotion, stock and aisle for 1 to 25 UPCs at one Kroger, QFC, Fred Meyer or Jay C Food Stores store you choose (store_id from find_kroger_stores). The same item is priced differently by banner and by store (Folgers Classic Roast ground coffee: $15.69 at Jay C Food Stores Seymour, IN, $16.99 at Kroger Cincinnati on 2026-11-28). Per UPC: upc, name, brand, size, url, image, price, promo_price, promo_ends_at, on_sale, price_display, unit_price_display, in_stock (null when the store has no stock record), stock_level, quantity (the number the site reports as available; an estimate, not a shelf count), aisle (description, number, side, bay, shelf), fulfillment (pickup, delivery, in_store, ship) and priced_at (the store that priced it). UPCs the site does not know are listed in not_found. Also store (location_id, name, banner, address) and count. Prices are integer cents (price 399 = $3.99). An unknown store_id is a charged 404. Can take up to about a minute. Failed calls are not charged (they are retried automatically); a not-found is charged.",
+    params: {
+      banner: krogerStoreBanner(),
+    },
+  },
+  find_kroger_stores: {
+    description:
+      "Kroger, QFC, Fred Meyer or Jay C Food Stores stores near a ZIP or a city / address (nearest first), or one store by store_id. Send exactly one of zip, query or store_id. Each store: location_id (use it as store_id on get_kroger_prices, get_kroger_coupons and get_kroger_suggestions), banner, type (store or fuel_center), name, store_number, address (line1, city, state, zip), coordinates (lat, lng), phone, timezone, hours, open_24_hours, departments (name, phone, hours), has_pharmacy, has_fuel_center, pickup, delivery and distance_miles. Fuel center locations only, no fuel prices. Partner fuel stations are never returned; other Kroger banners only with include_other_banners. An unknown store_id is a charged 404. Failed calls are not charged (they are retried automatically); a not-found is charged.",
+    params: {
+      banner: krogerStoreBanner(),
+    },
+  },
+  get_kroger_deals: {
+    description:
+      "This week's weekly digital deals of Kroger, QFC, Fred Meyer or Jay C Food Stores: deals_week (id, ends_at: the promotion end most deal items share) and banner, store, total (all matches, the site counts up to 1000), count and products with upc (for get_kroger_product and get_kroger_prices), name, brand, url, image, price, list_price, promo_price with promo_ends_at, price_display, unit_price_display, nfor / nfor_price (multi-buy), size, in_stock (null when the store has no stock record), stock_level, SNAP eligibility, dietary info, category and rating (average, count, star distribution; no review text). Only the first page (up to 24 products) is available and there is no sort: page above 1 is a 400, not charged. Items on a store promotion carry promo_price and promo_ends_at; items whose deal is a digital coupon show the shelf price (the coupon and its deal price are in get_kroger_coupons, tag Weekly Digital Deals). Prices, promotions, stock and aisle are those of the store returned in store (location_id, name, banner, division, store_number, address): a store the site chooses, which can change between calls and cannot be picked here. For one specific store use get_kroger_prices with a store_id from find_kroger_stores. Prices are integer cents (price 399 = $3.99). The printed weekly ad circular is not available. Failed calls are not charged (they are retried automatically); a not-found is charged.",
+    params: {
+      banner: krogerBanner(),
+    },
+  },
+  get_kroger_coupons: {
+    description:
+      "The digital coupons offered at one Kroger, QFC, Fred Meyer or Jay C Food Stores store (store_id, or the banner's store nearest a zip; send one, not both), 24 per page, optionally one department (category) or a text match (query). Each coupon: id, brand, title, description, details (the terms), savings (type amount_off / percent_off / price / free_item / other, amount in cents, percent), type, min_quantity, categories, tags (Weekly Digital Deals, Delivery Only...), valid_for (pickup, delivery, in_store), max_redemptions, starts_at, clip_by, expires_at (YYYY-MM-DD) and image. Also store, page, page_size, count, total_at_store (before any filter), has_more and the categories to filter on. Listing only: coupons are not clipped and no account is used. Failed calls are not charged (they are retried automatically); a not-found is charged.",
+    params: {
+      banner: krogerStoreBanner(),
+    },
+  },
+  get_kroger_suggestions: {
+    description:
+      "Kroger, QFC, Fred Meyer or Jay C Food Stores search box suggestions for a partial query: suggestions (text, type), count and the store they were asked for. Without store_id the banner's store nearest a representative ZIP is used (Kroger 45202 Cincinnati, QFC 98101 Seattle, Fred Meyer 97201 Portland, Jay C Food Stores 47274 Seymour, IN). Failed calls are not charged (they are retried automatically); a not-found is charged.",
+    params: {
+      banner: krogerStoreBanner(),
     },
   },
   get_kroger_category: {
