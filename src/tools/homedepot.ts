@@ -130,12 +130,16 @@ export function registerHomeDepotTools(server: McpServer, getClient: () => Scavi
 
   server.tool(
     "get_home_depot_availability",
-    `One Home Depot item at a store. us: price, promotions and pickup stock at store_id, and/or delivery options, dates and charges to zip (pass either or both). ca (Home Depot Canada): store_id required; the store's price, exact store_units, aisle, bay, online units (zip is a 400: no delivery quotes for Canada). When Home Depot Canada has no store record for an existing item: unbilled 502. 2 credits us, 1 ca.`,
+    `Home Depot price and stock at stores. us: price, promotions and pickup stock at store_id, and/or delivery options, dates and charges to zip (pass either or both). Up to 15 items (item_ids) at up to 10 stores (store_ids) in one call: results has one entry per item and store, plus not_found and failed_store_ids. ca (Home Depot Canada): store_id required; the store's price, exact store_units, aisle, bay, online units (zip is a 400: no delivery quotes for Canada). When Home Depot Canada has no store record for an existing item: unbilled 502. us 2 credits per store for every 5 items (a store that could not be read is free), 1 ca.`,
     {
-      item_id: z.string().min(1)
-        .describe("Item id, e.g. '206566893', or homedepot.com URL; for ca a 10-digit id, e.g. '1001769719', or homedepot.ca link."),
+      item_id: z.string().min(1).optional()
+        .describe("Item id, e.g. '206566893', or homedepot.com URL; for ca a 10-digit id, e.g. '1001769719', or homedepot.ca link. Pass item_id or item_ids."),
+      item_ids: z.array(z.string().min(1)).min(1).max(15).optional()
+        .describe("us only: up to 15 item ids or URLs in one call, instead of item_id."),
       store_id: z.string().min(1).max(10).optional()
         .describe("Store number from get_home_depot_stores, e.g. '4702' (us) or '7076' (ca). Required for ca."),
+      store_ids: z.array(z.string().min(1).max(10)).min(1).max(10).optional()
+        .describe("us only: up to 10 store numbers in one call, instead of store_id; every item is checked at every store."),
       zip: z.string().optional()
         .describe("us only: 5-digit ZIP to quote delivery to, e.g. '98101'."),
       country: country(),

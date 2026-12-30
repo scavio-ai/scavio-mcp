@@ -212,6 +212,11 @@ export const CHATGPT_ADDED: Record<string, Definition> = {
   get_home_depot_availability: {
     description:
       "Check one Home Depot item at a store. US: price, promotions and pickup stock at store_id, and/or delivery options, dates and charges to a zip (pass either or both). Canada (country 'ca'): store_id is required; returns the store's price, units in the store, aisle, bay and online units; zip is not accepted.",
+    // Several items and stores in one call came after the review.
+    hide: ["item_ids", "store_ids"],
+    params: {
+      item_id: z.string().min(1).describe("Item id, e.g. '206566893', or homedepot.com URL; for ca a 10-digit id, e.g. '1001769719', or homedepot.ca link."),
+    },
   },
   // Both searches: the full filter sets were held by OpenAI's scan (2026-12-18), so only the common filters are offered.
   search_mercadolibre: {

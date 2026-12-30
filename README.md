@@ -1196,7 +1196,7 @@ Platform key `douban`. Credits per call: `get_douban_subject_comments`, `get_dou
 | `get_home_depot_product` | Full item detail: pricing, media, spec table, dimensions, documents, return policy; for Canada a store's price next to the online price |
 | `get_home_depot_reviews` | Full review bodies, rating distribution, per-attribute ratings, seller responses; for Canada the first 8 reviews and the first page of questions |
 | `get_home_depot_stores` | Stores near a ZIP, city or address (US) or a postal code, city or latitude / longitude (`country: "ca"`): store number, address, coordinates, hours, services |
-| `get_home_depot_availability` | One item at a store: price, promotions and pickup stock at `store_id`, delivery to a `zip` (US); for Canada the store's price, exact units, aisle and bay (`store_id` required) |
+| `get_home_depot_availability` | Price, promotions and pickup stock at `store_id`, delivery to a `zip` (US); up to 15 items (`item_ids`) at up to 10 stores (`store_ids`) in one call; for Canada the store's price, exact units, aisle and bay (`store_id` required) |
 | `get_home_depot_shipping` | US only: every delivery option for an item to a ZIP for a quantity: charge, dates, delivery level, states it will not ship to |
 | `get_home_depot_category` | Home Depot Canada only: one category or collection page by `category_id`, priced at a store |
 | `get_home_depot_categories` | Home Depot Canada only: the department tree and the current event and collection pages |
@@ -1204,7 +1204,7 @@ Platform key `douban`. Credits per call: `get_douban_subject_comments`, `get_dou
 | `get_home_depot_store` | Home Depot Canada only: one store with address, services, 7 dated days of hours and nearby stores |
 | `get_home_depot_suggestions` | Home Depot Canada only: search-box keyword suggestions |
 
-US (homedepot.com, the default): 2 credits per call, `get_home_depot_shipping` 4. Search page size is fixed at 12 and cannot be changed. Reviews return 30 per page; `total_pages` is the last page that exists and asking past it is a 404.
+US (homedepot.com, the default): 2 credits per call, `get_home_depot_shipping` 4, `get_home_depot_availability` with several items or stores 2 per store for every 5 items. Search page size is fixed at 12 and cannot be changed. Reviews return 30 per page; `total_pages` is the last page that exists and asking past it is a 404.
 
 **Home Depot Canada** (homedepot.ca, The Home Depot's Canadian store: 182 stores in 10 provinces): pass `country: "ca"` to `search_home_depot`, `get_home_depot_product`, `get_home_depot_reviews`, `get_home_depot_stores` and `get_home_depot_availability`; the five Canada-only tools need no country. `get_home_depot_shipping` with `country: "ca"` is a 400, not charged (no delivery quotes for Canada). 1 credit per call on every Canada tool. Prices in CAD as Home Depot Canada gives them; `language: "fr"` returns French names and links (same ids and prices). Search and category take `store_id` (default store 7274; `data.store` says which), 1-40 products a page, the sorts `best_match`, `price_low`, `price_high` and `top_rated` (`top_sellers` is a 400 for Canada), facet `filters` (from `include_facets`) and `deals` (`special_buy`, `new_lower_price`, `savings`, `clearance`). Every product carries `store_units` (exact units at that store) and aisle / bay.
 
