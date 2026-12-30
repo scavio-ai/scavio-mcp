@@ -170,7 +170,7 @@ export function registerYoutubeTools(server: McpServer, getClient: () => ScavioC
 
   server.tool(
     "get_youtube_transcript",
-    `Get a YouTube video's transcript/captions. 5 credits.`,
+    `Get a YouTube video's transcript/captions. 5 credits (12 from January 31, 2027).`,
     {
       video_id: z.string()
         .describe("Video ID or watch URL."),
@@ -229,7 +229,7 @@ export function registerYoutubeTools(server: McpServer, getClient: () => ScavioC
 
   server.tool(
     "get_youtube_channel",
-    `Get a YouTube channel's profile. 1 credit.`,
+    `Get a YouTube channel's profile. 1 credit (3 from January 31, 2027).`,
     {
       channel_id: z.string()
         .describe("Channel ID, @handle, or channel URL."),
@@ -320,7 +320,7 @@ export function registerYoutubeTools(server: McpServer, getClient: () => ScavioC
 
   server.tool(
     "get_youtube_streams",
-    `Get direct media stream URLs for a YouTube video. 3 credits.`,
+    `Get direct media stream URLs for a YouTube video. 3 credits (6 from January 31, 2027).`,
     {
       video_id: z.string()
         .describe("Video ID or watch URL."),

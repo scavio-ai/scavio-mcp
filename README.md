@@ -313,7 +313,7 @@ ChatGPT, Claude and other AI app directories keep v1 for now. Older versions of 
 package call v1: the endpoints that v2 replaces work there until March 22, 2027. Field by field:
 [v1 to v2 migration](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
 
-These tools have no v2 and keep their v1 path, inputs and price, with no end date:
+These tools have no v2 and keep their v1 path and inputs, with no end date:
 `get_youtube_channel_shorts`, `get_youtube_streams`, `get_tiktok_hashtag_videos`, `get_tiktok_user_followers`, `get_tiktok_trending_searches`, `get_tiktok_trending_videos`, `search_tiktok_music`, `get_tiktok_music_chart`, `get_tiktok_user_similar`, `get_tiktok_user_region`, `get_tiktok_ad`, `search_tiktok_ads`, `get_tiktok_shop_search_suggestions`, `get_tiktok_shop_product`, `get_instagram_user_tagged`, `search_instagram_users`, `search_instagram_hashtags`, `search_instagram_reels`, `search_instagram_music`, `search_instagram_locations`, `get_instagram_user_similar`, `get_reddit_user_comments`, `search_reddit_comments`, `search_reddit_subreddits`, `get_tweet_comments`, `get_tweet_retweeters`, `get_x_user_replies`, `get_x_user_followers`, `get_x_user_followings`, `search_x_communities`, `get_kuaishou_profile`, `resolve_kuaishou_user`, `get_kuaishou_video_comments`, `get_kuaishou_comment_replies`, `get_kuaishou_videos_batch`, `search_kuaishou_live`, `get_kuaishou_tag_feed`, `get_douyin_hashtag`, `get_douyin_hashtag_videos`, `get_douyin_live_room`, `search_douyin_hashtags`, `search_douyin_live`, `search_douyin_users`, `get_douyin_user_followers`, `get_douyin_user_following`, `get_douyin_user_likes`, `get_douyin_user_live`, `get_douyin_video_statistics`.
 
 ### Upgrading from 0.12.x
@@ -336,6 +336,9 @@ parameter is now `today` or `tomorrow` with no default.
 ---
 
 ## Available Tools
+
+140 endpoints have a new price from January 31, 2027. The affected sections and tool
+descriptions state both prices, as "1 credit (2 from January 31, 2027)".
 
 Every tool costs 1 credit per call unless its section says otherwise. Several
 platforms price per endpoint (YouTube, Instagram, LinkedIn, Kuaishou) or per
@@ -487,8 +490,9 @@ Docs: [ChatGPT](https://scavio.dev/docs/chatgpt-api?utm_source=npm-mcp&utm_mediu
 | `get_youtube_community_post` | Get one community post: text, author, likes, images, comments cursor |
 | `get_youtube_community_post_comments` | Get comments on a community post with pagination |
 
-Credit cost varies: `get_youtube_transcript` costs 5, `get_youtube_streams` 3,
-`search_youtube` and `search_youtube_shorts` 2, and every other YouTube tool 1.
+Credit cost varies: `get_youtube_transcript` costs 5, `get_youtube_streams` 3 (6 from January 31, 2027),
+`search_youtube` and `search_youtube_shorts` 2, `get_youtube_channel_videos` 1 (2 from January 31, 2027),
+and every other YouTube tool 1.
 `get_youtube_related` is a single page. In `search_youtube`, `sort_by` cannot be combined
 with `upload_date` or `type: "channel"`.
 
@@ -602,9 +606,9 @@ description and return TikTok's own payload shape: use the string forms of large
 | `get_instagram_user_similar` | Get accounts similar to a creator |
 | `get_instagram_post_likers` | Get accounts that liked a post (about 100), plus its total like count |
 
-Instagram is priced per endpoint: `get_instagram_profile`, `get_instagram_user_reels`,
-`get_instagram_user_tagged` and `get_instagram_music_posts` cost 1 credit (tagged costs 2 the
-first time a username is looked up), and the other tools cost 2. `search_instagram_users`
+Instagram is priced per endpoint: `get_instagram_profile`, `get_instagram_user_tagged` and
+`get_instagram_music_posts` cost 1 credit (tagged costs 2 the first time a username is looked
+up), `get_instagram_user_reels` costs 1 credit (2 from January 31, 2027), and the other tools cost 2. `search_instagram_users`
 and `search_instagram_hashtags` cost 8 when you pass a `cursor` for the next page. `credits_used` in the response is always
 the exact charge.
 
@@ -672,9 +676,10 @@ comes back empty.
 
 All take a vanity handle, slug or id, or a full LinkedIn URL. Credit cost varies:
 `get_linkedin_person`, `get_linkedin_person_about`, `get_linkedin_company` and
-`get_linkedin_post` cost 1; `get_linkedin_person_posts`,
+`get_linkedin_post` cost 1 (12 from January 31, 2027); `get_linkedin_person_posts`,
 `get_linkedin_company_posts`, `search_linkedin_jobs` and
-`get_linkedin_post_comments` cost 10 per page; `get_linkedin_job` costs 30.
+`get_linkedin_post_comments` cost 10 per page (72 from January 31, 2027);
+`get_linkedin_job` costs 30 (72 from January 31, 2027).
 
 Member contact info, the company employee directory, per-company job listings,
 people search and post search are no longer available, so those five tools were
@@ -686,7 +691,7 @@ name substitutes for per-company listings.
 
 | Tool | Description |
 |------|-------------|
-| `search_tiktok_shop` | Search TikTok Shop products by keyword (US catalog, with prices) |
+| `search_tiktok_shop` | Search TikTok Shop products by keyword (US catalog, with prices). 1 credit (2 from January 31, 2027) |
 | `get_tiktok_shop_search_suggestions` | Keyword autocomplete for a partial query, 8 regions |
 | `get_tiktok_shop_product` | Full product detail (no price; ~44% of search IDs resolve) |
 | `get_tiktok_shop_product_reviews` | Product reviews, 20 per page, the first 100 |
@@ -724,7 +729,7 @@ at least one review.
 | Tool | Description |
 |------|-------------|
 | `get_kuaishou_profile` | Profile details for a Kuaishou user (10 credits) |
-| `get_kuaishou_user_posts` | A user's videos, newest first, up to 90 |
+| `get_kuaishou_user_posts` | A user's videos, newest first, up to 90 (1 credit, 2 from January 31, 2027) |
 | `get_kuaishou_user_live` | A user's current live-stream status |
 | `resolve_kuaishou_user` | Turn a Kuaishou share link into a user id |
 | `get_kuaishou_video` | A single video by photo id or URL (2 credits) |
@@ -738,7 +743,7 @@ at least one review.
 | `get_kuaishou_tag_feed` | Posts under a hashtag, cursor-paginated |
 | `get_kuaishou_trending` | Hot, live, shopping and brand leaderboards |
 
-Kuaishou is priced per endpoint, not at a flat rate: `get_kuaishou_profile` and all four search tools cost 10, `get_kuaishou_video` 2, `get_kuaishou_videos_batch` 40, and every other tool 1.
+Kuaishou is priced per endpoint, not at a flat rate: `get_kuaishou_profile` and all four search tools cost 10, `get_kuaishou_video` 2, `get_kuaishou_videos_batch` 40, `get_kuaishou_user_posts` 1 (2 from January 31, 2027), and every other tool 1.
 
 ### [Bluesky](https://scavio.dev/bluesky-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -751,7 +756,7 @@ Kuaishou is priced per endpoint, not at a flat rate: `get_kuaishou_profile` and 
 | `search_bluesky_users` | Accounts that match a keyword, 20 a page |
 | `get_bluesky_post_thread` | A post and its replies |
 
-Platform key `bluesky`. Every tool costs 1 credit per call.
+Platform key `bluesky`. Credits per call: `get_bluesky_post_thread` 1 (3 from January 31, 2027); every other tool 1 (2 from January 31, 2027).
 
 ### [Lobsters](https://scavio.dev/lobsters-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -765,7 +770,7 @@ Platform key `bluesky`. Every tool costs 1 credit per call.
 | `get_lobsters_post_comments` | Every comment on a Lobsters story in one answer, in page order |
 | `get_lobsters_profile` | A Lobsters user: name, avatar and profile link |
 
-Platform key `lobsters`. Credits per call: `get_lobsters_tags` 2; every other tool 1.
+Platform key `lobsters`. Credits per call: `get_lobsters_tags` 2 (5 from January 31, 2027); every other tool 1.
 
 ### [LowEndTalk](https://scavio.dev/lowendtalk-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -786,7 +791,7 @@ Platform key `lowendtalk`. Every tool costs 1 credit per call.
 | `get_v2ex_post` | One V2EX topic: title, full text, node, author, reply count, and when it was posted and last edited |
 | `get_v2ex_profile` | A V2EX member: member number, avatar and join date |
 
-Platform key `v2ex`. Credits per call: `get_v2ex_post` 1; `get_v2ex_profile` 4; `get_v2ex_node_posts` 6; every other tool 5.
+Platform key `v2ex`. Credits per call: `get_v2ex_post` 1; `get_v2ex_profile` 4 (9 from January 31, 2027); `get_v2ex_node_posts` 6 (12 from January 31, 2027); every other tool 5 (11 from January 31, 2027).
 
 ### [Juejin](https://scavio.dev/juejin-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -794,7 +799,7 @@ Platform key `v2ex`. Credits per call: `get_v2ex_post` 1; `get_v2ex_profile` 4; 
 |------|-------------|
 | `get_juejin_recommended` | Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 at a time: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts |
 
-Platform key `juejin`. Every tool costs 10 credits per call.
+Platform key `juejin`. Every tool costs 10 credits (21 from January 31, 2027) per call.
 
 ### [SSPAI](https://scavio.dev/sspai-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -802,7 +807,7 @@ Platform key `juejin`. Every tool costs 10 credits per call.
 |------|-------------|
 | `get_sspai_recommended` | Articles recommended on the front page of SSPAI, a Chinese site about apps, devices and productivity, about 10 a page: title, excerpt, author, cover, like and comment counts, and whether the article is free to read |
 
-Platform key `sspai`. Every tool costs 6 credits per call.
+Platform key `sspai`. Every tool costs 6 credits (12 from January 31, 2027) per call.
 
 ### [NodeSeek](https://scavio.dev/nodeseek-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -814,7 +819,7 @@ Platform key `sspai`. Every tool costs 6 credits per call.
 | `get_nodeseek_post_comments` | Replies to a NodeSeek post in floor order, up to 10 a page, with the text, like count and author |
 | `get_nodeseek_profile` | A NodeSeek user by number: name, bio, level, coin and stardust balances, post, comment, follower and following counts, roles and join date |
 
-Platform key `nodeseek`. Credits per call: `get_nodeseek_profile` 4; every other tool 1.
+Platform key `nodeseek`. Credits per call: `get_nodeseek_profile` 4 (9 from January 31, 2027); every other tool 1.
 
 ### [PTT](https://scavio.dev/ptt-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -827,7 +832,7 @@ Platform key `nodeseek`. Credits per call: `get_nodeseek_profile` 4; every other
 | `get_ptt_trending_boards` | PTT's busiest boards right now, up to 128 in one answer, by the number of people online |
 | `get_ptt_board_directory` | One level of PTT's board directory |
 
-Platform key `ptt`. Credits per call: `get_ptt_post`, `get_ptt_post_comments` 1; `get_ptt_trending_boards`, `get_ptt_board_directory` 2; every other tool 9.
+Platform key `ptt`. Credits per call: `get_ptt_post`, `get_ptt_post_comments` 1; `get_ptt_trending_boards`, `get_ptt_board_directory` 2 (5 from January 31, 2027); every other tool 9 (19 from January 31, 2027).
 
 ### [Lemmy](https://scavio.dev/lemmy-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -838,7 +843,7 @@ Platform key `ptt`. Credits per call: `get_ptt_post`, `get_ptt_post_comments` 1;
 | `get_lemmy_community_posts` | Posts of one community, 20 a page, with score, votes and comment count |
 | `get_lemmy_community_comments` | Comments on the posts of one community, 10 a page |
 
-Platform key `lemmy`. Every tool costs 1 credit per call.
+Platform key `lemmy`. Every tool costs 1 credit (2 from January 31, 2027) per call.
 
 ### [Hacker News](https://scavio.dev/hackernews-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -851,7 +856,7 @@ Platform key `lemmy`. Every tool costs 1 credit per call.
 | `get_hackernews_post_comments` | The comments of a story in thread order, 100 a page |
 | `get_hackernews_profile` | A Hacker News user: karma and the text of the profile |
 
-Platform key `hackernews`. Credits per call: `get_hackernews_profile` 1; `get_hackernews_front_page` 4; `get_hackernews_post_comments` 10; every other tool 3.
+Platform key `hackernews`. Credits per call: `get_hackernews_profile` 1; `get_hackernews_front_page` 4 (8 from January 31, 2027); `get_hackernews_post_comments` 10 (21 from January 31, 2027); every other tool 3 (6 from January 31, 2027).
 
 ### [Stack Overflow](https://scavio.dev/stackoverflow-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -863,7 +868,7 @@ Platform key `hackernews`. Credits per call: `get_hackernews_profile` 1; `get_ha
 | `get_stackoverflow_post_answers` | The answers to a question with their full text, 20 a page, highest score first unless sort says otherwise |
 | `get_stackoverflow_profile` | A user: reputation, gold, silver and bronze badges, location, website and when the account was created |
 
-Platform key `stackoverflow`. Credits per call: `get_stackoverflow_post` 1; `get_stackoverflow_profile` 4; `get_stackoverflow_post_answers` 9; every other tool 3.
+Platform key `stackoverflow`. Credits per call: `get_stackoverflow_post` 1; `get_stackoverflow_profile` 4 (9 from January 31, 2027); `get_stackoverflow_post_answers` 9 (19 from January 31, 2027); every other tool 3 (6 from January 31, 2027).
 
 ### [DeviantArt](https://scavio.dev/deviantart-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -875,7 +880,7 @@ Platform key `stackoverflow`. Credits per call: `get_stackoverflow_post` 1; `get
 | `get_deviantart_post` | One work: image links, size, tags, content rating, and view, favorite, comment and download counts |
 | `get_deviantart_profile` | An artist or group: tagline, avatar, watcher, watching and work counts, page views, favorites and when the account was created |
 
-Platform key `deviantart`. Credits per call: `get_deviantart_post`, `get_deviantart_profile` 2; every other tool 1.
+Platform key `deviantart`. Credits per call: `get_deviantart_post`, `get_deviantart_profile` 2 (4 from January 31, 2027); every other tool 1 (2 from January 31, 2027).
 
 ### [Behance](https://scavio.dev/behance-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -883,7 +888,7 @@ Platform key `deviantart`. Credits per call: `get_deviantart_post`, `get_deviant
 |------|-------------|
 | `search_behance_users` | Designers, studios and other creatives that match a keyword (a name or a field of work), 20 a page, with location, company, social links, and follower, appreciation and view counts |
 
-Platform key `behance`. Every tool costs 1 credit per call.
+Platform key `behance`. Every tool costs 1 credit (2 from January 31, 2027) per call.
 
 ### [Dribbble](https://scavio.dev/dribbble-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -893,7 +898,7 @@ Platform key `behance`. Every tool costs 1 credit per call.
 | `search_dribbble_designers` | Designers and studios for hire, up to 30 a page, by specialty, location, rating and budget, with rating, review count, starting price and response time |
 | `get_dribbble_profile` | A designer or studio: name, bio, avatar, location, follower count and rating, where the profile shows them |
 
-Platform key `dribbble`. Credits per call: `get_dribbble_profile` 3; every other tool 1.
+Platform key `dribbble`. Credits per call: `get_dribbble_profile` 3 (6 from January 31, 2027); every other tool 1 (2 from January 31, 2027).
 
 ### [Discourse](https://scavio.dev/discourse-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -903,7 +908,7 @@ Platform key `dribbble`. Credits per call: `get_dribbble_profile` 3; every other
 | `search_discourse` | Posts and replies that match a keyword on one of the four forums, 50 a page, with the matching excerpt and the topic each belongs to |
 | `get_discourse_topic` | A topic with its view, reply and like counts and its first posts in full text, up to 20 |
 
-Platform key `discourse`. Credits per call: `get_discourse_topic` 3; `search_discourse` 6; every other tool 7.
+Platform key `discourse`. Credits per call: `get_discourse_topic` 3 (5 from January 31, 2027); `search_discourse` 6 (13 from January 31, 2027); every other tool 7 (14 from January 31, 2027).
 
 ### [Telegram](https://scavio.dev/telegram-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -964,7 +969,7 @@ Platform key `zhihu`. Every tool costs 1 credit per call.
 | `get_truthsocial_post` | One post by link: text, author, like, repost and reply counts, hashtags and media links |
 | `get_truthsocial_trending` | Posts trending on Truth Social now, 20 a page, with their authors and like, repost and reply counts |
 
-Platform key `truthsocial`. Every tool costs 1 credit per call.
+Platform key `truthsocial`. Every tool costs 1 credit (2 from January 31, 2027) per call.
 
 ### [Snapchat](https://scavio.dev/snapchat-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -975,7 +980,7 @@ Platform key `truthsocial`. Every tool costs 1 credit per call.
 | `get_snapchat_user_posts` | The latest Spotlight videos on a profile in one answer, newest first, with description, date, media links and view counts where Snapchat shows them |
 | `get_snapchat_post` | One Spotlight video by link: text, hashtags, view and share counts, duration, date, author and media links |
 
-Platform key `snapchat`. Every tool costs 1 credit per call.
+Platform key `snapchat`. Every tool costs 1 credit (2 from January 31, 2027) per call.
 
 ### [Discord](https://scavio.dev/discord-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -985,7 +990,7 @@ Platform key `snapchat`. Every tool costs 1 credit per call.
 | `get_discord_server` | One public server by invite code or invite link: member and online counts, description, boosts, feature flags, images and the channel the invite opens |
 | `get_discord_server_widget` | The public widget of a server by its id: how many members are online, the public voice channels and an instant invite link |
 
-Platform key `discord`. Credits per call: `get_discord_server_widget` 3; every other tool 1.
+Platform key `discord`. Credits per call: `get_discord_server` 1; `get_discord_server_widget` 3 (5 from January 31, 2027); every other tool 1 (2 from January 31, 2027).
 
 ### [Substack](https://scavio.dev/substack-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -999,7 +1004,7 @@ Platform key `discord`. Credits per call: `get_discord_server_widget` 3; every o
 | `get_substack_post_comments` | Comments and replies on a post, 20 a page |
 | `get_substack_user_notes` | A writer's Notes feed, newest first, 25 a page: their short notes and the posts they restacked |
 
-Platform key `substack`. Credits per call: `search_substack_posts` 2; every other tool 1.
+Platform key `substack`. Credits per call: `search_substack_posts` 2; every other tool 1 (2 from January 31, 2027).
 
 ### [Medium](https://scavio.dev/medium-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -1013,7 +1018,7 @@ Platform key `substack`. Credits per call: `search_substack_posts` 2; every othe
 | `search_medium_tags` | Medium tags that match a keyword, 10 a page, with follower and story counts |
 | `get_medium_post` | One Medium story by link: full text, tags, clap, clapper and response counts, word count, author and publication |
 
-Platform key `medium`. Credits per call: `get_medium_user_posts`, `get_medium_publication_posts`, `get_medium_tag_posts` 1; `get_medium_publication` 4; every other tool 2.
+Platform key `medium`. Credits per call: `get_medium_profile`, `get_medium_post` 2; `search_medium_tags` 2 (5 from January 31, 2027); `get_medium_publication` 4 (9 from January 31, 2027); every other tool 1 (2 from January 31, 2027).
 
 ### [Patreon](https://scavio.dev/patreon-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -1023,7 +1028,7 @@ Platform key `medium`. Credits per call: `get_medium_user_posts`, `get_medium_pu
 | `get_patreon_user_posts` | A creator's posts, newest first, 20 a page: title, type, like and comment counts, date and link |
 | `get_patreon_top_creators` | The creators with the most patrons in a category, or across Patreon with top-1000, 20 a page: rank, patron count, tagline and launch date |
 
-Platform key `patreon`. Every tool costs 1 credit per call.
+Platform key `patreon`. Every tool costs 1 credit (2 from January 31, 2027) per call.
 
 ### [Xiaohongshu](https://scavio.dev/xiaohongshu-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -1048,7 +1053,7 @@ Platform key `patreon`. Every tool costs 1 credit per call.
 | `get_xiaohongshu_product` | One product in the Xiaohongshu shop: price, stock, units sold, category, images, attributes, and the shop with its rating and sales |
 | `get_xiaohongshu_product_reviews` | Buyer reviews of a product, 20 a page, with product, service and delivery ratings, text, images, tags and the variant bought |
 
-Platform key `xiaohongshu`. Every tool costs 4 credits per call.
+Platform key `xiaohongshu`. Every tool costs 4 credits (8 from January 31, 2027) per call.
 
 ### [WeChat Official Accounts](https://scavio.dev/wechat-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -1063,7 +1068,7 @@ Platform key `xiaohongshu`. Every tool costs 4 credits per call.
 | `get_wechat_article_comments` | The comments shown under an article, up to 260 in one answer, with like and reply counts, date and the commenter's country and province |
 | `get_wechat_comment_replies` | Replies to one comment under an article, with like count, date and the author's country and province |
 
-Platform key `wechat`. Credits per call: `get_wechat_article`, `get_wechat_article_metrics` 4; `get_wechat_article_comments`, `get_wechat_comment_replies` 5; every other tool 6.
+Platform key `wechat`. Credits per call: `get_wechat_article`, `get_wechat_article_metrics` 4 (8 from January 31, 2027); `get_wechat_article_comments`, `get_wechat_comment_replies` 5 (10 from January 31, 2027); every other tool 6 (12 from January 31, 2027).
 
 ### [WeChat Channels](https://scavio.dev/wechat-channels-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -1073,7 +1078,7 @@ Platform key `wechat`. Credits per call: `get_wechat_article`, `get_wechat_artic
 | `get_wechat_channels_video` | One WeChat Channels video: title, description, cover, length, size, author, and like, favorite, share and comment counts |
 | `get_wechat_channels_video_comments` | Top-level comments on a WeChat Channels video, up to 25 a page, with like count, date and the commenter's region |
 
-Platform key `wechatchannels`. Credits per call: `get_wechat_channels_video` 5; every other tool 6.
+Platform key `wechatchannels`. Credits per call: `get_wechat_channels_video` 5 (10 from January 31, 2027); every other tool 6 (12 from January 31, 2027).
 
 ### [Tumblr](https://scavio.dev/tumblr-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -1083,7 +1088,7 @@ Platform key `wechatchannels`. Credits per call: `get_wechat_channels_video` 5; 
 | `get_tumblr_user_posts` | A blog's posts, newest first, up to 20 a page, with full text, tags, type and note count |
 | `get_tumblr_tag_posts` | Public posts that carry a tag, newest first, up to 20 a page, with full text, tags, type and note count |
 
-Platform key `tumblr`. Credits per call: `get_tumblr_profile` 1; every other tool 9.
+Platform key `tumblr`. Credits per call: `get_tumblr_profile` 1 (2 from January 31, 2027); every other tool 9 (19 from January 31, 2027).
 
 ### [Gab](https://scavio.dev/gab-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -1094,7 +1099,7 @@ Platform key `tumblr`. Credits per call: `get_tumblr_profile` 1; every other too
 | `get_gab_post` | One Gab post: text, media, author, and like, repost and reply counts |
 | `get_gab_post_comments` | Replies to a Gab post, up to 20, with their like, repost and reply counts |
 
-Platform key `gab`. Every tool costs 1 credit per call.
+Platform key `gab`. Every tool costs 1 credit (2 from January 31, 2027) per call.
 
 ### [Mastodon](https://scavio.dev/mastodon-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -1105,7 +1110,7 @@ Platform key `gab`. Every tool costs 1 credit per call.
 | `get_mastodon_trending` | Posts trending on a Mastodon server now, up to 20 a page, with like, reblog and reply counts |
 | `get_mastodon_timeline` | The newest public posts a server sees, its own and those of other servers, 20 a page |
 
-Platform key `mastodon`. Every tool costs 1 credit per call.
+Platform key `mastodon`. Every tool costs 1 credit (2 from January 31, 2027) per call.
 
 ### [Nextdoor](https://scavio.dev/nextdoor-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -1114,7 +1119,7 @@ Platform key `mastodon`. Every tool costs 1 credit per call.
 | `get_nextdoor_profile` | A public Nextdoor page of a city, a neighborhood or a public agency such as a police department |
 | `get_nextdoor_city_neighborhoods` | The neighborhoods of a city on Nextdoor with their page links, in alphabetical order, 25 a page |
 
-Platform key `nextdoor`. Every tool costs 1 credit per call.
+Platform key `nextdoor`. Every tool costs 1 credit (2 from January 31, 2027) per call.
 
 ### [VK](https://scavio.dev/vk-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -1123,7 +1128,7 @@ Platform key `nextdoor`. Every tool costs 1 credit per call.
 | `get_vk_user_posts` | Posts on the public wall of a VK community or user, up to 20, with like, comment, repost and view counts |
 | `get_vk_community` | A public VK community: name, description, subscriber count, avatar and cover image |
 
-Platform key `vk`. Credits per call: `get_vk_community` 1; every other tool 4.
+Platform key `vk`. Credits per call: `get_vk_community` 1 (2 from January 31, 2027); every other tool 4 (8 from January 31, 2027).
 
 ### [Product Hunt](https://scavio.dev/producthunt-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -1134,7 +1139,7 @@ Platform key `vk`. Credits per call: `get_vk_community` 1; every other tool 4.
 | `get_producthunt_product_reviews` | Up to 20 reviews of a product as shown on its page: star ratings out of 5, what the reviewer likes and dislikes, tagged pros and cons, votes and author |
 | `get_producthunt_launch` | One Product Hunt launch by its number: name, tagline, current vote count, whether it was featured, and its rank of the day when it placed |
 
-Platform key `producthunt`. Credits per call: `get_producthunt_product` 2; every other tool 1.
+Platform key `producthunt`. Credits per call: `get_producthunt_launch` 1; `get_producthunt_product` 2 (4 from January 31, 2027); every other tool 1 (2 from January 31, 2027).
 
 ### [Toutiao](https://scavio.dev/toutiao-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -1148,7 +1153,7 @@ Platform key `producthunt`. Credits per call: `get_producthunt_product` 2; every
 | `get_toutiao_post_comments` | Comments on a Toutiao article or video, 20 a page, with like and reply counts, author and location |
 | `get_toutiao_trending` | The Toutiao hot list now, about 50 topics in one call: title, link, rank, heat score, label and categories |
 
-Platform key `toutiao`. Credits per call: `get_toutiao_trending` 5; every other tool 1.
+Platform key `toutiao`. Credits per call: `get_toutiao_trending` 5 (10 from January 31, 2027); every other tool 1.
 
 ### [Douban](https://scavio.dev/douban-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -1163,7 +1168,7 @@ Platform key `toutiao`. Credits per call: `get_toutiao_trending` 5; every other 
 | `get_douban_group` | A Douban group: name, description, tags, member and post counts, and when it was created |
 | `get_douban_group_topic` | A topic in a Douban group with its full text, group, author and up to 100 replies |
 
-Platform key `douban`. Credits per call: `get_douban_subject_comments`, `get_douban_person` 3; `get_douban_profile` 4; `get_douban_chart` 6; every other tool 1.
+Platform key `douban`. Credits per call: `get_douban_group` 1; `get_douban_subject` 1 (3 from January 31, 2027); `get_douban_person` 3 (6 from January 31, 2027); `get_douban_subject_comments` 3 (7 from January 31, 2027); `get_douban_profile` 4 (9 from January 31, 2027); `get_douban_chart` 6 (12 from January 31, 2027); every other tool 1 (2 from January 31, 2027).
 
 ### [eBay](https://scavio.dev/docs/ebay-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
@@ -4556,7 +4561,7 @@ HEMA API for HEMA (hema.com, the Dutch variety store): HEMA store stock, the sel
 | `get_hema_store` | One store by id: address, hours, services, status, and one article's stock with `sku` |
 | `get_hema_reviews` | One article's HEMA reviews, pages 1 to 5 (8, then 30 more a page), sorts newest or highest, star ratings vs text reviews; nl, fr and de read the Dutch pool, be its own; no reviewer identity |
 
-Platform key `hema`. 1 credit per call on every tool. Markets: `country` nl
+Platform key `hema`. 1 credit per call on every tool; `get_hema_store` 1 (3 from January 31, 2027). Markets: `country` nl
 (default, www.hema.nl), be (plus `language` nl or fr), fr, de; lu and at only
 on `get_hema_stores`, `get_hema_store` and `get_hema_store_stock` (elsewhere a
 400, not charged). All prices are numbers in EUR; names, labels and promotion
@@ -6185,7 +6190,7 @@ AliExpress API: keyword search and category browse (60 items per full page, sort
 | `get_aliexpress_seller` | A storefront's profile: name, followers, rating, opening date and catalogue size when published |
 | `get_aliexpress_seller_products` | A seller's catalogue, 30 items per page with the full count |
 
-Platform key `aliexpress`. Credits: 1 per call on every tool; `credits_used` in the response is what
+Platform key `aliexpress`. Credits: 1 per call on every tool, `get_aliexpress_seller_products` 1 (2 from January 31, 2027); `credits_used` in the response is what
 was charged. `get_aliexpress_product`, `get_aliexpress_seller` and `get_aliexpress_seller_products`
 typically answer in 20-60 seconds (allow at least 180 s). Search, category and seller products
 return the first 20 products by default (`limit` to change; a local trim, same cost).

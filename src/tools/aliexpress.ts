@@ -107,7 +107,7 @@ export function registerAliexpressTools(server: McpServer, getClient: () => Scav
 
   server.tool(
     "get_aliexpress_seller_products",
-    `An AliExpress seller's catalogue, 30 items per page with total_products reporting the full size: per item the id, title, price, list price, currency, rating, order count and image. Storefronts that publish no catalogue return 404. ${BILL} ${SLOW}`,
+    `An AliExpress seller's catalogue, 30 items per page with total_products reporting the full size: per item the id, title, price, list price, currency, rating, order count and image. Storefronts that publish no catalogue return 404. 1 credit (2 from January 31, 2027). ${SLOW}`,
     {
       store_id: storeId(),
       page: z.number().int().min(1).optional().describe("Catalogue page, 1-based (30 items per page)."),

@@ -10,7 +10,7 @@ export function registerLemmyTools(server: McpServer, getClient: () => ScavioCli
 
   server.tool(
     "search_lemmy",
-    "Posts that match a keyword, as seen from one Lemmy server, 20 a page, with score, votes and comment count. 1 credit per page.",
+    "Posts that match a keyword, as seen from one Lemmy server, 20 a page, with score, votes and comment count. 1 credit (2 from January 31, 2027) per page.",
     {
       keyword: z.string().min(1).describe("Search words. Example: linux."),
       instance: z.string().min(1).optional().describe("Lemmy server to read from. Default lemmy.world. The answer is the network as that server sees it."),
@@ -23,7 +23,7 @@ export function registerLemmyTools(server: McpServer, getClient: () => ScavioCli
 
   server.tool(
     "get_lemmy_feed",
-    "Posts from all communities a Lemmy server knows, 20 a page. 1 credit per page.",
+    "Posts from all communities a Lemmy server knows, 20 a page. 1 credit (2 from January 31, 2027) per page.",
     {
       instance: z.string().min(1).optional().describe("Lemmy server to read from. Default lemmy.world. The answer is the network as that server sees it."),
       sort: z.enum(["hot", "active", "new", "top", "most_comments", "new_comments"]).optional().describe("Order of the posts. Default active."),
@@ -35,7 +35,7 @@ export function registerLemmyTools(server: McpServer, getClient: () => ScavioCli
 
   server.tool(
     "get_lemmy_community_posts",
-    "On Lemmy, posts of one community, 20 a page, with score, votes and comment count. 1 credit per page.",
+    "On Lemmy, posts of one community, 20 a page, with score, votes and comment count. 1 credit (2 from January 31, 2027) per page.",
     {
       community: z.string().min(1).describe("Community name, name@server for a community of another server, or a community link. Example: technology."),
       instance: z.string().min(1).optional().describe("Lemmy server to read from. Default lemmy.world. The answer is the network as that server sees it."),
@@ -48,7 +48,7 @@ export function registerLemmyTools(server: McpServer, getClient: () => ScavioCli
 
   server.tool(
     "get_lemmy_community_comments",
-    "On Lemmy, comments on the posts of one community, 10 a page. 1 credit per page. Each comment carries its votes, its depth and the post it belongs to. sort orders the posts the comments are taken from.",
+    "On Lemmy, comments on the posts of one community, 10 a page. 1 credit (2 from January 31, 2027) per page. Each comment carries its votes, its depth and the post it belongs to. sort orders the posts the comments are taken from.",
     {
       community: z.string().min(1).describe("Community name, name@server for a community of another server, or a community link. Example: technology."),
       instance: z.string().min(1).optional().describe("Lemmy server to read from. Default lemmy.world. The answer is the network as that server sees it."),

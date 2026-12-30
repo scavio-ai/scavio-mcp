@@ -9,8 +9,8 @@ import { trimResponse } from "../lib/trim-response.js";
 // (a full LinkedIn URL also works anywhere).
 //
 // Credit costs are NOT uniform, and each description states its own. Profile,
-// company and single-post reads are 1; the paginated list tools are 10 per page;
-// job detail is 30. A model choosing between these tools should see the cost, so
+// company and single-post reads are 1 (12 from January 31, 2027); the paginated
+// list tools are 10 per page and job detail is 30 (all 72 from that date). A model choosing between these tools should see the cost, so
 // keep it in the description rather than only in the docs.
 //
 // Five tools were removed rather than left registered - person_contact,
@@ -52,21 +52,21 @@ export function registerLinkedinTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "get_linkedin_person",
-    `Get a LinkedIn member's full profile. 1 credit.`,
+    `Get a LinkedIn member's full profile. 1 credit (12 from January 31, 2027).`,
     personRef,
     call("/api/v1/linkedin/person"),
   );
 
   server.tool(
     "get_linkedin_person_about",
-    `Get the about/overview slice of a LinkedIn profile. Lighter than get_linkedin_person. 1 credit.`,
+    `Get the about/overview slice of a LinkedIn profile. Lighter than get_linkedin_person. 1 credit (12 from January 31, 2027).`,
     personRef,
     call("/api/v1/linkedin/person/about"),
   );
 
   server.tool(
     "get_linkedin_person_posts",
-    `Get a LinkedIn member's posts. Paginate with next_cursor/has_more. 10 credits/page.`,
+    `Get a LinkedIn member's posts. Paginate with next_cursor/has_more. 10 credits (72 from January 31, 2027) per page.`,
     {
       ...personRef,
       type: z.enum(["posts", "comments", "reactions"]).optional()
@@ -78,14 +78,14 @@ export function registerLinkedinTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "get_linkedin_company",
-    `Get a LinkedIn company profile. 1 credit.`,
+    `Get a LinkedIn company profile. 1 credit (12 from January 31, 2027).`,
     companyRef,
     call("/api/v1/linkedin/company"),
   );
 
   server.tool(
     "get_linkedin_company_posts",
-    `Get a LinkedIn company's posts. Paginate with next_cursor/has_more. 10 credits/page.`,
+    `Get a LinkedIn company's posts. Paginate with next_cursor/has_more. 10 credits (72 from January 31, 2027) per page.`,
     {
       ...companyRef,
       cursor: z.string().optional().describe("next_cursor from previous response."),
@@ -95,7 +95,7 @@ export function registerLinkedinTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "search_linkedin_jobs",
-    `Search LinkedIn jobs. Results rotate; dedupe by job_id. Paginate with next_cursor. 10 credits/page.`,
+    `Search LinkedIn jobs. Results rotate; dedupe by job_id. Paginate with next_cursor. 10 credits (72 from January 31, 2027) per page.`,
     {
       search: z.string().min(1).describe("Keyword, e.g. 'software engineer'."),
       location: z.string().optional()
@@ -107,7 +107,7 @@ export function registerLinkedinTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "get_linkedin_job",
-    `Get full LinkedIn job details. 30 credits (most expensive LinkedIn tool; prefer search_linkedin_jobs fields when sufficient). 404 = no detail on the source site, not billed.`,
+    `Get full LinkedIn job details. 30 credits (72 from January 31, 2027). Prefer search_linkedin_jobs fields when sufficient. 404 = no detail on the source site, not billed.`,
     {
       job_id: z.string().min(1).optional().describe("Job listing ID."),
       url: z.string().url().optional().describe("Job URL (alternative to job_id)."),
@@ -117,14 +117,14 @@ export function registerLinkedinTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "get_linkedin_post",
-    `Get a single LinkedIn post's full details. 1 credit.`,
+    `Get a single LinkedIn post's full details. 1 credit (12 from January 31, 2027).`,
     postRef,
     call("/api/v1/linkedin/post"),
   );
 
   server.tool(
     "get_linkedin_post_comments",
-    `Get comments on a LinkedIn post. Page-number pagination; stop when page is empty. 10 credits/page.`,
+    `Get comments on a LinkedIn post. Page-number pagination; stop when page is empty. 10 credits (72 from January 31, 2027) per page.`,
     {
       ...postRef,
       page: z.number().int().positive().optional()

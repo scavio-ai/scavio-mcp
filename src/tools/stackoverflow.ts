@@ -10,7 +10,7 @@ export function registerStackoverflowTools(server: McpServer, getClient: () => S
 
   server.tool(
     "search_stackoverflow",
-    "On Stack Overflow, questions that match a keyword, 20 a page, with score, answer count, views and tags. 3 credits per page. Works on the other Stack Exchange sites too. The full question text is in get_stackoverflow_post.",
+    "On Stack Overflow, questions that match a keyword, 20 a page, with score, answer count, views and tags. 3 credits (6 from January 31, 2027) per page. Works on the other Stack Exchange sites too. The full question text is in get_stackoverflow_post.",
     {
       keyword: z.string().min(1).describe("Search words. Example: python asyncio."),
       site: z.string().min(1).optional().describe("Stack Exchange site: stackoverflow (default), serverfault, superuser, askubuntu, math and others."),
@@ -23,7 +23,7 @@ export function registerStackoverflowTools(server: McpServer, getClient: () => S
 
   server.tool(
     "get_stackoverflow_trending",
-    "On Stack Overflow, questions that are hot now, or the top voted, newest, recently active, or hot this week or month, 20 a page. 3 credits per page. Can be limited to tags. Rows have no question text: get_stackoverflow_post has it.",
+    "On Stack Overflow, questions that are hot now, or the top voted, newest, recently active, or hot this week or month, 20 a page. 3 credits (6 from January 31, 2027) per page. Can be limited to tags. Rows have no question text: get_stackoverflow_post has it.",
     {
       site: z.string().min(1).optional().describe("Stack Exchange site: stackoverflow (default), serverfault, superuser, askubuntu, math and others."),
       tag: z.string().min(1).optional().describe("Only questions with this tag. Several, up to 5, separated by semicolons: python;asyncio."),
@@ -45,7 +45,7 @@ export function registerStackoverflowTools(server: McpServer, getClient: () => S
 
   server.tool(
     "get_stackoverflow_post_answers",
-    "On Stack Overflow, the answers to a question with their full text, 20 a page, highest score first unless sort says otherwise. 9 credits per page.",
+    "On Stack Overflow, the answers to a question with their full text, 20 a page, highest score first unless sort says otherwise. 9 credits (19 from January 31, 2027) per page.",
     {
       url: z.string().min(1).describe("Question link, or the question's number together with site. Example: https://stackoverflow.com/questions/11227809"),
       site: z.string().min(1).optional().describe("Stack Exchange site: stackoverflow (default), serverfault, superuser, askubuntu, math and others."),
@@ -57,7 +57,7 @@ export function registerStackoverflowTools(server: McpServer, getClient: () => S
 
   server.tool(
     "get_stackoverflow_profile",
-    "On Stack Overflow, a user: reputation, gold, silver and bronze badges, location, website and when the account was created. 4 credits.",
+    "On Stack Overflow, a user: reputation, gold, silver and bronze badges, location, website and when the account was created. 4 credits (9 from January 31, 2027).",
     {
       user_id: z.string().min(1).describe("User number, or a profile link. Example: 22656."),
       site: z.string().min(1).optional().describe("Stack Exchange site: stackoverflow (default), serverfault, superuser, askubuntu, math and others."),

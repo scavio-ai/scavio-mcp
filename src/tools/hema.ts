@@ -20,6 +20,7 @@ const REVIEW_SORTS = ["newest", "highest"] as const;
 const NAME = "HEMA (hema.com, the Dutch variety store; not the chemical HEMA, hydroxyethyl methacrylate)";
 const STORE = `${NAME} on its four webshops: nl (www.hema.nl), be in Dutch or French, fr and de. Names, labels and promotion texts come in the market's language as HEMA writes them (Dutch on the default nl market); prices are numbers in EUR. Article numbers (sku) are the same in every market; prices are set per market, so price one article on each market you report. HEMA notes that online prices can differ from store prices.`;
 const CREDITS = "Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.";
+const STORE_CREDITS = CREDITS.replace("1 credit", "1 credit (3 from January 31, 2027)");
 const NOT_AVAILABLE = "Not available: price history (poll and store the answers), brands (HEMA sells its own brand), checkout or ordering, the photo service and cake ordering, other countries (no UK or Spain).";
 const MARKET_OUT = "country, language, market (e.g. nl-nl), currency";
 const ITEM =
@@ -195,7 +196,7 @@ export function registerHemaTools(server: McpServer, getClient: () => ScavioClie
 
   server.tool(
     "get_hema_store",
-    `One ${NAME} store by id: store_id, name, status, operator, address, latitude, longitude, phone, hours, special_hours, closed_dates, services, delivery_address, country, sku, stock (with sku: {sku, sellable_units, stock_level, stock_indicator, shelf_locations, in_stock}, as HEMA's store service reports it, not a promise that the shelf has it). Works for stores in every HEMA country (nl, be, fr, de, lu, at). A store id HEMA does not know is a charged 404. ${CREDITS}`,
+    `One ${NAME} store by id: store_id, name, status, operator, address, latitude, longitude, phone, hours, special_hours, closed_dates, services, delivery_address, country, sku, stock (with sku: {sku, sellable_units, stock_level, stock_indicator, shelf_locations, in_stock}, as HEMA's store service reports it, not a promise that the shelf has it). Works for stores in every HEMA country (nl, be, fr, de, lu, at). A store id HEMA does not know is a charged 404. ${STORE_CREDITS}`,
     {
       store_id: z.union([z.string().min(1).max(4), z.number().int().min(1).max(9999)])
         .describe("A HEMA store id (stores[].store_id, up to 4 digits), e.g. 0013."),

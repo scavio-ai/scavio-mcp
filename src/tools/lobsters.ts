@@ -38,7 +38,7 @@ export function registerLobstersTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "get_lobsters_tags",
-    "Every tag on Lobsters in one answer: name, description, category, and whether it is active, for media, or limited to privileged users. 2 credits.",
+    "Every tag on Lobsters in one answer: name, description, category, and whether it is active, for media, or limited to privileged users. 2 credits (5 from January 31, 2027).",
     {},
     post("tags"),
   );

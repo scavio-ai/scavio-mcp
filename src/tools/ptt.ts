@@ -10,7 +10,7 @@ export function registerPttTools(server: McpServer, getClient: () => ScavioClien
 
   server.tool(
     "get_ptt_board_posts",
-    "Posts on one board of PTT, Taiwan's largest bulletin board, newest first, about 20 a page. 9 credits per page. The first page also carries the pinned posts. score is pushes minus boos as the board shows it, so it stops at 100. Content is in Chinese.",
+    "Posts on one board of PTT, Taiwan's largest bulletin board, newest first, about 20 a page. 9 credits (19 from January 31, 2027) per page. The first page also carries the pinned posts. score is pushes minus boos as the board shows it, so it stops at 100. Content is in Chinese.",
     {
       board: z.string().min(1).describe("English board name (any case) or a board link. Example: Stock."),
       cursor: cursor(),
@@ -20,7 +20,7 @@ export function registerPttTools(server: McpServer, getClient: () => ScavioClien
 
   server.tool(
     "search_ptt",
-    "Posts on one PTT board whose title matches a keyword, newest first, 20 a page. 9 credits per page. PTT has no search across boards. score is pushes minus boos as the board shows it, so it stops at 100. Content is in Chinese.",
+    "Posts on one PTT board whose title matches a keyword, newest first, 20 a page. 9 credits (19 from January 31, 2027) per page. PTT has no search across boards. score is pushes minus boos as the board shows it, so it stops at 100. Content is in Chinese.",
     {
       board: z.string().min(1).describe("English board name (any case) or a board link. Example: Stock."),
       keyword: z.string().min(1).describe("Words in the title. PTT's own operators work too: author:<username>, recommend:50 (at least 50 pushes), thread:<title>. Example: NVIDIA."),
@@ -52,7 +52,7 @@ export function registerPttTools(server: McpServer, getClient: () => ScavioClien
 
   server.tool(
     "get_ptt_trending_boards",
-    "PTT's busiest boards right now, up to 128 in one answer, by the number of people online. 2 credits. A board's name is what the other PTT tools take as board. Content is in Chinese.",
+    "PTT's busiest boards right now, up to 128 in one answer, by the number of people online. 2 credits (5 from January 31, 2027). A board's name is what the other PTT tools take as board. Content is in Chinese.",
     {
       keyword: z.string().min(1).optional().describe("Only hot boards whose name or title contains this. Example: baseball."),
     },
@@ -61,7 +61,7 @@ export function registerPttTools(server: McpServer, getClient: () => ScavioClien
 
   server.tool(
     "get_ptt_board_directory",
-    "One level of PTT's board directory. 2 credits. Without folder_id it is the top level. Send the id of a folder as folder_id to open it; a row of type board is a board whose name the other PTT tools take. Content is in Chinese.",
+    "One level of PTT's board directory. 2 credits (5 from January 31, 2027). Without folder_id it is the top level. Send the id of a folder as folder_id to open it; a row of type board is a board whose name the other PTT tools take. Content is in Chinese.",
     {
       folder_id: z.string().min(1).optional().describe("id of a row of type folder. Example: 2870."),
     },

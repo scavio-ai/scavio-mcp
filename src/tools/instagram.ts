@@ -40,7 +40,7 @@ export function registerInstagramTools(server: McpServer, getClient: () => Scavi
 
   server.tool(
     "get_instagram_user_reels",
-    "List an Instagram account's Reels, 12 per page: caption, plays, likes, comments, duration and video link. 1 credit per page.",
+    "List an Instagram account's Reels, 12 per page: caption, plays, likes, comments, duration and video link. 1 credit (2 from January 31, 2027) per page.",
     {
       username: z.string().min(1).optional().describe("Instagram username, with or without @, or a profile link. Either this or user_id."),
       user_id: z.string().min(1).optional().describe("Numeric Instagram user id, instead of username."),

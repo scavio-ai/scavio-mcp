@@ -10,7 +10,7 @@ export function registerVkTools(server: McpServer, getClient: () => ScavioClient
 
   server.tool(
     "get_vk_user_posts",
-    "Posts on the public wall of a VK community or user, up to 20, with like, comment, repost and view counts. 4 credits. A pinned post comes first, then the newest. There is no second page. Takes about a minute.",
+    "Posts on the public wall of a VK community or user, up to 20, with like, comment, repost and view counts. 4 credits (8 from January 31, 2027). A pinned post comes first, then the newest. There is no second page. Takes about a minute.",
     {
       username: z.string().min(1).describe("Short name of a community or user (fastest), club number, or vk.com link."),
     },
@@ -19,7 +19,7 @@ export function registerVkTools(server: McpServer, getClient: () => ScavioClient
 
   server.tool(
     "get_vk_community",
-    "A public VK community: name, description, subscriber count, avatar and cover image. 1 credit.",
+    "A public VK community: name, description, subscriber count, avatar and cover image. 1 credit (2 from January 31, 2027).",
     {
       community_id: z.string().min(1).describe("Community number, with or without club or public in front, or such a vk.com link. Example: 22822305."),
     },

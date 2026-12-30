@@ -19,7 +19,7 @@ export function registerMediumTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_medium_user_posts",
-    "On Medium, an author's stories, newest first, 10 a page, with text, tags, clap and response counts and reading time. 1 credit per page. Member-only stories can be cut to the public preview. Long texts are cut at 3,000 characters here (text_clipped): get_medium_post has the whole story.",
+    "On Medium, an author's stories, newest first, 10 a page, with text, tags, clap and response counts and reading time. 1 credit (2 from January 31, 2027) per page. Member-only stories can be cut to the public preview. Long texts are cut at 3,000 characters here (text_clipped): get_medium_post has the whole story.",
     {
       username: z.string().min(1).describe("Medium username, with or without @, or a profile link. Example: netflixtechblog."),
       cursor: cursor(),
@@ -29,7 +29,7 @@ export function registerMediumTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_medium_publication",
-    "A Medium publication: name, tagline, description, subscriber count, its own domain and who created it. 4 credits.",
+    "A Medium publication: name, tagline, description, subscriber count, its own domain and who created it. 4 credits (9 from January 31, 2027).",
     {
       publication: z.string().min(1).describe("The publication's name in its Medium link, or the link itself. Example: netflix-techblog."),
     },
@@ -38,7 +38,7 @@ export function registerMediumTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_medium_publication_posts",
-    "Stories of a Medium publication, newest first, 10 a page, with text, tags, clap and response counts and reading time. 1 credit per page. Member-only stories can be cut to the public preview. Long texts are cut at 3,000 characters here (text_clipped): get_medium_post has the whole story.",
+    "Stories of a Medium publication, newest first, 10 a page, with text, tags, clap and response counts and reading time. 1 credit (2 from January 31, 2027) per page. Member-only stories can be cut to the public preview. Long texts are cut at 3,000 characters here (text_clipped): get_medium_post has the whole story.",
     {
       publication: z.string().min(1).describe("The publication's name in its Medium link, or the link itself. Example: netflix-techblog."),
       cursor: cursor(),
@@ -48,7 +48,7 @@ export function registerMediumTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_medium_tag_posts",
-    "The latest stories under a Medium tag, 10 a page, with text, tags, clap and response counts and reading time. 1 credit per page. Stories come in every language. Long texts are cut at 3,000 characters here (text_clipped): get_medium_post has the whole story.",
+    "The latest stories under a Medium tag, 10 a page, with text, tags, clap and response counts and reading time. 1 credit (2 from January 31, 2027) per page. Stories come in every language. Long texts are cut at 3,000 characters here (text_clipped): get_medium_post has the whole story.",
     {
       tag: z.string().min(1).describe("Tag as in its Medium link. Spaces become hyphens. Find tags with search_medium_tags. Example: machine-learning."),
       cursor: cursor(),
@@ -58,7 +58,7 @@ export function registerMediumTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "search_medium_tags",
-    "Medium tags that match a keyword, 10 a page, with follower and story counts. 2 credits per page. There is no keyword search of stories.",
+    "Medium tags that match a keyword, 10 a page, with follower and story counts. 2 credits (5 from January 31, 2027) per page. There is no keyword search of stories.",
     {
       keyword: z.string().min(1).describe("Search words. Example: machine learning."),
       cursor: cursor(),

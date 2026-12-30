@@ -10,7 +10,7 @@ export function registerTruthsocialTools(server: McpServer, getClient: () => Sca
 
   server.tool(
     "get_truthsocial_profile",
-    "A Truth Social account: name, bio, website, location, verification, follower, following and post counts, and when it joined. 1 credit. Takes up to a minute.",
+    "A Truth Social account: name, bio, website, location, verification, follower, following and post counts, and when it joined. 1 credit (2 from January 31, 2027). Takes up to a minute.",
     {
       username: z.string().min(1).describe("Truth Social username, with or without @, or a profile link. Example: realDonaldTrump."),
     },
@@ -19,7 +19,7 @@ export function registerTruthsocialTools(server: McpServer, getClient: () => Sca
 
   server.tool(
     "get_truthsocial_user_posts",
-    "On Truth Social, an account's posts, newest first, 20 a page, with like, repost and reply counts, hashtags and media links. 1 credit per page.",
+    "On Truth Social, an account's posts, newest first, 20 a page, with like, repost and reply counts, hashtags and media links. 1 credit (2 from January 31, 2027) per page.",
     {
       username: z.string().min(1).describe("Truth Social username, with or without @, or a profile link. Example: realDonaldTrump."),
       cursor: cursor(),
@@ -29,7 +29,7 @@ export function registerTruthsocialTools(server: McpServer, getClient: () => Sca
 
   server.tool(
     "get_truthsocial_user_replies",
-    "On Truth Social, replies an account wrote, up to 20 a page, each with the id of the post it answers. 1 credit per page. These are not the replies other people left on its posts.",
+    "On Truth Social, replies an account wrote, up to 20 a page, each with the id of the post it answers. 1 credit (2 from January 31, 2027) per page. These are not the replies other people left on its posts.",
     {
       username: z.string().min(1).describe("Truth Social username, with or without @, or a profile link. Example: realDonaldTrump."),
       cursor: cursor(),
@@ -39,7 +39,7 @@ export function registerTruthsocialTools(server: McpServer, getClient: () => Sca
 
   server.tool(
     "get_truthsocial_post",
-    "On Truth Social, one post by link: text, author, like, repost and reply counts, hashtags and media links. 1 credit.",
+    "On Truth Social, one post by link: text, author, like, repost and reply counts, hashtags and media links. 1 credit (2 from January 31, 2027).",
     {
       url: z.string().min(1).describe("Post link, as returned in url by get_truthsocial_user_posts. Example: https://truthsocial.com/@realDonaldTrump/117826655702262998"),
     },
@@ -48,7 +48,7 @@ export function registerTruthsocialTools(server: McpServer, getClient: () => Sca
 
   server.tool(
     "get_truthsocial_trending",
-    "Posts trending on Truth Social now, 20 a page, with their authors and like, repost and reply counts. 1 credit per page. Takes about a minute.",
+    "Posts trending on Truth Social now, 20 a page, with their authors and like, repost and reply counts. 1 credit (2 from January 31, 2027) per page. Takes about a minute.",
     {
       cursor: cursor(),
     },

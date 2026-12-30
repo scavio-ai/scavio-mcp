@@ -10,7 +10,7 @@ export function registerTumblrTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_tumblr_profile",
-    "A Tumblr blog: name, description, link and the time of its latest post. 1 credit. Tumblr does not publish follower counts. There is no keyword search.",
+    "A Tumblr blog: name, description, link and the time of its latest post. 1 credit (2 from January 31, 2027). Tumblr does not publish follower counts. There is no keyword search.",
     {
       username: z.string().min(1).describe("Blog name, or a blog link such as https://nasa.tumblr.com."),
     },
@@ -19,7 +19,7 @@ export function registerTumblrTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_tumblr_user_posts",
-    "On Tumblr, a blog's posts, newest first, up to 20 a page, with full text, tags, type and note count. 9 credits per page. Notes are likes, reblogs and replies together. Posts carry no media links.",
+    "On Tumblr, a blog's posts, newest first, up to 20 a page, with full text, tags, type and note count. 9 credits (19 from January 31, 2027) per page. Notes are likes, reblogs and replies together. Posts carry no media links.",
     {
       username: z.string().min(1).describe("Blog name, or a blog link such as https://nasa.tumblr.com."),
       post_type: z.enum(["text", "photo", "video", "quote", "link", "audio"]).optional().describe("Only posts of this type; a page then holds fewer posts. All types when left out."),
@@ -30,7 +30,7 @@ export function registerTumblrTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_tumblr_tag_posts",
-    "On Tumblr, public posts that carry a tag, newest first, up to 20 a page, with full text, tags, type and note count. 9 credits per page. Notes are likes, reblogs and replies together. Posts carry no media links.",
+    "On Tumblr, public posts that carry a tag, newest first, up to 20 a page, with full text, tags, type and note count. 9 credits (19 from January 31, 2027) per page. Notes are likes, reblogs and replies together. Posts carry no media links.",
     {
       tag: z.string().min(1).describe("Tag, with or without #. Example: nasa."),
       post_type: z.enum(["text", "photo", "video", "quote", "link", "audio"]).optional().describe("Only posts of this type; a page then holds fewer posts. All types when left out."),

@@ -10,7 +10,7 @@ export function registerBehanceTools(server: McpServer, getClient: () => ScavioC
 
   server.tool(
     "search_behance_users",
-    "On Behance, designers, studios and other creatives that match a keyword (a name or a field of work), 20 a page, with location, company, social links, and follower, appreciation and view counts. 1 credit per page. Finds people, not projects.",
+    "On Behance, designers, studios and other creatives that match a keyword (a name or a field of work), 20 a page, with location, company, social links, and follower, appreciation and view counts. 1 credit (2 from January 31, 2027) per page. Finds people, not projects.",
     {
       keyword: z.string().min(1).describe("Search words. Example: branding."),
       cursor: cursor(),

@@ -17,7 +17,7 @@ export function registerTiktokShopTools(server: McpServer, getClient: () => Scav
 
   server.tool(
     "search_tiktok_shop",
-    "Search TikTok Shop products by keyword (US catalog), up to 30 per page with price, rating, units sold and shop. Pages can repeat a product, so remove duplicates by product_id. 1 credit per page.",
+    "Search TikTok Shop products by keyword (US catalog), up to 30 per page with price, rating, units sold and shop. Pages can repeat a product, so remove duplicates by product_id. 1 credit (2 from January 31, 2027) per page.",
     {
       search: z.string().min(1).max(200).describe("Product keyword, e.g. 'phone case'."),
       cursor: cursor(),

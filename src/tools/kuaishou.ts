@@ -41,7 +41,7 @@ export function registerKuaishouTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "get_kuaishou_user_posts",
-    "List a Kuaishou creator's videos, newest first, 20 per page and up to 90 in total: link, description, time, duration, view and like counts, cover, play link and author. Comment and share counts are in get_kuaishou_video only. Takes 10 to 40 seconds. 1 credit per page. China kuaishou.com only, not Kwai international.",
+    "List a Kuaishou creator's videos, newest first, 20 per page and up to 90 in total: link, description, time, duration, view and like counts, cover, play link and author. Comment and share counts are in get_kuaishou_video only. Takes 10 to 40 seconds. 1 credit (2 from January 31, 2027) per page. China kuaishou.com only, not Kwai international.",
     {
       user_id: z.string().min(1).describe("User id: the 3x... id or the numeric id."),
       cursor: cursor(),

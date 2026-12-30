@@ -68,7 +68,7 @@ export function registerToutiaoTools(server: McpServer, getClient: () => ScavioC
 
   server.tool(
     "get_toutiao_trending",
-    "The Toutiao hot list now, about 50 topics in one call: title, link, rank, heat score, label and categories. 5 credits. A pinned topic comes first and has no rank or score. Content is in Chinese.",
+    "The Toutiao hot list now, about 50 topics in one call: title, link, rank, heat score, label and categories. 5 credits (10 from January 31, 2027). A pinned topic comes first and has no rank or score. Content is in Chinese.",
     {},
     post("trending"),
   );

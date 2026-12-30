@@ -10,7 +10,7 @@ export function registerProducthuntTools(server: McpServer, getClient: () => Sca
 
   server.tool(
     "get_producthunt_trending",
-    "Products launching on Product Hunt today, 20 a page, in the site's order: name, tagline and link. 1 credit per page. Votes are not included.",
+    "Products launching on Product Hunt today, 20 a page, in the site's order: name, tagline and link. 1 credit (2 from January 31, 2027) per page. Votes are not included.",
     {
       cursor: cursor(),
     },
@@ -19,7 +19,7 @@ export function registerProducthuntTools(server: McpServer, getClient: () => Sca
 
   server.tool(
     "get_producthunt_product",
-    "A Product Hunt product: name, tagline, description, website, topics, rating, review and follower counts, and its latest launch. 2 credits. Takes 30 to 50 seconds.",
+    "A Product Hunt product: name, tagline, description, website, topics, rating, review and follower counts, and its latest launch. 2 credits (4 from January 31, 2027). Takes 30 to 50 seconds.",
     {
       url: z.string().min(1).describe("Product link, or its short name (notion). Example: https://www.producthunt.com/products/notion"),
     },
@@ -28,7 +28,7 @@ export function registerProducthuntTools(server: McpServer, getClient: () => Sca
 
   server.tool(
     "get_producthunt_product_reviews",
-    "On Product Hunt, up to 20 reviews of a product as shown on its page: star ratings out of 5, what the reviewer likes and dislikes, tagged pros and cons, votes and author. 1 credit. Not every review of a much-reviewed product is included. Takes about 30 seconds.",
+    "On Product Hunt, up to 20 reviews of a product as shown on its page: star ratings out of 5, what the reviewer likes and dislikes, tagged pros and cons, votes and author. 1 credit (2 from January 31, 2027). Not every review of a much-reviewed product is included. Takes about 30 seconds.",
     {
       url: z.string().min(1).describe("Product link, or its short name (notion). Example: https://www.producthunt.com/products/notion"),
     },

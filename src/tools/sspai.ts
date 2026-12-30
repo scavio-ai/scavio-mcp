@@ -9,7 +9,7 @@ export function registerSspaiTools(server: McpServer, getClient: () => ScavioCli
 
   server.tool(
     "get_sspai_recommended",
-    "Articles recommended on the front page of SSPAI, a Chinese site about apps, devices and productivity, about 10 a page: title, excerpt, author, cover, like and comment counts, and whether the article is free to read. 6 credits per page. Full text and keyword search are not available. Content is in Chinese.",
+    "Articles recommended on the front page of SSPAI, a Chinese site about apps, devices and productivity, about 10 a page: title, excerpt, author, cover, like and comment counts, and whether the article is free to read. 6 credits (12 from January 31, 2027) per page. Full text and keyword search are not available. Content is in Chinese.",
     {
       cursor: cursor(),
     },

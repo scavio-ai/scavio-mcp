@@ -48,7 +48,7 @@ export function registerNodeseekTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "get_nodeseek_profile",
-    "A NodeSeek user by number: name, bio, level, coin and stardust balances, post, comment, follower and following counts, roles and join date. 4 credits. Content is in Chinese.",
+    "A NodeSeek user by number: name, bio, level, coin and stardust balances, post, comment, follower and following counts, roles and join date. 4 credits (9 from January 31, 2027). Content is in Chinese.",
     {
       user_id: z.string().min(1).describe("User number (author.user_id of a post or comment), or a user page link. Example: 1."),
     },

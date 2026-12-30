@@ -125,7 +125,7 @@ export function registerYoutubeTools(server: McpServer, getClient: () => ScavioC
 
   server.tool(
     "get_youtube_channel_videos",
-    "List a YouTube channel's uploaded videos, newest first, 100 per page. Shorts are in get_youtube_channel_shorts. 1 credit per page.",
+    "List a YouTube channel's uploaded videos, newest first, 100 per page. Shorts are in get_youtube_channel_shorts. 1 credit (2 from January 31, 2027) per page.",
     {
       channel_id: z.string().min(1).describe("Channel id, @handle, or channel URL."),
       cursor: cursor(),
@@ -156,7 +156,7 @@ export function registerYoutubeTools(server: McpServer, getClient: () => ScavioC
 
   server.tool(
     "get_youtube_streams",
-    `Get direct media stream URLs for a YouTube video. 3 credits.`,
+    `Get direct media stream URLs for a YouTube video. 3 credits (6 from January 31, 2027).`,
     {
       video_id: z.string()
         .describe("Video ID or watch URL."),

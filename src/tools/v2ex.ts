@@ -10,14 +10,14 @@ export function registerV2exTools(server: McpServer, getClient: () => ScavioClie
 
   server.tool(
     "get_v2ex_trending",
-    "Today's hot topics on V2EX, about 10 in one answer, with the full text, node, author and reply count. 5 credits. There are no further pages, and no replies or keyword search. Content is in Chinese.",
+    "Today's hot topics on V2EX, about 10 in one answer, with the full text, node, author and reply count. 5 credits (11 from January 31, 2027). There are no further pages, and no replies or keyword search. Content is in Chinese.",
     {},
     post("trending"),
   );
 
   server.tool(
     "get_v2ex_node_posts",
-    "The newest topics in one V2EX node (its name for a board), about 10 in one answer, with the full text, author and reply count. 6 credits. There are no further pages. Content is in Chinese.",
+    "The newest topics in one V2EX node (its name for a board), about 10 in one answer, with the full text, author and reply count. 6 credits (12 from January 31, 2027). There are no further pages. Content is in Chinese.",
     {
       node: z.string().min(1).describe("Node slug as in v2ex.com/go/python, e.g. python, jobs, create, apple."),
     },
@@ -35,7 +35,7 @@ export function registerV2exTools(server: McpServer, getClient: () => ScavioClie
 
   server.tool(
     "get_v2ex_profile",
-    "A V2EX member: member number, avatar and join date. 4 credits. The bio, website, GitHub, Twitter and location are filled only when the member gave them. Content is in Chinese.",
+    "A V2EX member: member number, avatar and join date. 4 credits (9 from January 31, 2027). The bio, website, GitHub, Twitter and location are filled only when the member gave them. Content is in Chinese.",
     {
       username: z.string().min(1).describe("V2EX username or profile link. Example: Livid."),
     },
