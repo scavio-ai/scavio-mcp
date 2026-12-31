@@ -193,7 +193,7 @@ export const US_STORES = {
     product: {
       credits: 1, time: "4 to 20 s, at times 40 s or more", id: "p201543",
       url: "https://www.sportsmans.com/footwear-outdoor-casual-men-women-youth/mens-winter-boots/tamarack-mens-tundra-ii-waterproof-winter-boots/p/p201543",
-      note: "product_id also takes one size's sku, e.g. 1526403. Each variant has sku, price, availability, upc and clearance (true when the store marks that size as clearance). regular_price is known only for a product with one variant. Stock is the website's, without quantities.",
+      note: "product_id also takes one size's sku, e.g. 1526390: that size alone, with its original price. Each variant has sku, price, availability, upc and clearance (true when the store marks that size as clearance). With several sizes regular_price is null. Stock is the website's, without quantities.",
     },
     clearance: {
       credits: 1, time: "4 to 20 s, at times 40 s or more", size: "46 products a page", maxPage: 200, sorts: ["top_rated", "price_asc", "price_desc", "sale", "newest"],
