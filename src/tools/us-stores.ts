@@ -4,8 +4,8 @@ import type { ScavioClient } from "../lib/client.js";
 import { handleApiError } from "../lib/tool-error.js";
 import { trimResponse } from "../lib/trim-response.js";
 
-// US stores on one API shape: search, category, product, and at some also clearance, stores and store-stock. Mirrors backend/src/routes/us-stores.ts. The backend,
-// not zod, checks that a product comes as url or product_id. No zod `.default()`: the MCP SDK would post it on every
+// US stores on one API shape: search, category, product, and at some also clearance, stores and store-stock. Mirrors
+// backend/src/routes/us-stores.ts. The backend, not zod, checks that a product comes as url or product_id. No zod `.default()`: the MCP SDK would post it on every
 // call. An input the store cannot use (a second page, a sort it does not have) is left out and the description says so.
 
 interface Listing {
@@ -37,9 +37,11 @@ interface UsStore {
   search: Listing;
   category: Listing & { example: string };
   product: { credits: number; time: string; url: string; id: string; rated?: false; note?: string };
-  /** The store's online clearance list, answered as a category. */
-  clearance?: Listing;
+  /** The store's online clearance list, answered as a category. With departments, one of them is required. */
+  clearance?: Listing & { departments?: readonly [string, ...string[]] };
   stores?: Extra & { zip: string; maxRadius: number; defaultRadius: number };
+  /** Stores by state or by a store's link, at a store without a search by ZIP. Answers at the stores endpoint. */
+  storesByState?: Extra & { state: string; url: string };
   storeStock?: Extra & { zip: string; sku: string; storeId: string };
 }
 
@@ -177,6 +179,29 @@ export const US_STORES = {
       note: "By zip: up to 5 of the nearest stores that have the size. By store_id: that store alone. in_stock false means no store was listed: Boot Barn does not tell a sold-out size from an unknown sku or store number.",
     },
   },
+  sportsmans: {
+    name: "Sportsman's Warehouse", sells: "camping, fishing, hunting and shooting gear, clothing and footwear",
+    search: {
+      credits: 1, time: "4 to 20 s, at times 40 s or more", size: "46 products a page", maxPage: 200, sorts: ["top_rated", "price_asc", "price_desc", "sale", "newest"],
+      note: "Words that match nothing are answered with loose matches.",
+    },
+    category: {
+      credits: 1, time: "4 to 20 s, at times 40 s or more", size: "46 products a page", maxPage: 200, sorts: ["top_rated", "price_asc", "price_desc", "sale", "newest"],
+      example: "camping-gear-supplies/tents-shelters/tents/c/cat100834",
+      note: "A top category such as camping-gear-supplies/c/cat100829 lists its subcategories and no products.",
+    },
+    product: {
+      credits: 1, time: "4 to 20 s, at times 40 s or more", id: "p201543",
+      url: "https://www.sportsmans.com/footwear-outdoor-casual-men-women-youth/mens-winter-boots/tamarack-mens-tundra-ii-waterproof-winter-boots/p/p201543",
+      note: "product_id also takes one size's sku, e.g. 1526403. Each variant has sku, price, availability, upc and clearance (true when the store marks that size as clearance). regular_price is known only for a product with one variant. Stock is the website's, without quantities.",
+    },
+    clearance: {
+      credits: 1, time: "4 to 20 s, at times 40 s or more", size: "46 products a page", maxPage: 200, sorts: ["top_rated", "price_asc", "price_desc", "sale", "newest"],
+      departments: ["ammo", "guns", "optics", "gun_safes", "shooting", "hunting", "archery", "fishing", "clothing", "camo", "footwear", "camping", "cooking", "knives_tools", "electronics", "boating"],
+      note: "Markdowns made only inside one store are not on the website and not returned.",
+    },
+    storesByState: { credits: 1, time: "4 to 20 s, at times 40 s or more", state: "UT", url: "https://stores.sportsmans.com/sportsmans-warehouse/us/ut/saratoga-springs/851-n.-redwood-rd" },
+  },
 } satisfies Record<string, UsStore>;
 
 export type UsStoreKey = keyof typeof US_STORES;
@@ -194,7 +219,7 @@ const zipField = (name: string, example: string) =>
   z.string().regex(/^\d{5}$/).describe(`5-digit US ZIP code, e.g. ${example}. Check it first: ${name} answers a ZIP that does not exist with stores from somewhere else.`);
 
 export const registerUsStoreTools = (key: UsStoreKey) => (server: McpServer, getClient: () => ScavioClient) => {
-  const { name, sells, search, category, product, clearance, stores, storeStock }: UsStore = US_STORES[key];
+  const { name, sells, search, category, product, clearance, stores, storesByState, storeStock }: UsStore = US_STORES[key];
   const post = (endpoint: string) => async (params: Record<string, unknown>) => {
     try {
       return trimResponse(await getClient().post(`/api/v1/${key}/${endpoint}`, params));
@@ -244,10 +269,13 @@ export const registerUsStoreTools = (key: UsStoreKey) => (server: McpServer, get
     server.tool(
       `get_${key}_clearance`,
       sentences(
-        `The ${name} online clearance list (US store). Returns ${clearance.size}, with the total and subcategories; product fields as in search_${key}.`,
-        PRICE, clearance.note, `For one kind of clearance send its subcategories[].path to get_${key}_category.`, cost(clearance.credits, clearance.time),
+        `${clearance.departments ? `One department (${clearance.departments.join(", ")}) of the ${name}` : `The ${name}`} online clearance list (US store). Returns ${clearance.size}, with the total and subcategories; product fields as in search_${key}.`,
+        PRICE, clearance.note, clearance.departments ? undefined : `For one kind of clearance send its subcategories[].path to get_${key}_category.`, cost(clearance.credits, clearance.time),
       ),
-      listFields(clearance),
+      {
+        ...(clearance.departments ? { department: z.enum(clearance.departments).describe("Clearance department.") } : {}),
+        ...listFields(clearance),
+      },
       post("clearance"),
     );
   }
@@ -263,6 +291,21 @@ export const registerUsStoreTools = (key: UsStoreKey) => (server: McpServer, get
         zip: zipField(name, stores.zip),
         radius_miles: z.number().int().min(1).max(stores.maxRadius).optional()
           .describe(`How far to look, 1 to ${stores.maxRadius} miles. Defaults to ${stores.defaultRadius}.`),
+      },
+      post("stores"),
+    );
+  }
+
+  if (storesByState) {
+    server.tool(
+      `get_${key}_stores`,
+      sentences(
+        `The ${name} stores of a US state, or one store by its link. By state: city and link of each store only. By url: that store's address, ZIP code, phone, coordinates and opening hours. Send state or url, not both; there is no search by ZIP code.`,
+        storesByState.note, cost(storesByState.credits, storesByState.time),
+      ),
+      {
+        state: z.string().regex(/^[A-Za-z]{2}$/).optional().describe(`Two-letter US state code, e.g. ${storesByState.state}.`),
+        url: z.string().min(1).max(500).optional().describe(`Instead of state: one store's link, as stores[].url gives it, e.g. ${storesByState.url}.`),
       },
       post("stores"),
     );

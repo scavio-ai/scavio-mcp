@@ -8,12 +8,15 @@ import { hostToolSet, platformToolSet } from "../src/tools/shared.js";
 import { US_STORES } from "../src/tools/us-stores.js";
 
 const KEYS = Object.keys(US_STORES);
-const EXTRAS: Record<string, string[]> = { bootbarn: ["get_bootbarn_clearance", "get_bootbarn_stores", "get_bootbarn_store_stock"] };
+const EXTRAS: Record<string, string[]> = {
+  bootbarn: ["get_bootbarn_clearance", "get_bootbarn_stores", "get_bootbarn_store_stock"],
+  sportsmans: ["get_sportsmans_clearance", "get_sportsmans_stores"],
+};
 const namesOf = (key: string) => [`search_${key}`, `get_${key}_category`, `get_${key}_product`, ...(EXTRAS[key] ?? [])];
 const names = async (s?: string) => (await platformToolSet(s)).tools.map((t) => t.name);
 
 test("each US store loads by its key only: not by default, not in an app's reviewed set", async () => {
-  assert.equal(KEYS.length, 9);
+  assert.equal(KEYS.length, 10);
   for (const key of KEYS) assert.deepEqual(await names(key), [...namesOf(key), "get_usage"]);
   const others = [await names(), ...(await Promise.all(HOSTS.map(async (h) => (await hostToolSet(h)).tools.map((t) => t.name))))];
   for (const set of others) for (const n of KEYS.flatMap(namesOf)) assert.ok(!set.includes(n), n);
@@ -39,6 +42,11 @@ test("US store tools are read-only, state their credits and offer only the input
   assert.deepEqual(inputs("get_bootbarn_stores"), ["zip", "radius_miles"]);
   assert.deepEqual(inputs("get_bootbarn_store_stock"), ["sku", "zip", "store_id"]);
   assert.equal(tool("get_bootbarn_store_stock").title, "Get Boot Barn Store Stock");
+  assert.deepEqual(inputs("get_sportsmans_clearance"), ["department", "sort_by", "page"]);
+  assert.deepEqual(tool("get_sportsmans_clearance").inputSchema.required, ["department"]);
+  assert.deepEqual(inputs("get_sportsmans_stores"), ["state", "url"]);
+  assert.match(tool("get_sportsmans_product").description!, /no store stock/);
+  assert.equal(tool("get_sportsmans_stores").title, "Get Sportsman's Warehouse Stores");
 });
 
 test("US store tools post to their endpoints and send only what was given", async () => {
@@ -103,6 +111,36 @@ test("Boot Barn clearance, stores and store stock post to their endpoints and ke
   ]);
 });
 
+test("Sportsman's Warehouse clearance and stores post to their endpoints", async () => {
+  const original = globalThis.fetch;
+  const calls: [string, unknown][] = [];
+  globalThis.fetch = (async (url: unknown, init: RequestInit) => {
+    calls.push([new URL(String(url)).pathname, JSON.parse(init.body as string)]);
+    return Response.json({ data: { store: "Sportsman's Warehouse", count: 0 }, credits_used: 1 });
+  }) as typeof fetch;
+  const url = "https://stores.sportsmans.com/sportsmans-warehouse/us/ut/saratoga-springs/851-n.-redwood-rd";
+  try {
+    const set = await platformToolSet("sportsmans");
+    const run = (name: string, args: unknown) => callTool(set, name, args, { client: new ScavioClient("sk_us", "test"), source: "test" }, {});
+    await run("get_sportsmans_clearance", { department: "footwear", sort_by: "sale", page: 200 });
+    await run("get_sportsmans_stores", { state: "UT" });
+    await run("get_sportsmans_stores", { url });
+    for (const [name, args] of [
+      ["get_sportsmans_clearance", {}],
+      ["get_sportsmans_clearance", { department: "tents" }],
+      ["get_sportsmans_clearance", { department: "camping", page: 201 }],
+      ["get_sportsmans_stores", { state: "Utah" }],
+    ] as const) assert.equal((await run(name, args)).isError, true, name);
+  } finally {
+    globalThis.fetch = original;
+  }
+  assert.deepEqual(calls, [
+    ["/api/v1/sportsmans/clearance", { department: "footwear", sort_by: "sale", page: 200 }],
+    ["/api/v1/sportsmans/stores", { state: "UT" }],
+    ["/api/v1/sportsmans/stores", { url }],
+  ]);
+});
+
 test("tool search finds the US store tools", async () => {
   const { search } = await loadCatalog();
   const top = (q: string) => search.search(q, 3).hits.map((h) => h.name);
@@ -115,6 +153,9 @@ test("tool search finds the US store tools", async () => {
   assert.equal(top("boot barn clearance")[0], "get_bootbarn_clearance");
   assert.ok(top("which boot barn stores have this size in stock").includes("get_bootbarn_store_stock"));
   assert.ok(top("boots uk product price").every((n) => !n.includes("bootbarn")));
+  assert.equal(top("search sportsman's warehouse for tents")[0], "search_sportsmans");
+  assert.equal(top("sportsmans warehouse clearance fishing")[0], "get_sportsmans_clearance");
+  assert.ok(top("sportsman's warehouse stores in utah").includes("get_sportsmans_stores"));
   // A brand other stores sell: the store named with it wins.
   assert.equal(top("bose headphones best buy search")[0], "search_bestbuy");
 });
