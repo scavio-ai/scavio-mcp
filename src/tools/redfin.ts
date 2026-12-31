@@ -4,7 +4,7 @@ import type { ScavioClient } from "../lib/client.js";
 import { handleApiError } from "../lib/tool-error.js";
 import { trimResponse } from "../lib/trim-response.js";
 
-// Redfin - US residential real estate. Three tools, 1 credit each, flat:
+// Redfin - US residential real estate. Three tools, 1 credit each (2 from 2027-01-31), flat:
 // property and market return the whole listing/region page in one call, which
 // is why a full fact sheet costs the same as a search page.
 //
@@ -43,7 +43,7 @@ export function registerRedfinTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "search_redfin",
-    `Search Redfin US real estate listings. CITY NAMES NOT ACCEPTED for location. days_on_market is ALWAYS NULL; filter via max/min_days_on_market. sold_within_days only valid with listing_status=sold. 1 credit.`,
+    `Search Redfin US real estate listings. CITY NAMES NOT ACCEPTED for location. days_on_market is ALWAYS NULL; filter via max/min_days_on_market. sold_within_days only valid with listing_status=sold. 1 credit (2 from January 31, 2027).`,
     {
       ...regionRef,
       listing_status: z.enum(["for_sale", "sold", "for_rent"]).optional()
@@ -102,7 +102,7 @@ export function registerRedfinTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_redfin_property",
-    `Full Redfin property detail: estimates, MLS facts, history, schools, comps. 1 credit.`,
+    `Full Redfin property detail: estimates, MLS facts, history, schools, comps. 1 credit (2 from January 31, 2027).`,
     {
       property_id: z.string().min(1).max(500)
         .describe("Property id or redfin.com URL."),
@@ -112,7 +112,7 @@ export function registerRedfinTools(server: McpServer, getClient: () => ScavioCl
 
   server.tool(
     "get_redfin_market",
-    `Redfin housing-market stats for a US region: prices, inventory, compete score. CITY NAMES NOT ACCEPTED. 1 credit.`,
+    `Redfin housing-market stats for a US region: prices, inventory, compete score. CITY NAMES NOT ACCEPTED. 1 credit (2 from January 31, 2027).`,
     { ...regionRef },
     call("/api/v1/redfin/market"),
   );

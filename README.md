@@ -337,7 +337,7 @@ parameter is now `today` or `tomorrow` with no default.
 
 ## Available Tools
 
-140 endpoints have a new price from January 31, 2027. The affected sections and tool
+143 endpoints have a new price from January 31, 2027. The affected sections and tool
 descriptions state both prices, as "1 credit (2 from January 31, 2027)".
 
 Every tool costs 1 credit per call unless its section says otherwise. Several
@@ -9885,7 +9885,7 @@ are not charged; a not-found (an unknown property) is charged.
 | `get_redfin_property` | Full listing: Redfin Estimate, MLS fact sheet, price and tax history, schools, climate risk, comps |
 | `get_redfin_market` | Market stats for a region: median list and sale price, sale-to-list ratio, days on market, compete score |
 
-1 credit per call. `search_redfin` pages with `page` + `limit`, up to 350 listings per page; the other two are single-shot.
+1 credit per call (2 from January 31, 2027). `search_redfin` pages with `page` + `limit`, up to 350 listings per page; the other two are single-shot.
 
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 
