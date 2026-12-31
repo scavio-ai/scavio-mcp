@@ -58,6 +58,7 @@ const EXTRA: Record<string, readonly string[]> = {
   youtube: ["YT"],
   columbia: ["Columbia Sportswear"],
   pandora: ["Pandora Jewelry"],
+  bootbarn: ["BootBarn.com"],
   linkedin: ["LinkedIn Jobs", "LinkedIn Ads", "LinkedIn Ad Library"],
 };
 

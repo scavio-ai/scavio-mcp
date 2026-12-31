@@ -794,6 +794,7 @@ const PLATFORMS: Record<string, RegisterFn> = {
   neimanmarcus: registerUsStoreTools("neimanmarcus"),
   ralphlauren: registerUsStoreTools("ralphlauren"),
   columbia: registerUsStoreTools("columbia"),
+  bootbarn: registerUsStoreTools("bootbarn"),
 };
 
 export const PLATFORM_KEYS = Object.keys(PLATFORMS);
@@ -868,7 +869,7 @@ function warnOnce(message: string): void {
  * Turn a SCAVIO_PLATFORMS value into the canonical platform keys to register.
  *
  * Accepts a comma-separated list of platform keys, plus three keywords:
- *   all      — every platform (2638 tools)
+ *   all      — every platform (2644 tools)
  *   default  — expands to DEFAULT_PLATFORMS, so `default,sec,g2` is additive
  *   none     — no platform tools at all, leaving only get_usage
  *
@@ -1104,6 +1105,7 @@ export const TITLE_WORDS: Record<string, string> = {
   landsend: "Lands' End",
   neimanmarcus: "Neiman Marcus",
   ralphlauren: "Ralph Lauren",
+  bootbarn: "Boot Barn",
 };
 
 /** `get_tiktok_user_posts` -> `Get TikTok User Posts`. */

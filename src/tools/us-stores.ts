@@ -4,7 +4,7 @@ import type { ScavioClient } from "../lib/client.js";
 import { handleApiError } from "../lib/tool-error.js";
 import { trimResponse } from "../lib/trim-response.js";
 
-// Eight US stores on one API shape: search, category, product. Mirrors backend/src/routes/us-stores.ts. The backend,
+// US stores on one API shape: search, category, product, and at some also clearance, stores and store-stock. Mirrors backend/src/routes/us-stores.ts. The backend,
 // not zod, checks that a product comes as url or product_id. No zod `.default()`: the MCP SDK would post it on every
 // call. An input the store cannot use (a second page, a sort it does not have) is left out and the description says so.
 
@@ -23,6 +23,13 @@ interface Listing {
   note?: string;
 }
 
+/** An endpoint only some of the stores have. */
+interface Extra {
+  credits: number;
+  time: string;
+  note?: string;
+}
+
 interface UsStore {
   name: string;
   /** What the store sells. */
@@ -30,10 +37,15 @@ interface UsStore {
   search: Listing;
   category: Listing & { example: string };
   product: { credits: number; time: string; url: string; id: string; rated?: false; note?: string };
+  /** The store's online clearance list, answered as a category. */
+  clearance?: Listing;
+  stores?: Extra & { zip: string; maxRadius: number; defaultRadius: number };
+  storeStock?: Extra & { zip: string; sku: string; storeId: string };
 }
 
 const PRICE = "price is what the store charges now, price_max the top of a range, regular_price the struck price.";
 const FREE = "Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged.";
+const FREE_STOCK = "Failed calls and refused inputs are free; in_stock false is charged.";
 const NM_PROMO = "promo_price is the price during the promotion named in badges, not the current price. The site shows no ratings.";
 const LE_PROMO = "promo_price is the price with the store's current promo code, not the current price.";
 
@@ -140,11 +152,36 @@ export const US_STORES = {
     },
     product: { credits: 2, time: "3 to 24 s", url: "https://www.columbia.com/p/womens-powder-lite-ii-hooded-jacket-2089391.html", id: "2089391" },
   },
+  bootbarn: {
+    name: "Boot Barn", sells: "western and work boots, clothing and hats",
+    search: {
+      credits: 2, time: "2 to 13 s", size: "24 products a page", rated: false, maxPage: 250, sorts: ["best_sellers", "newest", "price_asc", "price_desc"],
+      note: "Words that match nothing are answered with loose matches.",
+    },
+    category: {
+      credits: 2, time: "2 to 13 s", size: "48 products a page", rated: false, maxPage: 250, example: "mens/boots-shoes",
+      sorts: ["best_sellers", "newest", "featured", "customer_favorites", "price_asc", "price_desc"],
+    },
+    product: {
+      credits: 2, time: "2 to 13 s", url: "https://www.bootbarn.com/ariat-mens-booker-chelsea-boots---square-toe/2000293990.html", id: "2000293990",
+      note: "variants are the sizes, each with its sku and online_quantity, how many are left online. The rating comes without a review count.",
+    },
+    clearance: {
+      credits: 2, time: "2 to 13 s", size: "48 products a page", rated: false, maxPage: 250,
+      sorts: ["best_sellers", "newest", "featured", "customer_favorites", "price_asc", "price_desc"],
+      note: "Markdowns made only inside one store are not on the website and not returned.",
+    },
+    stores: { credits: 2, time: "2 to 13 s", zip: "84045", maxRadius: 500, defaultRadius: 100 },
+    storeStock: {
+      credits: 2, time: "2 to 13 s", zip: "84045", sku: "36459600037", storeId: "0287",
+      note: "By zip: up to 5 of the nearest stores that have the size. By store_id: that store alone. in_stock false means no store was listed: Boot Barn does not tell a sold-out size from an unknown sku or store number.",
+    },
+  },
 } satisfies Record<string, UsStore>;
 
 export type UsStoreKey = keyof typeof US_STORES;
 
-const cost = (credits: number, time: string) => `${credits} ${credits === 1 ? "credit" : "credits"}. ${FREE} Usually ${time}; allow 100 s.`;
+const cost = (credits: number, time: string, free = FREE) => `${credits} ${credits === 1 ? "credit" : "credits"}. ${free} Usually ${time}; allow 100 s.`;
 const sentences = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(" ");
 
 const listFields = ({ sorts, maxPage }: Listing) => ({
@@ -152,8 +189,12 @@ const listFields = ({ sorts, maxPage }: Listing) => ({
   ...(maxPage ? { page: z.number().int().min(1).max(maxPage).optional().describe(`Page, 1 to ${maxPage}. Defaults to 1.`) } : {}),
 });
 
+/** Stores answer a ZIP that does not exist too, so the description asks for a check. */
+const zipField = (name: string, example: string) =>
+  z.string().regex(/^\d{5}$/).describe(`5-digit US ZIP code, e.g. ${example}. Check it first: ${name} answers a ZIP that does not exist with stores from somewhere else.`);
+
 export const registerUsStoreTools = (key: UsStoreKey) => (server: McpServer, getClient: () => ScavioClient) => {
-  const { name, sells, search, category, product }: UsStore = US_STORES[key];
+  const { name, sells, search, category, product, clearance, stores, storeStock }: UsStore = US_STORES[key];
   const post = (endpoint: string) => async (params: Record<string, unknown>) => {
     try {
       return trimResponse(await getClient().post(`/api/v1/${key}/${endpoint}`, params));
@@ -190,7 +231,7 @@ export const registerUsStoreTools = (key: UsStoreKey) => (server: McpServer, get
     `get_${key}_product`,
     sentences(
       `One ${name} product (US store) by link or id: prices in USD, availability, description, features, images, colors${product.rated === false ? "" : ", rating"} and every variant the page lists. Send url or product_id.`,
-      PRICE, product.note, "No review texts and no store stock.", cost(product.credits, product.time),
+      PRICE, product.note, storeStock ? `No review texts. For store stock send variants[].sku to get_${key}_store_stock.` : "No review texts and no store stock.", cost(product.credits, product.time),
     ),
     {
       url: z.string().min(1).max(2000).optional().describe(`Product link, e.g. ${product.url}.`),
@@ -198,4 +239,48 @@ export const registerUsStoreTools = (key: UsStoreKey) => (server: McpServer, get
     },
     post("product"),
   );
+
+  if (clearance) {
+    server.tool(
+      `get_${key}_clearance`,
+      sentences(
+        `The ${name} online clearance list (US store). Returns ${clearance.size}, with the total and subcategories; product fields as in search_${key}.`,
+        PRICE, clearance.note, `For one kind of clearance send its subcategories[].path to get_${key}_category.`, cost(clearance.credits, clearance.time),
+      ),
+      listFields(clearance),
+      post("clearance"),
+    );
+  }
+
+  if (stores) {
+    server.tool(
+      `get_${key}_stores`,
+      sentences(
+        `${name} stores near a US ZIP code, nearest first: store_id, name, address, phone, coordinates, hours by day and distance in miles.`,
+        stores.note, cost(stores.credits, stores.time),
+      ),
+      {
+        zip: zipField(name, stores.zip),
+        radius_miles: z.number().int().min(1).max(stores.maxRadius).optional()
+          .describe(`How far to look, 1 to ${stores.maxRadius} miles. Defaults to ${stores.defaultRadius}.`),
+      },
+      post("stores"),
+    );
+  }
+
+  if (storeStock) {
+    server.tool(
+      `get_${key}_store_stock`,
+      sentences(
+        `How many of one size ${name} stores have: in_stock and the stores with the quantity in each, address and distance. One sku per call, with zip or store_id, not both.`,
+        storeStock.note, cost(storeStock.credits, storeStock.time, FREE_STOCK),
+      ),
+      {
+        sku: z.string().min(1).max(20).describe(`One size of a product: variants[].sku of get_${key}_product, e.g. ${storeStock.sku}.`),
+        zip: zipField(name, storeStock.zip).optional(),
+        store_id: z.string().min(1).max(10).optional().describe(`Instead of zip: store_id of get_${key}_stores, e.g. ${storeStock.storeId}.`),
+      },
+      post("store-stock"),
+    );
+  }
 };
