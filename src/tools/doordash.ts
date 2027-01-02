@@ -25,7 +25,7 @@ export function registerDoordashTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "search_doordash_restaurants",
-    `Restaurants DoorDash lists for a US city, all cuisines or one: store_id, name, url, cuisine, rating, review_count, price_range, address and image. Up to 50 and no second page: ask for a cuisine to get others. cuisines lists the cuisine values this city's page links to. DoorDash can answer the same city with a different list on the next call. The list can include nearby cities and a few grocery or convenience shops, which have no menu to read. No search by street address, no delivery fee or time. For a menu send store_id to get_doordash_menu. ${COST}`,
+    `Food delivery in the US: the restaurants DoorDash lists for a city, all cuisines or one: store_id, name, url, cuisine, rating, review_count, price_range, address and image. Up to 50 and no second page: ask for a cuisine to get others. cuisines lists the cuisine values this city's page links to. DoorDash can answer the same city with a different list on the next call. The list can include nearby cities and a few grocery or convenience shops, which have no menu to read. No search by street address, no delivery fee or time. For a menu send store_id to get_doordash_menu. ${COST}`,
     {
       city: z.string().min(1).max(300).describe("US city with its two-letter state, e.g. Phoenix, AZ, or a DoorDash city link."),
       cuisine: z.string().min(1).max(60).optional()

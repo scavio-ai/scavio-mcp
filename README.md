@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2653 tools across 382 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2656 tools across 382 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**You do not load 2653 tools.** The remote server lists 5 tools, about 1,200 tokens, and the agent finds the rest when it needs them: see [How tools load](#how-tools-load). Registering all 2653 would put ~5602KB of tool definitions, over a million tokens, into every session. Running locally, the default is 162 tools on the most used platforms.
+**You do not load 2656 tools.** The remote server lists 5 tools, about 1,200 tokens, and the agent finds the rest when it needs them: see [How tools load](#how-tools-load). Registering all 2656 would put ~5607KB of tool definitions, over a million tokens, into every session. Running locally, the default is 162 tools on the most used platforms.
 
 ## Remote MCP Server
 
@@ -209,7 +209,7 @@ Add to settings (`Cmd+,`):
 
 ### Remote server: every platform through 5 tools
 
-`https://mcp.scavio.dev/mcp` lists 5 tools, about 5KB, and reaches all 2653 with
+`https://mcp.scavio.dev/mcp` lists 5 tools, about 5KB, and reaches all 2656 with
 them:
 
 | Tool | What it does |
@@ -226,8 +226,8 @@ listed. To limit what can be found and run, add `?mode=search&platforms=costco,k
 
 ### Choosing which tools load
 
-To list tools in full instead, name the platforms you need. Scavio exposes 2653
-tools, and loading all of them costs ~5602KB of `tools/list`: over a million tokens
+To list tools in full instead, name the platforms you need. Scavio exposes 2656
+tools, and loading all of them costs ~5607KB of `tools/list`: over a million tokens
 of context in every session, and more tools than some clients accept. The sizes
 below are measured, not estimated: `npm run toolslist` reproduces them.
 
@@ -236,7 +236,7 @@ below are measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | `default`, or *(unset)* when running locally | Every platform 0.12.x had, plus `extract` and `company` — **162 tools, 139KB** |
-| `all` | every platform — **2653 tools, ~5602KB** |
+| `all` | every platform — **2656 tools, ~5607KB** |
 | `extract,sec,g2` | just those platforms — 19 tools, 22KB |
 | `default,zillow,metaads` | the default set plus two more — 168 tools, 146KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 164 tools, 141KB |
@@ -252,7 +252,7 @@ tells you to call to check the server works.
 
 **Platform keys:** `extract`, `company`, `google`, `chatgpt`, `gemini`, `youtube`, `tiktok`, `instagram`,
 `reddit`, `x`, `linkedin`, `threads`, `kuaishou`, `bluesky`, `lobsters`, `lowendtalk`, `v2ex`, `juejin`, `sspai`, `nodeseek`, `ptt`, `lemmy`, `hackernews`, `stackoverflow`, `deviantart`, `behance`, `dribbble`, `discourse`, `telegram`, `zhihu`, `truthsocial`, `snapchat`, `discord`, `substack`, `medium`, `patreon`, `xiaohongshu`, `wechat`, `wechatchannels`, `tumblr`, `gab`, `mastodon`, `nextdoor`, `vk`, `producthunt`, `toutiao`, `douban`, `amazon`, `walmart`, `ebay`,
-`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `pacsun`, `rackroomshoes`, `scheels`, `farmandfleet`, `tackledirect`, `adidas`, `coach`, `crocs`, `onrunning`, `underarmour`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`, `harleydavidson`, `yeti`, `sharkninja`, `titleist`, `taylormade`, `stoneisland`, `louisvuitton`, `supreme`, `hersheys`, `asics`, `pokemoncenter`, `subito`, `wallapop`, `victoriassecret`, `microsoftstore`, `playstationdirect`, `bhphoto`, `adorama`, `dyson`, `lenovo`, `msi`, `overclockers`, `michaelkors`, `jellycat`, `americaneagle`, `scan`, `lg`, `lululemon`, `woot`, `ugg`, `revolve`, `asus`, `dell`, `corsair`, `canadacomputers`, `ubiquiti`, `sparkfun`, `pishop`, `hpstore`, `verizon`, `canon`, `brother`, `antonline`, `canakit`, `samsung`, `razer`, `onbuy`, `waterstones`, `theworks`, `vidaxl`, `hmv`, `costway`, `overstock`, `kleinanzeigen`, `tradera`, `dhgate`, `londondrugs`, `trademe`, `shoppersdrugmart`, `similarweb`, `shopee`, `temu`, `worldmarket`, `skechers`, `pandora`, `bose`, `landsend`, `neimanmarcus`, `ralphlauren`, `columbia`, `bootbarn`, `sportsmans`, `doordash`, `ubereats`,
+`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `pacsun`, `rackroomshoes`, `scheels`, `farmandfleet`, `tackledirect`, `adidas`, `coach`, `crocs`, `onrunning`, `underarmour`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`, `harleydavidson`, `yeti`, `sharkninja`, `titleist`, `taylormade`, `stoneisland`, `louisvuitton`, `supreme`, `hersheys`, `asics`, `pokemoncenter`, `subito`, `wallapop`, `victoriassecret`, `microsoftstore`, `playstationdirect`, `bhphoto`, `adorama`, `dyson`, `lenovo`, `msi`, `overclockers`, `michaelkors`, `jellycat`, `americaneagle`, `scan`, `lg`, `lululemon`, `woot`, `ugg`, `revolve`, `asus`, `dell`, `corsair`, `canadacomputers`, `ubiquiti`, `sparkfun`, `pishop`, `hpstore`, `verizon`, `canon`, `brother`, `antonline`, `canakit`, `samsung`, `razer`, `onbuy`, `waterstones`, `theworks`, `vidaxl`, `hmv`, `costway`, `overstock`, `kleinanzeigen`, `tradera`, `dhgate`, `londondrugs`, `trademe`, `shoppersdrugmart`, `similarweb`, `shopee`, `temu`, `worldmarket`, `skechers`, `pandora`, `bose`, `landsend`, `neimanmarcus`, `ralphlauren`, `columbia`, `bootbarn`, `sportsmans`, `doordash`, `ubereats`, `talabat`,
 `tripadvisor`, `yelp`, `zillow`, `redfin`, `realtor`, `rightmove`, `rentcom`, `trulia`, `streeteasy`, `rentcafe`, `movoto`, `hotpads`, `apartmentlist`, `compass`, `affordablehousing`, `lennar`, `extraspace`, `publicstorage`, `uhaul`, `indeed`, `glassdoor`,
 `appstore`, `googleplay`, `g2`, `capterra`, `trustpilot`, `goodreads`, `googleads`, `metaads`, `sec`, `companieshouse`
 
@@ -9708,6 +9708,22 @@ Ratings are in the menu tool, not in the list. The list can change between calls
 Compared with [DoorDash](https://scavio.dev/doordash-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme): DoorDash returns the menu on now and names the others, lists up to 50 restaurants in one call and costs 2 credits; Uber Eats returns every menu, lists 20 a page and costs 1 credit.
 
 Not offered: delivery and service fees, delivery time, the options of an item, review texts, promo codes, grocery and convenience shops, a search by street address, other countries. Scavio is not affiliated with Uber Eats.
+
+### [Talabat](https://scavio.dev/docs/talabat-areas?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
+
+Talabat API for the United Arab Emirates: pick an area, page through everyone who delivers there, open a branch's menu. Prices in AED, text in English or Arabic (`language` en or ar). More on the [Talabat API page](https://scavio.dev/talabat-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme).
+
+| Tool | Description |
+|------|-------------|
+| `get_talabat_areas` | The areas Talabat delivers to, with `area_id`, name, city and coordinates. About 700 for the whole country, 220 of them in Dubai; send `city` for one emirate or city. |
+| `search_talabat_restaurants` | Restaurants and shops for one area, by `area_id` or `url`, with an optional `cuisine`: 15 a page up to `max_page`. Rows carry `store_id`, `brand_id`, `kind`, cuisines, rating, `open_now`, `delivery_fee`, `minimum_order`, `delivery_minutes` and `sponsored`. |
+| `get_talabat_menu` | One branch by `store_id` or `url`: all sections and items with price, `regular_price` (before a discount) and `has_options`, plus rating, coordinates and whether cash and cards are accepted. |
+
+Platform key `talabat`. `store_id` is one branch, `brand_id` the chain it belongs to. Fee, minimum order and minutes are what the website shows for an area without an address, so a real order can cost more. `rating_count` 100, 500 or 1000 stands for that many or more. With `priced_by_options` true the price depends on the chosen options and none is given. Area links and menu images are left out of the answers here; the REST API returns them.
+
+1 credit per call, usually answered in 2 to 15 s; set a client timeout of 100 s. Failed calls, incomplete menus and refused inputs cost nothing. An area, cuisine or store Talabat does not have, a supermarket (they have no menu) and a page after the last are charged.
+
+Not offered: other Talabat countries, the exact fee for an address, service fee, item options, review texts, voucher codes, supermarket products, phone numbers, opening hours, a search by restaurant name. For US restaurants see DoorDash and Uber Eats above. Scavio is not affiliated with Talabat.
 
 ### [Similarweb](https://scavio.dev/docs/similarweb-website?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
 

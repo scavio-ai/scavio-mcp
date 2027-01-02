@@ -14,7 +14,7 @@ export function registerUbereatsTools(server: McpServer, getClient: () => Scavio
 
   server.tool(
     "search_ubereats_restaurants",
-    `Uber Eats restaurants in a US city, 20 a page for 5 pages, or about 20 of one cuisine. Each has store_id, name and url; cuisines and address come with the first page of a city only, image and offer not on every page. Ratings are not in this list: get_ubereats_menu has them. The top-level cuisines are the values this city accepts. Results can change between calls and take in nearby cities and grocery, convenience or liquor shops, whose menus cannot be read. Cities only, no street address; fees and delivery times are not returned. Next step: store_id to get_ubereats_menu. ${COST}`,
+    `US restaurants with food delivery on Uber Eats, by city: 20 a page for 5 pages, or about 20 of one cuisine. Each has store_id, name and url; cuisines and address come with the first page of a city only, image and offer not on every page. Ratings are not in this list: get_ubereats_menu has them. The top-level cuisines are the values this city accepts. Results can change between calls and take in nearby cities and grocery, convenience or liquor shops, whose menus cannot be read. Cities only, no street address; fees and delivery times are not returned. Next step: store_id to get_ubereats_menu. ${COST}`,
     {
       city: z.string().min(1).max(300).describe("US city and two-letter state, e.g. Phoenix, AZ, or an Uber Eats US city link."),
       cuisine: z.string().min(1).max(60).optional()

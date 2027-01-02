@@ -41,8 +41,11 @@ const SYNONYMS = new Map<string, readonly string[]>(Object.entries({
   serp: ["google"], ranking: ["google"], filing: ["sec"], worth: ["value"], history: ["price"], value: ["worth"], leaderboard: ["best"], bestseller: ["best"],
 }));
 
-/** Subjects people ask for without naming a site, and the sites that answer them. */
-const TOPICS: readonly { words: string; platforms: string; strong?: boolean }[] = [
+/**
+ * Subjects people ask for without naming a site, and the sites that answer them, best first. Two words
+ * joined by a hyphen match only next to each other. weight is the first site's, 4 when left out.
+ */
+const TOPICS: readonly { words: string; platforms: string; strong?: boolean; weight?: number }[] = [
   // Strong: the subject decides the site even when another brand is named ("salaries at Amazon", "ads Nike runs").
   { words: "ad ads advertiser advertisers advertising advert adverts", platforms: "metaads googleads", strong: true },
   { words: "salary salaries payroll", platforms: "glassdoor", strong: true },
@@ -55,7 +58,10 @@ const TOPICS: readonly { words: string; platforms: string; strong?: boolean }[] 
   { words: "car cars vehicle vehicles suv truck trucks sedan dealership", platforms: "carscom cargurus autotrader carmax kbb" },
   { words: "job jobs hiring vacancy vacancies career careers", platforms: "indeed linkedin" },
   { words: "pay employer", platforms: "glassdoor" },
-  { words: "restaurant restaurants plumber plumbers dentist dentists business businesses local nearby leads", platforms: "google yelp" },
+  // Above the 4 of a tool's own name: any delivery site with "restaurants" in a tool name would otherwise beat these.
+  { words: "restaurant restaurants", platforms: "yelp google doordash ubereats", weight: 5.5 },
+  { words: "food-delivery meal-delivery restaurant-delivery pizza-delivery takeout takeaway", platforms: "doordash ubereats talabat" },
+  { words: "plumber plumbers dentist dentists business businesses local nearby leads", platforms: "google yelp" },
   { words: "email emails phone contact contacts enrich enrichment", platforms: "company google" },
   { words: "filing filings 10k 10q edgar", platforms: "sec" },
   { words: "tweet tweets retweet retweets retweeters", platforms: "x" },
@@ -113,7 +119,7 @@ export class ToolSearch {
     for (const t of TOPICS) {
       for (const w of t.words.split(" ")) {
         const at = this.topics.get(stem(w)) ?? new Map<string, number>();
-        t.platforms.split(" ").forEach((p, i) => at.set(p, Math.max(at.get(p) ?? 0, 4 - i * 0.5)));
+        t.platforms.split(" ").forEach((p, i) => at.set(p, Math.max(at.get(p) ?? 0, (t.weight ?? 4) - i * 0.5)));
         this.topics.set(stem(w), at);
         if (t.strong) this.strongTopics.set(stem(w), new Set(t.platforms.split(" ")));
       }
@@ -170,6 +176,8 @@ export class ToolSearch {
     for (const t of asked) {
       wanted.set(t, 1);
       for (const p of this.strongTopics.get(t) ?? []) strong.add(p);
+    }
+    for (const t of [...asked, ...asked.slice(1).map((next, i) => `${asked[i]}-${next}`)]) {
       for (const [p, w] of this.topics.get(t) ?? []) topics.set(p, Math.max(topics.get(p) ?? 0, w));
     }
     for (const t of asked) for (const s of SYNONYMS.get(t) ?? []) if (!wanted.has(s)) wanted.set(s, 0.5);

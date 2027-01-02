@@ -62,6 +62,7 @@ const EXTRA: Record<string, readonly string[]> = {
   sportsmans: ["Sportsmans.com"],
   doordash: ["DoorDash.com"],
   ubereats: ["UberEats.com"],
+  talabat: ["Talabat.com"],
   linkedin: ["LinkedIn Jobs", "LinkedIn Ads", "LinkedIn Ad Library"],
 };
 

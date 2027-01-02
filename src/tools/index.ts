@@ -376,6 +376,7 @@ import { registerTemuTools } from "./temu.js";
 import { registerUsStoreTools } from "./us-stores.js";
 import { registerDoordashTools } from "./doordash.js";
 import { registerUbereatsTools } from "./ubereats.js";
+import { registerTalabatTools } from "./talabat.js";
 import { registerTiktokTools as registerTiktokV1Tools } from "./v1/tiktok.js";
 import { registerYoutubeTools as registerYoutubeV1Tools } from "./v1/youtube.js";
 import { registerInstagramTools as registerInstagramV1Tools } from "./v1/instagram.js";
@@ -800,6 +801,7 @@ const PLATFORMS: Record<string, RegisterFn> = {
   sportsmans: registerUsStoreTools("sportsmans"),
   doordash: registerDoordashTools,
   ubereats: registerUbereatsTools,
+  talabat: registerTalabatTools,
 };
 
 export const PLATFORM_KEYS = Object.keys(PLATFORMS);
@@ -874,7 +876,7 @@ function warnOnce(message: string): void {
  * Turn a SCAVIO_PLATFORMS value into the canonical platform keys to register.
  *
  * Accepts a comma-separated list of platform keys, plus three keywords:
- *   all      — every platform (2653 tools)
+ *   all      — every platform (2656 tools)
  *   default  — expands to DEFAULT_PLATFORMS, so `default,sec,g2` is additive
  *   none     — no platform tools at all, leaving only get_usage
  *
