@@ -337,7 +337,7 @@ parameter is now `today` or `tomorrow` with no default.
 
 ## Available Tools
 
-143 endpoints have a new price from January 31, 2027. The affected sections and tool
+143 endpoints have a new price from January 31, 2027, and the 19 of QVC + HSN and Sally Beauty from January 10, 2027. The affected sections and tool
 descriptions state both prices, as "1 credit (2 from January 31, 2027)".
 
 Every tool costs 1 credit per call unless its section says otherwise. Several
@@ -4179,7 +4179,7 @@ QVC + HSN API for QVC (qvc.com) and HSN (hsn.com), the video shopping networks o
 | `get_qvc_suggestions` | QVC search-box suggestions and suggested items (us, uk, de) |
 | `get_qvc_reviews` | The first page of a product's reviews (QVC 8 newest, HSN 12 highest rated) with the rating summary and questions; no reviewer names |
 
-Platform key `qvc`. Credits: 1 per call on every tool; `credits_used` in the
+Platform key `qvc`. Credits: 1 per call on every tool (2 from January 10, 2027); `credits_used` in the
 response is what was charged. Most calls take 2 to 20 seconds; `get_qvc_reviews`
 takes 20 to 60 s: allow a client timeout of at least 120 s.
 
@@ -6013,7 +6013,7 @@ Sally Beauty API for Sally Beauty (sallybeauty.com, the US and Canadian beauty s
 | `get_sallybeauty_brands` | The brand directory |
 | `get_sallybeauty_reviews` | The rating summary, the first 8 reviews and the questions (no reviewer names) |
 
-Platform key `sallybeauty`. Credits: 1 per call on every tool; `credits_used` in the response is
+Platform key `sallybeauty`. Credits: 1 per call on every tool (2 from January 10, 2027); `credits_used` in the response is
 what was charged. Usually 3 to 20 seconds (allow at least 180 s); reviews 30 to 120 seconds
 (allow at least 240 s).
 
