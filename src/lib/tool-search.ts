@@ -36,6 +36,7 @@ const SYNONYMS = new Map<string, readonly string[]>(Object.entries({
   salary: ["salarie"], pay: ["salarie"], employee: ["company"], email: ["enrich"], phone: ["enrich", "map"], contact: ["enrich"],
   shop: ["seller", "store"], merchant: ["seller"], vendor: ["seller", "supplier"], warehouse: ["store"], location: ["store"], branch: ["store"],
   interest: ["trend"], popularity: ["trend"], opinion: ["comment", "review"], saying: ["comment"], newest: ["post"],
+  restaurant: ["business"],
   webpage: ["url", "extract"], page: ["url"], article: ["url", "extract"], markdown: ["url", "extract"], read: ["extract"], website: ["url"], sitemap: ["map"],
   serp: ["google"], ranking: ["google"], filing: ["sec"], worth: ["value"], history: ["price"], value: ["worth"], leaderboard: ["best"], bestseller: ["best"],
 }));

@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ScavioClient } from "../lib/client.js";
 import { handleApiError } from "../lib/tool-error.js";
-import { trimResponse } from "../lib/trim-response.js";
+import { trimResponse, type TrimOptions } from "../lib/trim-response.js";
 
 // DoorDash, US restaurants: the restaurants of a city, and one restaurant's menu. Mirrors backend/src/routes/doordash.ts.
 // The backend, not zod, checks that a restaurant comes as url or store_id.
@@ -10,14 +10,18 @@ import { trimResponse } from "../lib/trim-response.js";
 const COST =
   "2 credits. Failed calls, incomplete menus and refused inputs are free; a city, cuisine or restaurant DoorDash does not have, and a shop without a menu, is charged. Usually 2 to 25 s; allow 100 s.";
 
-export function registerDoordashTools(server: McpServer, getClient: () => ScavioClient) {
-  const post = (endpoint: string) => async (params: Record<string, unknown>) => {
+/** One food delivery site's calls; ubereats.ts uses it too. */
+export const deliveryPost = (getClient: () => ScavioClient, platform: string) => (endpoint: string, trim?: TrimOptions) =>
+  async (params: Record<string, unknown>) => {
     try {
-      return trimResponse(await getClient().post(`/api/v1/doordash/${endpoint}`, params));
+      return trimResponse(await getClient().post(`/api/v1/${platform}/${endpoint}`, params), trim);
     } catch (err) {
       return handleApiError(err);
     }
   };
+
+export function registerDoordashTools(server: McpServer, getClient: () => ScavioClient) {
+  const post = deliveryPost(getClient, "doordash");
 
   server.tool(
     "search_doordash_restaurants",
